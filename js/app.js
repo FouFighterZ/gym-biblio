@@ -41,12 +41,12 @@ const DEFAULT_THEMES = {
     'Acrobaties arrière', 'Acrobaties avant', 'ATR et variantes', 'Sorties'],
   sol: ['Acrobaties arrière', 'Acrobaties avant', 'ATR et variantes', 'Éléments gymniques', 'Roulades',
     'Sauts gymniques', 'Pirouettes', 'Souplesse', 'Équilibres'],
-  trampo: ['Ball out', 'Chandelles et variantes', 'Cody', 'Kaboom arrière', 'Kaboom avant'],
+  trampo: ['Chandelles et variantes', 'Chutes et retours', 'Ball out', 'Cody', 'Kaboom arrière', 'Kaboom avant'],
   prepa: ['Gainage', 'Souplesse', 'Renforcement', 'Équilibre', 'Coordination'],
 };
 // Augmenter ce numéro quand on ajoute des thèmes par défaut : ils seront AJOUTÉS
 // aux thèmes de l'iPad au prochain lancement (jamais rien d'effacé ni de renommé).
-const THEMES_DEFAULTS_VERSION = 3;
+const THEMES_DEFAULTS_VERSION = 4;
 let THEMES = DEFAULT_THEMES; // chargés depuis la base au démarrage
 
 // État de l'interface (gardé en mémoire tant que l'app est ouverte).
@@ -126,6 +126,7 @@ async function init() {
   await shortFigNames();
   await migrateThemesV3();
   await addPack('data/prepa.json', 'migr-prepa'); // exercices de préparation physique
+  await addPack('data/trampo.json', 'migr-trampo-pack'); // exercices de trampoline
 
   // Demande à l'iPad de ne jamais effacer nos données (accordé surtout si l'app est installée).
   try { await navigator.storage?.persist?.(); } catch { /* pas grave */ }
@@ -1105,6 +1106,7 @@ async function restoreBackup(file, status) {
     await db.setSetting('migr-fig-noms', true);
     await db.setSetting('migr-themes-v3', true);
     await db.setSetting('migr-prepa', true);
+    await db.setSetting('migr-trampo-pack', true);
     status.textContent = '';
     toast('Sauvegarde restaurée ✔', 4000);
     render();
