@@ -1,84 +1,130 @@
-# Dessine le logo de l app (icones 180, 192 et 512 px).
-# Utilisation : python outils/logo.py icons   (demande Python + Pillow)
-import sys, math
+# =====================================================================
+# logo.py : dessine le logo de l'app (style affiche sportive dessinée).
+#
+#   python outils/logo.py            -> écrit icons/icon-180.png, icon-192.png, icon-512.png
+#   python outils/logo.py <dossier>  -> écrit les icônes (et preview.png) dans <dossier>
+#
+# Tout est dessiné avec Pillow à partir de formes simples (cercles, membres
+# effilés, courbes), en très grand puis réduit, avec un léger grain "papier".
+# Les coordonnées sont sur une grille de 1024 x 1024.
+# =====================================================================
+import math, os, random, sys
 from PIL import Image, ImageDraw, ImageFilter
 
-out = sys.argv[1]
-S = 2048  # dessin en très grand, puis réduit (bords bien lisses)
-k = S / 1024
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(HERE)
 
-# --- Fond : dégradé diagonal violet -> rose -> orange
-stops = [(0.0, (112, 72, 232)), (0.55, (214, 51, 127)), (1.0, (247, 103, 7))]
-def grad(t):
-    for (t0, c0), (t1, c1) in zip(stops, stops[1:]):
-        if t <= t1:
-            u = (t - t0) / (t1 - t0)
-            return tuple(round(a + (b - a) * u) for a, b in zip(c0, c1))
-    return stops[-1][1]
-small = Image.new("RGB", (256, 256))
-px = small.load()
-for y in range(256):
-    for x in range(256):
-        px[x, y] = grad((x + y) / 510)
-img = small.resize((S, S), Image.BICUBIC).convert("RGBA")
+# Couleurs (palette d'affiche, volontairement réduite)
+PAPER = (243, 231, 211)   # fond crème
+SUN = (232, 104, 74)      # grand disque corail
+INK = (31, 42, 68)        # silhouette bleu nuit
+WOOD = (181, 120, 74)     # poutre
+WOOD_TOP = (211, 154, 104)
+MOTION = (205, 178, 146)  # traits de mouvement, discrets
 
-# --- Halo lumineux derrière la gymnaste
-halo = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-ImageDraw.Draw(halo).ellipse([300 * k, 260 * k, 760 * k, 720 * k], fill=(255, 255, 255, 70))
-img.alpha_composite(halo.filter(ImageFilter.GaussianBlur(90 * k)))
+K = 2  # dessin à 2048 px, réduit ensuite (bords lisses)
+img = Image.new("RGB", (1024 * K, 1024 * K), PAPER)
+d = ImageDraw.Draw(img)
+S = lambda x, y: (x * K, y * K)
 
-P = lambda x, y: (x * k, y * k)
+def circle(cx, cy, r, fill):
+    d.ellipse([S(cx - r, cy - r), S(cx + r, cy + r)], fill=fill)
 
-# --- Ruban de gymnastique (courbe ondulée qui part de la main arrière)
-rib = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-rd = ImageDraw.Draw(rib)
-# ruban lisse : on "tamponne" des disques le long de la courbe
-for i in range(1400):
-    t = i / 1399
-    x = 392 - 285 * t
-    y = 228 + 560 * t + 75 * math.sin(t * 3 * math.pi)
-    cx, cy = P(x, y)
-    r = (13 - 5 * t) * k
-    rd.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(255, 224, 102, 240))
-img.alpha_composite(rib)
-
-# --- Gymnaste (blanc) en grand écart sauté, bras levés
-fig = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-d = ImageDraw.Draw(fig)
-W = 64 * k
-def seg(a, b, w=W):
-    a, b = P(*a), P(*b)
-    d.line([a, b], fill="white", width=int(w))
-    for p in (a, b):
-        d.ellipse([p[0] - w / 2, p[1] - w / 2, p[0] + w / 2, p[1] + w / 2], fill="white")
-hip, sh = (505, 590), (545, 420)
-seg(hip, sh, 82 * k)                    # buste
-seg(hip, (855, 478))                    # jambe avant, tendue
-seg(hip, (165, 585))                    # jambe arrière, tendue
-seg(sh, (745, 255), 46 * k)             # bras avant
-seg(sh, (392, 228), 46 * k)             # bras arrière (tient le ruban)
-hx, hy, hr = 560, 318, 54               # tête, entre les bras
-d.ellipse([P(hx - hr, hy - hr)[0], P(hx - hr, hy - hr)[1], P(hx + hr, hy + hr)[0], P(hx + hr, hy + hr)[1]], fill="white")
-img.alpha_composite(fig)
-
-# --- Étoiles scintillantes
-def sparkle(cx, cy, r, color=(255, 236, 153, 255)):
-    st = Image.new("RGBA", (S, S), (0, 0, 0, 0))
-    sd = ImageDraw.Draw(st)
+def qcurve(p0, p1, p2, n=40):
+    """Points d'une courbe de Bézier quadratique."""
     pts = []
-    for i in range(8):
-        ang = i * math.pi / 4 - math.pi / 2
-        rr = r if i % 2 == 0 else r * 0.28
-        pts.append(P(cx + rr * math.cos(ang), cy + rr * math.sin(ang)))
-    sd.polygon(pts, fill=color)
-    img.alpha_composite(st)
-sparkle(860, 205, 55)
-sparkle(880, 335, 28)
-sparkle(225, 400, 36)
-sparkle(735, 760, 34, (255, 255, 255, 230))
+    for i in range(n + 1):
+        t = i / n
+        x = (1 - t) ** 2 * p0[0] + 2 * (1 - t) * t * p1[0] + t * t * p2[0]
+        y = (1 - t) ** 2 * p0[1] + 2 * (1 - t) * t * p1[1] + t * t * p2[1]
+        pts.append((x, y))
+    return pts
 
-final = img.convert("RGB")
-for size in (180, 192, 512):
-    final.resize((size, size), Image.LANCZOS).save(f"{out}/icon-{size}.png")
+def limb(a, b, wa, wb, bulge=1.0, fill=INK):
+    """Membre effilé de a (largeur wa) à b (largeur wb), bouts arrondis, léger galbe."""
+    ax, ay = a; bx, by = b
+    dx, dy = bx - ax, by - ay
+    L = math.hypot(dx, dy)
+    nx, ny = -dy / L, dx / L
+    mx, my = ax + dx * 0.4, ay + dy * 0.4
+    wm = (wa * 0.6 + wb * 0.4) * bulge
+    off = lambda x, y, w, s: (x + nx * w / 2 * s, y + ny * w / 2 * s)
+    side1 = qcurve(off(ax, ay, wa, 1), off(mx, my, wm, 1), off(bx, by, wb, 1))
+    side2 = qcurve(off(bx, by, wb, -1), off(mx, my, wm, -1), off(ax, ay, wa, -1))
+    d.polygon([S(*p) for p in side1 + side2], fill=fill)
+    circle(ax, ay, wa / 2, fill)
+    circle(bx, by, wb / 2, fill)
 
-print("ok")
+def stroke(points, width, fill):
+    pts = [S(*p) for p in points]
+    d.line(pts, fill=fill, width=int(width * K), joint="curve")
+    for p in (points[0], points[-1]):
+        circle(p[0], p[1], width / 2, fill)
+
+def ellipse_rot(cx, cy, rx, ry, angle, fill):
+    pts = []
+    a = math.radians(angle)
+    for i in range(48):
+        t = 2 * math.pi * i / 48
+        x, y = rx * math.cos(t), ry * math.sin(t)
+        pts.append(S(cx + x * math.cos(a) - y * math.sin(a), cy + x * math.sin(a) + y * math.cos(a)))
+    d.polygon(pts, fill=fill)
+
+# --- Fond : papier + grand soleil
+circle(540, 440, 318, SUN)
+
+# --- Poutre en bois
+d.rounded_rectangle([S(96, 792), S(928, 846)], radius=10 * K, fill=WOOD)
+d.rounded_rectangle([S(96, 792), S(928, 806)], radius=7 * K, fill=WOOD_TOP)
+d.polygon([S(210, 846), S(186, 1024), S(226, 1024), S(246, 846)], fill=WOOD)
+d.polygon([S(814, 846), S(838, 1024), S(798, 1024), S(778, 846)], fill=WOOD)
+
+# --- Traits de mouvement derrière la jambe arrière
+for p0, p1, p2 in [((120, 470), (160, 458), (198, 466)),
+                   ((104, 520), (150, 512), (196, 520)),
+                   ((128, 570), (162, 570), (192, 578))]:
+    stroke(qcurve(p0, p1, p2, 20), 12, MOTION)
+
+# --- Gymnaste en grand jeté (silhouette bleu nuit)
+hip, waist, chest, neck = (515, 535), (530, 470), (548, 395), (566, 338)
+# Jambes : avant tendue vers l'avant, arrière vers la gauche, pieds pointés
+limb(hip, (700, 488), 92, 58, 1.06)        # cuisse avant
+limb((700, 488), (842, 452), 58, 34)       # mollet avant
+limb((842, 452), (905, 440), 32, 11)       # pied avant
+limb(hip, (330, 556), 92, 58, 1.06)        # cuisse arrière
+limb((330, 556), (190, 548), 58, 34)       # mollet arrière
+limb((190, 548), (128, 560), 32, 11)       # pied arrière
+# Buste : bassin, taille fine, poitrine, cou
+limb(hip, waist, 104, 74)
+limb(waist, chest, 74, 98)
+limb(chest, neck, 70, 34)
+# Bras : l'un vers l'avant-haut, l'autre ouvert vers l'arrière, mains
+limb((578, 372), (668, 300), 34, 26)
+limb((668, 300), (752, 238), 26, 20)
+ellipse_rot(764, 229, 17, 12, -38, INK)
+limb((530, 378), (448, 318), 34, 26)
+limb((448, 318), (372, 286), 26, 20)
+ellipse_rot(358, 281, 17, 12, 20, INK)
+# Tête, chignon et queue de cheval qui vole
+circle(586, 282, 50, INK)
+circle(545, 258, 20, INK)  # chouchou
+# queue de cheval : part de l'arrière de la tête et flotte vers l'arrière-bas
+d.polygon([S(*p) for p in qcurve((540, 246), (488, 236), (452, 290)) + qcurve((452, 290), (496, 268), (548, 274))], fill=INK)
+# Encolure du justaucorps (petit trait corail pour lire le buste)
+stroke(qcurve((548, 352), (568, 366), (588, 354), 16), 7, SUN)
+
+def paper_grain(im):
+    """Grain léger, comme une affiche imprimée."""
+    random.seed(7)
+    noise = Image.effect_noise(im.size, 22).convert("L").filter(ImageFilter.GaussianBlur(0.8))
+    grain = Image.merge("RGB", (noise, noise, noise))
+    return Image.blend(im, grain, 0.06)
+
+if __name__ == "__main__":
+    out_dir = sys.argv[1] if len(sys.argv) > 1 else os.path.join(ROOT, "icons")
+    final = paper_grain(img)
+    for size in (180, 192, 512):
+        final.resize((size, size), Image.LANCZOS).save(os.path.join(out_dir, f"icon-{size}.png"))
+    if len(sys.argv) > 1:
+        final.resize((512, 512), Image.LANCZOS).save(os.path.join(out_dir, "preview.png"))
+    print("ok")
