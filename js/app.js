@@ -35,16 +35,18 @@ const dot = (n, cls = '') => h('span', { class: `dot d${n} ${cls}`, role: 'img',
 
 // Thèmes proposés au départ (modifiables dans l'espace entraîneur).
 const DEFAULT_THEMES = {
-  saut: ['Course', 'Lune salto', 'Renversement avant sans salto', 'Tsukahara', 'Yurchenko'],
-  barres: ['Changements de barres', 'Élans arrière', 'Élans avant', 'Entrée et prise d\'élan', 'Lâchers'],
-  poutre: ['Préparation gymnique', 'Acrobaties arrière', 'Acrobaties avant', 'ATR et variantes', 'Sorties'],
-  sol: ['Acrobaties arrière', 'Acrobaties avant', 'ATR et variantes', 'Éléments gymniques', 'Roulades'],
+  saut: ['Course', 'Plinth', 'Lune salto', 'Renversement avant sans salto', 'Tsukahara', 'Yurchenko'],
+  barres: ['Changements de barres', 'Élans arrière', 'Élans avant', 'Entrée et prise d\'élan', 'Lâchers', 'Sorties'],
+  poutre: ['Entrées', 'Préparation gymnique', 'Sauts', 'Tours et pirouettes', 'Équilibres',
+    'Acrobaties arrière', 'Acrobaties avant', 'ATR et variantes', 'Sorties'],
+  sol: ['Acrobaties arrière', 'Acrobaties avant', 'ATR et variantes', 'Éléments gymniques', 'Roulades',
+    'Sauts gymniques', 'Pirouettes', 'Souplesse', 'Équilibres'],
   trampo: ['Ball out', 'Chandelles et variantes', 'Cody', 'Kaboom arrière', 'Kaboom avant'],
-  prepa: [],
+  prepa: ['Gainage', 'Souplesse', 'Renforcement', 'Équilibre', 'Coordination'],
 };
 // Augmenter ce numéro quand on ajoute des thèmes par défaut : ils seront AJOUTÉS
 // aux thèmes de l'iPad au prochain lancement (jamais rien d'effacé ni de renommé).
-const THEMES_DEFAULTS_VERSION = 2;
+const THEMES_DEFAULTS_VERSION = 3;
 let THEMES = DEFAULT_THEMES; // chargés depuis la base au démarrage
 
 // État de l'interface (gardé en mémoire tant que l'app est ouverte).
@@ -122,6 +124,7 @@ async function init() {
   await migrateSeedThemes();
   await addFigAB();
   await shortFigNames();
+  await migrateThemesV3();
 
   // Demande à l'iPad de ne jamais effacer nos données (accordé surtout si l'app est installée).
   try { await navigator.storage?.persist?.(); } catch { /* pas grave */ }
@@ -233,6 +236,28 @@ async function shortFigNames() {
       await db.put('elements', { ...el, nom: s.nom, description: s.description, officiel: s.officiel });
     }
     await db.setSetting('migr-fig-noms', true);
+  } catch { /* fichier indisponible : on réessaiera au prochain lancement */ }
+}
+
+// Une seule fois : range les fiches dans les nouveaux thèmes (Sorties aux barres,
+// Entrées/Sauts/Tours/Équilibres à la poutre, Sauts gymniques/Pirouettes au sol, Plinth…),
+// UNIQUEMENT pour les fiches que l'entraîneur n'a jamais modifiées. Les fiches FIG
+// prennent leurs nouveaux thèmes ; les exercices de départ gardent les leurs en plus.
+async function migrateThemesV3() {
+  if (await db.getSetting('migr-themes-v3')) return;
+  try {
+    const seed = await (await fetch('data/seed.json')).json();
+    const fig = await (await fetch('data/fig-ab.json')).json();
+    for (const [list, replace] of [[seed, false], [fig, true]]) {
+      for (const s of list) {
+        const el = await db.get('elements', s.id);
+        if (!el || el.updatedAt !== el.createdAt) continue;
+        const ok = (t) => (THEMES[el.agres] || []).includes(t);
+        const themes = [...new Set([...(replace ? [] : el.themes || []), ...(s.themes || [])])].filter(ok);
+        if (themes.join('|') !== (el.themes || []).join('|')) await db.put('elements', { ...el, themes });
+      }
+    }
+    await db.setSetting('migr-themes-v3', true);
   } catch { /* fichier indisponible : on réessaiera au prochain lancement */ }
 }
 
@@ -1071,6 +1096,7 @@ async function restoreBackup(file, status) {
     await db.setSetting('migr-seed-themes', true);
     await db.setSetting('migr-fig-ab', true);
     await db.setSetting('migr-fig-noms', true);
+    await db.setSetting('migr-themes-v3', true);
     status.textContent = '';
     toast('Sauvegarde restaurée ✔', 4000);
     render();
