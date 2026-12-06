@@ -125,6 +125,7 @@ async function init() {
   await addFigAB();
   await shortFigNames();
   await migrateThemesV3();
+  await addPack('data/prepa.json', 'migr-prepa'); // exercices de préparation physique
 
   // Demande à l'iPad de ne jamais effacer nos données (accordé surtout si l'app est installée).
   try { await navigator.storage?.persist?.(); } catch { /* pas grave */ }
@@ -208,9 +209,15 @@ async function migrateSeedThemes() {
 // qui n'existent pas encore (rien n'est jamais écrasé) et seulement dans des thèmes
 // qui existent encore pour leur agrès.
 async function addFigAB() {
-  if (await db.getSetting('migr-fig-ab')) return;
+  await addPack('data/fig-ab.json', 'migr-fig-ab');
+}
+
+// Ajoute UNE SEULE FOIS un paquet de fiches (fichier JSON) : seulement celles qui
+// n'existent pas encore, dans des thèmes qui existent encore pour leur agrès.
+async function addPack(file, flag) {
+  if (await db.getSetting(flag)) return;
   try {
-    const list = await (await fetch('data/fig-ab.json')).json();
+    const list = await (await fetch(file)).json();
     const existing = new Set(await db.getAllKeys('elements'));
     const now = Date.now();
     await db.write(['elements'], (t) => {
@@ -220,7 +227,7 @@ async function addFigAB() {
         t.objectStore('elements').put({ ...el, themes, media: [], createdAt: now, updatedAt: now });
       }
     });
-    await db.setSetting('migr-fig-ab', true);
+    await db.setSetting(flag, true);
   } catch { /* fichier indisponible : on réessaiera au prochain lancement */ }
 }
 
@@ -1097,6 +1104,7 @@ async function restoreBackup(file, status) {
     await db.setSetting('migr-fig-ab', true);
     await db.setSetting('migr-fig-noms', true);
     await db.setSetting('migr-themes-v3', true);
+    await db.setSetting('migr-prepa', true);
     status.textContent = '';
     toast('Sauvegarde restaurée ✔', 4000);
     render();
