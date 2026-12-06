@@ -127,6 +127,7 @@ async function init() {
   await migrateThemesV3();
   await addPack('data/prepa.json', 'migr-prepa'); // exercices de préparation physique
   await addPack('data/trampo.json', 'migr-trampo-pack'); // exercices de trampoline
+  await addPack('data/saut.json', 'migr-saut-pack'); // exercices de saut
 
   // Demande à l'iPad de ne jamais effacer nos données (accordé surtout si l'app est installée).
   try { await navigator.storage?.persist?.(); } catch { /* pas grave */ }
@@ -1107,6 +1108,7 @@ async function restoreBackup(file, status) {
     await db.setSetting('migr-themes-v3', true);
     await db.setSetting('migr-prepa', true);
     await db.setSetting('migr-trampo-pack', true);
+    await db.setSetting('migr-saut-pack', true);
     status.textContent = '';
     toast('Sauvegarde restaurée ✔', 4000);
     render();
