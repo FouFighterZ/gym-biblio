@@ -120,6 +120,7 @@ async function init() {
   await migrateTrampo();
   await loadThemes();
   await migrateSeedThemes();
+  await addFigAB();
 
   // Demande à l'iPad de ne jamais effacer nos données (accordé surtout si l'app est installée).
   try { await navigator.storage?.persist?.(); } catch { /* pas grave */ }
@@ -195,6 +196,27 @@ async function migrateSeedThemes() {
       if (themes.length) await db.put('elements', { ...el, themes });
     }
     await db.setSetting('migr-seed-themes', true);
+  } catch { /* fichier indisponible : on réessaiera au prochain lancement */ }
+}
+
+// Une seule fois : ajoute les éléments de valeur A et B du Code de pointage FIG (GAF)
+// pour les barres, la poutre et le sol (data/fig-ab.json). N'ajoute que les fiches
+// qui n'existent pas encore (rien n'est jamais écrasé) et seulement dans des thèmes
+// qui existent encore pour leur agrès.
+async function addFigAB() {
+  if (await db.getSetting('migr-fig-ab')) return;
+  try {
+    const list = await (await fetch('data/fig-ab.json')).json();
+    const existing = new Set(await db.getAllKeys('elements'));
+    const now = Date.now();
+    await db.write(['elements'], (t) => {
+      for (const el of list) {
+        if (existing.has(el.id)) continue;
+        const themes = (el.themes || []).filter((x) => (THEMES[el.agres] || []).includes(x));
+        t.objectStore('elements').put({ ...el, themes, media: [], createdAt: now, updatedAt: now });
+      }
+    });
+    await db.setSetting('migr-fig-ab', true);
   } catch { /* fichier indisponible : on réessaiera au prochain lancement */ }
 }
 
@@ -1031,6 +1053,7 @@ async function restoreBackup(file, status) {
     await db.setSetting('seeded', true);
     await db.setSetting('migr-trampo', true); // la sauvegarde fait foi : on ne déplace plus rien
     await db.setSetting('migr-seed-themes', true);
+    await db.setSetting('migr-fig-ab', true);
     status.textContent = '';
     toast('Sauvegarde restaurée ✔', 4000);
     render();
