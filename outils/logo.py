@@ -22,8 +22,7 @@ SUEDE = (232, 208, 164)   # dessus de poutre (suédine beige)
 SUEDE_DARK = (196, 166, 118)
 METAL = (132, 144, 158)   # pieds de la poutre
 METAL_DARK = (98, 108, 122)
-SKIN = (229, 176, 138)    # peau
-HAIR = (74, 48, 34)       # cheveux châtain foncé
+BODY = (28, 30, 38)       # silhouette noire (corps, tête, cheveux)
 LEO = (214, 51, 108)      # justaucorps rose framboise
 SHINE = (255, 255, 255)   # brillants du justaucorps
 MOTION = (255, 255, 255)  # traits de mouvement
@@ -88,45 +87,43 @@ for x in (250, 774):
 d.rounded_rectangle([S(60, 748), S(964, 790)], radius=14 * K, fill=SUEDE)
 d.rounded_rectangle([S(60, 778), S(964, 790)], radius=6 * K, fill=SUEDE_DARK)
 
-# --- Traits de mouvement derrière la jambe arrière
-for p0, p1, p2 in [((120, 470), (160, 458), (198, 466)),
-                   ((104, 520), (150, 512), (196, 520)),
-                   ((128, 570), (162, 570), (192, 578))]:
+# --- Traits de mouvement derrière le pied arrière
+for p0, p1, p2 in [((34, 476), (64, 470), (94, 476)),
+                   ((24, 512), (58, 508), (92, 514)),
+                   ((38, 548), (64, 546), (90, 552))]:
     stroke(qcurve(p0, p1, p2, 20), 12, MOTION)
 
-# --- Gymnaste en grand jeté
-hip, waist, chest, neck = (515, 535), (530, 470), (548, 395), (566, 338)
-# Jambes nues (peau), pieds pointés
-limb(hip, (700, 488), 92, 58, 1.06, SKIN)        # cuisse avant
-limb((700, 488), (842, 452), 58, 34, 1.0, SKIN)  # mollet avant
-limb((842, 452), (905, 440), 32, 11, 1.0, SKIN)  # pied avant
-limb(hip, (330, 556), 92, 58, 1.06, SKIN)        # cuisse arrière
-limb((330, 556), (190, 548), 58, 34, 1.0, SKIN)  # mollet arrière
-limb((190, 548), (128, 560), 32, 11, 1.0, SKIN)  # pied arrière
-# Cou (peau), puis justaucorps : bassin, taille, poitrine
-limb(chest, neck, 60, 34, 1.0, SKIN)
+# --- Gymnaste en grand jeté : silhouette noire, justaucorps rose
+hip, waist, chest, neck = (515, 540), (530, 470), (548, 395), (566, 338)
+# Jambes en grand écart : le bassin au plus bas, les deux jambes remontent un peu,
+# genoux tendus, mollets galbés, pieds pointés
+limb((540, 524), (700, 510), 70, 46, 1.04, BODY)   # cuisse avant
+limb((700, 510), (846, 492), 46, 24, 1.22, BODY)   # mollet avant (galbé sous le genou)
+limb((846, 492), (908, 484), 24, 8, 1.0, BODY)     # pied avant
+limb((494, 528), (336, 526), 70, 46, 1.04, BODY)   # cuisse arrière
+limb((336, 526), (188, 516), 46, 24, 1.22, BODY)   # mollet arrière
+limb((188, 516), (126, 508), 24, 8, 1.0, BODY)     # pied arrière
+# Cou, puis justaucorps : buste
+limb(chest, neck, 60, 34, 1.0, BODY)
 limb(waist, chest, 76, 98, 1.0, LEO)
 # Bas du justaucorps : coupe échancrée qui suit le haut des cuisses
-d.polygon([S(*p) for p in [(492, 466)] + qcurve((486, 500), (478, 522), (470, 530), 12)
-           + qcurve((470, 530), (494, 538), (514, 556), 12) + qcurve((514, 556), (536, 534), (562, 524), 12)
-           + qcurve((562, 524), (566, 496), (568, 470), 12)], fill=LEO)
-# Bras : manches longues du justaucorps, mains nues
+d.polygon([S(*p) for p in [(492, 466)] + qcurve((486, 500), (478, 522), (470, 532), 12)
+           + qcurve((470, 532), (494, 540), (516, 550), 12) + qcurve((516, 550), (538, 538), (562, 528), 12)
+           + qcurve((562, 528), (566, 496), (568, 470), 12)], fill=LEO)
+# Bras : manches longues du justaucorps, mains en silhouette
 limb((578, 372), (668, 300), 34, 26, 1.0, LEO)
 limb((668, 300), (742, 245), 26, 20, 1.0, LEO)
-limb((742, 245), (752, 238), 20, 18, 1.0, SKIN)
-ellipse_rot(766, 228, 18, 12, -38, SKIN)
+ellipse_rot(760, 232, 18, 12, -38, BODY)
 limb((530, 378), (448, 318), 34, 26, 1.0, LEO)
 limb((448, 318), (384, 291), 26, 20, 1.0, LEO)
-ellipse_rot(360, 281, 18, 12, 20, SKIN)
+ellipse_rot(366, 284, 18, 12, 20, BODY)
 # Brillants sur le justaucorps (diagonale)
 for (x, y, r) in [(516, 470, 5), (527, 452, 6), (538, 434, 5), (549, 417, 6), (560, 400, 5)]:
     circle(x, y, r, SHINE)
-# Tête : cheveux derrière, visage devant, chouchou et queue de cheval
-circle(580, 276, 52, HAIR)
-circle(596, 290, 42, SKIN)
-d.polygon([S(*p) for p in qcurve((540, 246), (488, 236), (452, 290)) + qcurve((452, 290), (496, 268), (548, 274))], fill=HAIR)
-circle(543, 258, 17, LEO)  # chouchou assorti au justaucorps
-circle(616, 283, 5, HAIR)  # œil
+# Tête en silhouette, queue de cheval et chouchou rose
+circle(586, 282, 50, BODY)
+d.polygon([S(*p) for p in qcurve((540, 246), (488, 236), (452, 290)) + qcurve((452, 290), (496, 268), (548, 274))], fill=BODY)
+circle(543, 258, 17, LEO)
 
 def paper_grain(im):
     """Grain léger, comme une affiche imprimée."""
