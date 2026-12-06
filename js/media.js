@@ -1,0 +1,111 @@
+// =====================================================================
+// media.js : import des photos / vidéos choisies sur l'iPad
+// (app Photos ou app Fichiers) et fabrication des miniatures.
+// =====================================================================
+
+const VIDEO_EXT = ['mov', 'mp4', 'm4v', 'hevc'];
+const IMAGE_EXT = ['jpg', 'jpeg', 'png', 'heic', 'heif', 'webp', 'gif'];
+const TYPE_BY_EXT = {
+  mov: 'video/quicktime', mp4: 'video/mp4', m4v: 'video/x-m4v', hevc: 'video/mp4',
+  jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', heic: 'image/heic',
+  heif: 'image/heif', webp: 'image/webp', gif: 'image/gif',
+};
+
+export function extOf(name = '') {
+  const m = /\.([a-z0-9]+)$/i.exec(name);
+  return m ? m[1].toLowerCase() : '';
+}
+
+// 'video', 'image' ou null si le fichier n'est pas pris en charge.
+export function kindOf(file) {
+  const t = file.type || '';
+  const ext = extOf(file.name);
+  if (t.startsWith('video/') || VIDEO_EXT.includes(ext)) return 'video';
+  if (t.startsWith('image/') || IMAGE_EXT.includes(ext)) return 'image';
+  return null;
+}
+
+export function typeOf(file) {
+  return file.type || TYPE_BY_EXT[extOf(file.name)] || 'application/octet-stream';
+}
+
+export function fmtBytes(n) {
+  if (n == null || Number.isNaN(n)) return '?';
+  const u = ['o', 'Ko', 'Mo', 'Go', 'To'];
+  let i = 0;
+  while (n >= 1000 && i < u.length - 1) { n /= 1000; i++; }
+  return n.toLocaleString('fr-BE', { maximumFractionDigits: n < 10 && i > 0 ? 1 : 0 }) + ' ' + u[i];
+}
+
+// Attend un événement (avec délai maximum), échoue sur 'error'.
+function once(target, ev, ms) {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => { clean(); reject(new Error('délai dépassé : ' + ev)); }, ms);
+    const ok = () => { clean(); resolve(); };
+    const ko = () => { clean(); reject(new Error('fichier illisible')); };
+    function clean() {
+      clearTimeout(timer);
+      target.removeEventListener(ev, ok);
+      target.removeEventListener('error', ko);
+    }
+    target.addEventListener(ev, ok);
+    target.addEventListener('error', ko);
+  });
+}
+
+// Fabrique une miniature JPEG (480 px max) + lit les dimensions et la durée.
+// Renvoie { thumb: Blob|null, width, height, duration, readable }.
+export async function analyze(file, kind) {
+  const url = URL.createObjectURL(file);
+  const info = { thumb: null, width: 0, height: 0, duration: 0, readable: true };
+  try {
+    let src;
+    if (kind === 'image') {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      src = img;
+      info.width = img.naturalWidth;
+      info.height = img.naturalHeight;
+    } else {
+      const v = document.createElement('video');
+      v.muted = true;
+      v.playsInline = true;
+      v.setAttribute('playsinline', '');
+      v.preload = 'auto';
+      v.src = url;
+      await once(v, 'loadedmetadata', 15000);
+      info.duration = v.duration || 0;
+      info.width = v.videoWidth;
+      info.height = v.videoHeight;
+      v.currentTime = Math.min(1, (v.duration || 2) / 3);
+      const seeked = await once(v, 'seeked', 5000).then(() => true, () => false);
+      // L'iPad ne décode parfois rien tant que la vidéo n'a pas joué : on la lance une fraction de seconde.
+      if (!seeked || v.readyState < 2) {
+        try { await v.play(); await once(v, 'timeupdate', 5000); } catch { /* tant pis */ }
+        v.pause();
+      }
+      src = v;
+    }
+    const w = info.width, h = info.height;
+    if (w && h) {
+      const scale = Math.min(1, 480 / Math.max(w, h));
+      const c = document.createElement('canvas');
+      c.width = Math.round(w * scale);
+      c.height = Math.round(h * scale);
+      c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
+      info.thumb = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.75));
+    }
+  } catch {
+    // Pas de miniature : l'app affichera une icône. Si même la lecture des infos a échoué,
+    // on prévient l'entraîneur que ce format ne semble pas lisible sur cet appareil.
+    info.readable = !!(info.width || info.duration);
+  } finally {
+    URL.revokeObjectURL(url);
+  }
+  return info;
+}
+
+export function newId(prefix) {
+  return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+}

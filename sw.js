@@ -1,0 +1,63 @@
+// =====================================================================
+// sw.js : le "service worker". Il garde une copie de TOUS les fichiers
+// de l'app sur l'iPad, pour qu'elle s'ouvre sans internet (mode avion).
+//
+// ⚠️ Quand tu modifies un fichier de l'app, augmente VERSION (v1 -> v2…) :
+// c'est ce qui dit à l'iPad de télécharger la nouvelle version.
+// =====================================================================
+
+const VERSION = 'v1';
+const CACHE = 'gymbiblio-' + VERSION;
+
+// Liste complète des fichiers de l'app (chemins relatifs au dossier de l'app).
+const FILES = [
+  './',
+  'index.html',
+  'manifest.webmanifest',
+  'css/app.css',
+  'js/app.js',
+  'js/db.js',
+  'js/media.js',
+  'js/player.js',
+  'js/tar.js',
+  'data/seed.json',
+  'icons/icon-180.png',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+];
+
+// Installation : on télécharge et on range tous les fichiers.
+self.addEventListener('install', (event) => {
+  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));
+});
+
+// Activation : on efface les copies des anciennes versions.
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    for (const key of await caches.keys()) if (key !== CACHE) await caches.delete(key);
+    await self.clients.claim();
+  })());
+});
+
+// Le bouton "Nouvelle version prête" envoie ce message pour passer tout de suite à la nouvelle version.
+self.addEventListener('message', (event) => {
+  if (event.data === 'skipWaiting') self.skipWaiting();
+});
+
+// Chaque demande de fichier : d'abord la copie locale, sinon internet.
+self.addEventListener('fetch', (event) => {
+  const req = event.request;
+  if (req.method !== 'GET' || new URL(req.url).origin !== self.location.origin) return;
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    const hit = await cache.match(req, { ignoreSearch: true });
+    if (hit) return hit;
+    try {
+      return await fetch(req);
+    } catch {
+      // Hors ligne et fichier inconnu : pour une page, on renvoie l'app elle-même.
+      if (req.mode === 'navigate') return (await cache.match('index.html')) || Response.error();
+      return Response.error();
+    }
+  })());
+});

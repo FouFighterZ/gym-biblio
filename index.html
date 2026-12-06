@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <!-- Sécurité / vie privée : la page n'a le droit de charger QUE ses propres fichiers
+       (aucun site tiers, aucun CDN, aucun traceur). Les médias viennent de l'iPad (blob:). -->
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#1f6feb">
+  <!-- Réglages pour l'installation sur l'écran d'accueil de l'iPad -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Gym Biblio">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+  <title>Gym Biblio</title>
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a href="#/" class="brand" aria-label="Accueil">🤸 Gym Biblio</a>
+    <span id="offline" class="pill" hidden>✈️ Hors ligne</span>
+    <span class="spacer"></span>
+    <span id="coachBadge" class="pill coach" hidden>Entraîneur</span>
+    <button id="coachBtn" class="iconbtn" aria-label="Mode entraîneur">🔒</button>
+  </header>
+
+  <!-- Le contenu de chaque écran est dessiné ici par js/app.js -->
+  <main id="main"><p class="loading">Chargement…</p></main>
+
+  <div id="toast" role="status" aria-live="polite"></div>
+  <button id="updateBar" class="updatebar" hidden>Nouvelle version prête : toucher ici pour l'utiliser</button>
+</body>
+</html>
