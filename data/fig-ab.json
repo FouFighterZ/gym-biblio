@@ -1,295 +1,313 @@
 [
  {
   "id": "fig-barres-1-101",
-  "nom": "Élan en av. bascule à l'appui facial BI ou élan en av. avec ½ tour bascule à l’appui facial BI",
+  "nom": "Bascule à la BI",
   "agres": "barres",
   "niveau": 1,
   "ordre": 101,
   "themes": [
    "Entrée et prise d'élan"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.101, valeur A.",
+  "description": "Nom officiel FIG (élément 1.101, valeur A) : Élan en av. bascule à l'appui facial BI ou élan en av. avec ½ tour bascule à l’appui facial BI",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Élan en av. bascule à l'appui facial BI ou élan en av. avec ½ tour bascule à l’appui facial BI"
  },
  {
   "id": "fig-barres-1-102",
-  "nom": "Saut avec ½ tour (180°) et bascule à l'appui facial BI",
+  "nom": "Saut ½ tour et bascule BI",
   "agres": "barres",
   "niveau": 1,
   "ordre": 102,
   "themes": [
    "Entrée et prise d'élan"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.102, valeur A.",
+  "description": "Nom officiel FIG (élément 1.102, valeur A) : Saut avec ½ tour (180°) et bascule à l'appui facial BI",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut avec ½ tour (180°) et bascule à l'appui facial BI"
  },
  {
   "id": "fig-barres-1-102-2",
-  "nom": "Saut avec ½ tour (180°) et engager des jambes entre les prises, à l’appui dorsal BI (bascule dorsale)",
+  "nom": "Saut ½ tour et bascule dorsale BI",
   "agres": "barres",
   "niveau": 1,
   "ordre": 103,
   "themes": [
    "Entrée et prise d'élan"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.102, valeur A.",
+  "description": "Nom officiel FIG (élément 1.102, valeur A) : Saut avec ½ tour (180°) et engager des jambes entre les prises, à l’appui dorsal BI (bascule dorsale)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut avec ½ tour (180°) et engager des jambes entre les prises, à l’appui dorsal BI (bascule dorsale)"
  },
  {
   "id": "fig-barres-1-202",
-  "nom": "Saut avec 1/1 tour (360°) élan en av. et bascule à l'appui facial BI",
+  "nom": "Saut 1/1 tour et bascule BI",
   "agres": "barres",
   "niveau": 2,
   "ordre": 104,
   "themes": [
    "Entrée et prise d'élan"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.202, valeur B.",
+  "description": "Nom officiel FIG (élément 1.202, valeur B) : Saut avec 1/1 tour (360°) élan en av. et bascule à l'appui facial BI",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut avec 1/1 tour (360°) élan en av. et bascule à l'appui facial BI"
  },
  {
   "id": "fig-barres-1-103",
-  "nom": "Élan en av. BI ou BS – engager les jambes entre les prises à l’appui dorsal, (bascule dorsale) ou coupé écart à la suspension à la même barre",
+  "nom": "Bascule dorsale ou coupé écart",
   "agres": "barres",
   "niveau": 1,
   "ordre": 105,
   "themes": [
    "Entrée et prise d'élan"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.103, valeur A.",
+  "description": "Nom officiel FIG (élément 1.103, valeur A) : Élan en av. BI ou BS – engager les jambes entre les prises à l’appui dorsal, (bascule dorsale) ou coupé écart à la suspension à la même barre",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Élan en av. BI ou BS – engager les jambes entre les prises à l’appui dorsal, (bascule dorsale) ou coupé écart à la suspension à la même barre"
  },
  {
   "id": "fig-barres-1-203",
-  "nom": "Élan en av. BI ou BS – bascule dorsale passer carpé en ar. à la suspension mi-renversée élan en ar. en suspension dorsale mi renversée et tour ar. au siège dorsal",
+  "nom": "Bascule dorsale et tour au siège",
   "agres": "barres",
   "niveau": 2,
   "ordre": 106,
   "themes": [
    "Entrée et prise d'élan"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.203, valeur B.",
+  "description": "Nom officiel FIG (élément 1.203, valeur B) : Élan en av. BI ou BS – bascule dorsale passer carpé en ar. à la suspension mi-renversée élan en ar. en suspension dorsale mi renversée et tour ar. au siège dorsal",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Élan en av. BI ou BS – bascule dorsale passer carpé en ar. à la suspension mi-renversée élan en ar. en suspension dorsale mi renversée et tour ar. au siège dorsal"
  },
  {
   "id": "fig-barres-1-104",
-  "nom": "Saut à la suspension BS – aussi en prises palmaires – bascule à l'appui facial",
+  "nom": "Bascule à la BS",
   "agres": "barres",
   "niveau": 1,
   "ordre": 107,
   "themes": [
    "Entrée et prise d'élan"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.104, valeur A.",
+  "description": "Nom officiel FIG (élément 1.104, valeur A) : Saut à la suspension BS – aussi en prises palmaires – bascule à l'appui facial",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut à la suspension BS – aussi en prises palmaires – bascule à l'appui facial"
  },
  {
   "id": "fig-barres-1-204",
-  "nom": "Face à BS – saut avec ½ tour (180°) et bascule à l'appui facial BS",
+  "nom": "Saut ½ tour et bascule BS",
   "agres": "barres",
   "niveau": 2,
   "ordre": 108,
   "themes": [
    "Entrée et prise d'élan"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.204, valeur B.",
+  "description": "Nom officiel FIG (élément 1.204, valeur B) : Face à BS – saut avec ½ tour (180°) et bascule à l'appui facial BS",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Face à BS – saut avec ½ tour (180°) et bascule à l'appui facial BS"
  },
  {
   "id": "fig-barres-1-204-2",
-  "nom": "Saut libre avec ½ tour (180°) par-dessus BI à la suspension BS",
+  "nom": "Saut ½ tour par-dessus BI",
   "agres": "barres",
   "niveau": 2,
   "ordre": 109,
   "themes": [
    "Entrée et prise d'élan"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.204, valeur B.",
+  "description": "Nom officiel FIG (élément 1.204, valeur B) : Saut libre avec ½ tour (180°) par-dessus BI à la suspension BS",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut libre avec ½ tour (180°) par-dessus BI à la suspension BS"
  },
  {
   "id": "fig-barres-1-105",
-  "nom": "Face à BS saut avec 1/1 tour (360°) à la suspension BS",
+  "nom": "Saut 1/1 tour à la suspension BS",
   "agres": "barres",
   "niveau": 1,
   "ordre": 110,
   "themes": [
    "Entrée et prise d'élan"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.105, valeur A.",
+  "description": "Nom officiel FIG (élément 1.105, valeur A) : Face à BS saut avec 1/1 tour (360°) à la suspension BS",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Face à BS saut avec 1/1 tour (360°) à la suspension BS"
  },
  {
   "id": "fig-barres-1-106",
-  "nom": "Saut écart par-dessus BI avec impulsion des mains pour saisir BS",
+  "nom": "Saut écart par-dessus BI (mains)",
   "agres": "barres",
   "niveau": 1,
   "ordre": 111,
   "themes": [
    "Entrée et prise d'élan"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.106, valeur A.",
+  "description": "Nom officiel FIG (élément 1.106, valeur A) : Saut écart par-dessus BI avec impulsion des mains pour saisir BS",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut écart par-dessus BI avec impulsion des mains pour saisir BS"
  },
  {
   "id": "fig-barres-1-206",
-  "nom": "Saut écart libre par-dessus BI à la suspension BS",
+  "nom": "Saut écart libre par-dessus BI",
   "agres": "barres",
   "niveau": 2,
   "ordre": 112,
   "themes": [
    "Entrée et prise d'élan"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.206, valeur B.",
+  "description": "Nom officiel FIG (élément 1.206, valeur B) : Saut écart libre par-dessus BI à la suspension BS",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut écart libre par-dessus BI à la suspension BS"
  },
  {
   "id": "fig-barres-1-206-2",
-  "nom": "Saut poisson (jambes serrées) par-dessus BI avec impulsion des mains à la suspension BS",
+  "nom": "Saut poisson par-dessus BI",
   "agres": "barres",
   "niveau": 2,
   "ordre": 113,
   "themes": [
    "Entrée et prise d'élan"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.206, valeur B.",
+  "description": "Nom officiel FIG (élément 1.206, valeur B) : Saut poisson (jambes serrées) par-dessus BI avec impulsion des mains à la suspension BS",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut poisson (jambes serrées) par-dessus BI avec impulsion des mains à la suspension BS"
  },
  {
   "id": "fig-barres-1-207",
-  "nom": "Salto av. groupé, carpé ou écarté par-dessus BI à la suspension en prises cubitale BI",
+  "nom": "Salto avant par-dessus BI",
   "agres": "barres",
   "niveau": 2,
   "ordre": 114,
   "themes": [
    "Entrée et prise d'élan"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.207, valeur B.",
+  "description": "Nom officiel FIG (élément 1.207, valeur B) : Salto av. groupé, carpé ou écarté par-dessus BI à la suspension en prises cubitale BI",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Salto av. groupé, carpé ou écarté par-dessus BI à la suspension en prises cubitale BI"
  },
  {
   "id": "fig-barres-1-208",
-  "nom": "Rondade devant BI – envol en ar. (jambes écartées) à l'appui libre BI jambes écartées",
+  "nom": "Rondade et envol à l'appui BI",
   "agres": "barres",
   "niveau": 2,
   "ordre": 115,
   "themes": [
    "Entrée et prise d'élan"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.208, valeur B.",
+  "description": "Nom officiel FIG (élément 1.208, valeur B) : Rondade devant BI – envol en ar. (jambes écartées) à l'appui libre BI jambes écartées",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Rondade devant BI – envol en ar. (jambes écartées) à l'appui libre BI jambes écartées"
  },
  {
   "id": "fig-barres-1-210",
-  "nom": "Saut à l'atr BI corps carpé puis tendu, aussi avec ½ tour (180°) dans la phase d’atr jambes serrées ou écartées",
+  "nom": "Saut à l'ATR sur BI",
   "agres": "barres",
   "niveau": 2,
   "ordre": 116,
   "themes": [
    "Entrée et prise d'élan"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.210, valeur B.",
+  "description": "Nom officiel FIG (élément 1.210, valeur B) : Saut à l'atr BI corps carpé puis tendu, aussi avec ½ tour (180°) dans la phase d’atr jambes serrées ou écartées",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut à l'atr BI corps carpé puis tendu, aussi avec ½ tour (180°) dans la phase d’atr jambes serrées ou écartées"
  },
  {
   "id": "fig-barres-2-101",
-  "nom": "Élan en ar. à l'atr jambes écartées ou avec corps carpé, aussi en sautant pour changer les prises",
+  "nom": "Élan arrière à l'ATR (écart/carpé)",
   "agres": "barres",
   "niveau": 1,
   "ordre": 117,
   "themes": [
    "Élans arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.101, valeur A.",
+  "description": "Nom officiel FIG (élément 2.101, valeur A) : Élan en ar. à l'atr jambes écartées ou avec corps carpé, aussi en sautant pour changer les prises",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Élan en ar. à l'atr jambes écartées ou avec corps carpé, aussi en sautant pour changer les prises"
  },
  {
   "id": "fig-barres-2-201",
-  "nom": "Élan en ar. à l'atr jambes serrées et corps tendu, aussi en sautant pour changer les prises, aussi avec ½ tour (180°) jambes serrées ou écartées",
+  "nom": "Élan arrière à l'ATR (tendu)",
   "agres": "barres",
   "niveau": 2,
   "ordre": 118,
   "themes": [
    "Élans arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.201, valeur B.",
+  "description": "Nom officiel FIG (élément 2.201, valeur B) : Élan en ar. à l'atr jambes serrées et corps tendu, aussi en sautant pour changer les prises, aussi avec ½ tour (180°) jambes serrées ou écartées",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Élan en ar. à l'atr jambes serrées et corps tendu, aussi en sautant pour changer les prises, aussi avec ½ tour (180°) jambes serrées ou écartées"
  },
  {
   "id": "fig-barres-2-202",
-  "nom": "Appui facial BS – franchissement carpé avec envol ou franchissement écarté libre en av. et ½ tour (180°) par-dessus BS à la suspension BS",
+  "nom": "Franchissement avant de la BS",
   "agres": "barres",
   "niveau": 2,
   "ordre": 119,
@@ -297,64 +315,68 @@
    "Lâchers",
    "Élans avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.202, valeur B.",
+  "description": "Nom officiel FIG (élément 2.202, valeur B) : Appui facial BS – franchissement carpé avec envol ou franchissement écarté libre en av. et ½ tour (180°) par-dessus BS à la suspension BS",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Appui facial BS – franchissement carpé avec envol ou franchissement écarté libre en av. et ½ tour (180°) par-dessus BS à la suspension BS"
  },
  {
   "id": "fig-barres-2-104",
-  "nom": "Tour d’appui av. (les hanches touchent la barre)",
+  "nom": "Tour d'appui avant",
   "agres": "barres",
   "niveau": 1,
   "ordre": 120,
   "themes": [
    "Élans avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.104, valeur A.",
+  "description": "Nom officiel FIG (élément 2.104, valeur A) : Tour d’appui av. (les hanches touchent la barre)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Tour d’appui av. (les hanches touchent la barre)"
  },
  {
   "id": "fig-barres-2-105",
-  "nom": "Tour d’appui ar.(le bassin touche la barre)",
+  "nom": "Tour d'appui arrière",
   "agres": "barres",
   "niveau": 1,
   "ordre": 121,
   "themes": [
    "Élans arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.105, valeur A.",
+  "description": "Nom officiel FIG (élément 2.105, valeur A) : Tour d’appui ar.(le bassin touche la barre)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Tour d’appui ar.(le bassin touche la barre)"
  },
  {
   "id": "fig-barres-2-105-2",
-  "nom": "Tour d'appui ar. libre ou tour d’appui ar. sur BI – impulsion des hanches (\"false-pop\") – et reprendre BI",
+  "nom": "Tour d'appui arrière libre",
   "agres": "barres",
   "niveau": 1,
   "ordre": 122,
   "themes": [
    "Élans arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.105, valeur A.",
+  "description": "Nom officiel FIG (élément 2.105, valeur A) : Tour d'appui ar. libre ou tour d’appui ar. sur BI – impulsion des hanches (\"false-pop\") – et reprendre BI",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Tour d'appui ar. libre ou tour d’appui ar. sur BI – impulsion des hanches (\"false-pop\") – et reprendre BI"
  },
  {
   "id": "fig-barres-2-206",
-  "nom": "De BI, élan libre par-dessous barre, contre mouvement avec envol à la suspension BS",
+  "nom": "Contre-mouvement de BI à BS",
   "agres": "barres",
   "niveau": 2,
   "ordre": 123,
@@ -362,160 +384,170 @@
    "Changements de barres",
    "Élans arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.206, valeur B.",
+  "description": "Nom officiel FIG (élément 2.206, valeur B) : De BI, élan libre par-dessous barre, contre mouvement avec envol à la suspension BS",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "De BI, élan libre par-dessous barre, contre mouvement avec envol à la suspension BS"
  },
  {
   "id": "fig-barres-3-201",
-  "nom": "Grand tour en ar. en prises dorsales ou sur 1 bras (Liu) aussi avec ½ tour (180°) à l’atr",
+  "nom": "Grand tour arrière (prises dorsales)",
   "agres": "barres",
   "niveau": 2,
   "ordre": 124,
   "themes": [
    "Élans arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 3.201, valeur B.",
+  "description": "Nom officiel FIG (élément 3.201, valeur B) : Grand tour en ar. en prises dorsales ou sur 1 bras (Liu) aussi avec ½ tour (180°) à l’atr",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Grand tour en ar. en prises dorsales ou sur 1 bras (Liu) aussi avec ½ tour (180°) à l’atr"
  },
  {
   "id": "fig-barres-3-206",
-  "nom": "Grand tour en av. en prises palmaires dorsales ou mixte aussi avec les jambes écartées , ou corps carpé pendant l'élévation, aussi avec ½ tour (180°) à l'atr",
+  "nom": "Grand tour avant",
   "agres": "barres",
   "niveau": 2,
   "ordre": 125,
   "themes": [
    "Élans avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 3.206, valeur B.",
+  "description": "Nom officiel FIG (élément 3.206, valeur B) : Grand tour en av. en prises palmaires dorsales ou mixte aussi avec les jambes écartées , ou corps carpé pendant l'élévation, aussi avec ½ tour (180°) à l'atr",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Grand tour en av. en prises palmaires dorsales ou mixte aussi avec les jambes écartées , ou corps carpé pendant l'élévation, aussi avec ½ tour (180°) à l'atr"
  },
  {
   "id": "fig-barres-4-101",
-  "nom": "Élan circulaire libre en av (jambes écartées) à l'appui libre",
+  "nom": "Élan circulaire écart avant",
   "agres": "barres",
   "niveau": 1,
   "ordre": 126,
   "themes": [
    "Élans avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.101, valeur A.",
+  "description": "Nom officiel FIG (élément 4.101, valeur A) : Élan circulaire libre en av (jambes écartées) à l'appui libre",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Élan circulaire libre en av (jambes écartées) à l'appui libre"
  },
  {
   "id": "fig-barres-4-201",
-  "nom": "Bascule BS – engager les jambes à l’appui libre écarté – élan/élévation à l’atr et ½ tour (180°) dans la phase d’atr",
+  "nom": "Bascule BS et ATR ½ tour",
   "agres": "barres",
   "niveau": 2,
   "ordre": 127,
   "themes": [
    "Élans arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.201, valeur B.",
+  "description": "Nom officiel FIG (élément 4.201, valeur B) : Bascule BS – engager les jambes à l’appui libre écarté – élan/élévation à l’atr et ½ tour (180°) dans la phase d’atr",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Bascule BS – engager les jambes à l’appui libre écarté – élan/élévation à l’atr et ½ tour (180°) dans la phase d’atr"
  },
  {
   "id": "fig-barres-4-103",
-  "nom": "Élan circulaire libre en av. en prises cubitales à l'appui libre (jambes écartées)",
+  "nom": "Élan circulaire écart avant (cubitales)",
   "agres": "barres",
   "niveau": 1,
   "ordre": 128,
   "themes": [
    "Élans avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.103, valeur A.",
+  "description": "Nom officiel FIG (élément 4.103, valeur A) : Élan circulaire libre en av. en prises cubitales à l'appui libre (jambes écartées)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Élan circulaire libre en av. en prises cubitales à l'appui libre (jambes écartées)"
  },
  {
   "id": "fig-barres-4-104",
-  "nom": "Élan circulaire libre en ar. à l'appui libre (jambes écartées)",
+  "nom": "Élan circulaire écart arrière",
   "agres": "barres",
   "niveau": 1,
   "ordre": 129,
   "themes": [
    "Élans arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.104, valeur A.",
+  "description": "Nom officiel FIG (élément 4.104, valeur A) : Élan circulaire libre en ar. à l'appui libre (jambes écartées)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Élan circulaire libre en ar. à l'appui libre (jambes écartées)"
  },
  {
   "id": "fig-barres-4-205",
-  "nom": "Face à l’intérieur Stalder en ar. et contre-mouvement en av. avec envol à la suspension BS",
+  "nom": "Stalder et envol à la BS",
   "agres": "barres",
   "niveau": 2,
   "ordre": 130,
   "themes": [
    "Élans avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.205, valeur B.",
+  "description": "Nom officiel FIG (élément 4.205, valeur B) : Face à l’intérieur Stalder en ar. et contre-mouvement en av. avec envol à la suspension BS",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Face à l’intérieur Stalder en ar. et contre-mouvement en av. avec envol à la suspension BS"
  },
  {
   "id": "fig-barres-4-106",
-  "nom": "Appui dorsal – tour dorsal (carpé) en av. à l’appui dorsal",
+  "nom": "Tour dorsal avant",
   "agres": "barres",
   "niveau": 1,
   "ordre": 131,
   "themes": [
    "Élans avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.106, valeur A.",
+  "description": "Nom officiel FIG (élément 4.106, valeur A) : Appui dorsal – tour dorsal (carpé) en av. à l’appui dorsal",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Appui dorsal – tour dorsal (carpé) en av. à l’appui dorsal"
  },
  {
   "id": "fig-barres-4-107",
-  "nom": "Appui dorsal – tour d’appui dorsal (carpé) en ar. à l’appui dorsal",
+  "nom": "Tour dorsal arrière",
   "agres": "barres",
   "niveau": 1,
   "ordre": 132,
   "themes": [
    "Élans arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.107, valeur A.",
+  "description": "Nom officiel FIG (élément 4.107, valeur A) : Appui dorsal – tour d’appui dorsal (carpé) en ar. à l’appui dorsal",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Appui dorsal – tour d’appui dorsal (carpé) en ar. à l’appui dorsal"
  },
  {
   "id": "fig-barres-4-208",
-  "nom": "Élan circulaire carpé libre en ar. BI avec contre-mouvement et envol à la suspension BS",
+  "nom": "Élan circulaire carpé et envol BS",
   "agres": "barres",
   "niveau": 2,
   "ordre": 133,
@@ -523,16 +555,17 @@
    "Changements de barres",
    "Élans arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.208, valeur B.",
+  "description": "Nom officiel FIG (élément 4.208, valeur B) : Élan circulaire carpé libre en ar. BI avec contre-mouvement et envol à la suspension BS",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Élan circulaire carpé libre en ar. BI avec contre-mouvement et envol à la suspension BS"
  },
  {
   "id": "fig-barres-5-101",
-  "nom": "Appui dorsal BI ou BS – tour d'appui dorsal en av. (carpé) avec coupé écart en ar. à la susension à la même barre",
+  "nom": "Tour dorsal avant et coupé écart",
   "agres": "barres",
   "niveau": 1,
   "ordre": 134,
@@ -540,16 +573,17 @@
    "Changements de barres",
    "Élans avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 5.101, valeur A.",
+  "description": "Nom officiel FIG (élément 5.101, valeur A) : Appui dorsal BI ou BS – tour d'appui dorsal en av. (carpé) avec coupé écart en ar. à la susension à la même barre",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Appui dorsal BI ou BS – tour d'appui dorsal en av. (carpé) avec coupé écart en ar. à la susension à la même barre"
  },
  {
   "id": "fig-barres-5-202",
-  "nom": "Appui dorsal BS – tour d'appui dorsal en ar. en sautant à la suspension BI",
+  "nom": "Tour dorsal arrière vers la BI",
   "agres": "barres",
   "niveau": 2,
   "ordre": 135,
@@ -557,64 +591,68 @@
    "Changements de barres",
    "Élans arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 5.202, valeur B.",
+  "description": "Nom officiel FIG (élément 5.202, valeur B) : Appui dorsal BS – tour d'appui dorsal en ar. en sautant à la suspension BI",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Appui dorsal BS – tour d'appui dorsal en ar. en sautant à la suspension BI"
  },
  {
   "id": "fig-barres-5-104",
-  "nom": "Élan en ar. par-dessous barre dislocation (propulsion) à la suspension BS",
+  "nom": "Dislocation à la BS",
   "agres": "barres",
   "niveau": 1,
   "ordre": 136,
   "themes": [
    "Élans arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 5.104, valeur A.",
+  "description": "Nom officiel FIG (élément 5.104, valeur A) : Élan en ar. par-dessous barre dislocation (propulsion) à la suspension BS",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Élan en ar. par-dessous barre dislocation (propulsion) à la suspension BS"
  },
  {
   "id": "fig-barres-5-105",
-  "nom": "Élan circulaire av. (carpé ou écarté)",
+  "nom": "Élan circulaire avant",
   "agres": "barres",
   "niveau": 1,
   "ordre": 137,
   "themes": [
    "Élans avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 5.105, valeur A.",
+  "description": "Nom officiel FIG (élément 5.105, valeur A) : Élan circulaire av. (carpé ou écarté)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Élan circulaire av. (carpé ou écarté)"
  },
  {
   "id": "fig-barres-5-106",
-  "nom": "Élan circulaire av. en prise cubitale (carpé ou écarté)",
+  "nom": "Élan circulaire avant (cubitales)",
   "agres": "barres",
   "niveau": 1,
   "ordre": 138,
   "themes": [
    "Élans avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 5.106, valeur A.",
+  "description": "Nom officiel FIG (élément 5.106, valeur A) : Élan circulaire av. en prise cubitale (carpé ou écarté)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Élan circulaire av. en prise cubitale (carpé ou écarté)"
  },
  {
   "id": "fig-barres-5-207",
-  "nom": "BI élan par-dessous barres (appui des pieds) avec contre mouvement av. avec envol à la suspension BS",
+  "nom": "Élan pieds sur la barre et envol BS",
   "agres": "barres",
   "niveau": 2,
   "ordre": 139,
@@ -622,1182 +660,1259 @@
    "Changements de barres",
    "Élans arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 5.207, valeur B.",
+  "description": "Nom officiel FIG (élément 5.207, valeur B) : BI élan par-dessous barres (appui des pieds) avec contre mouvement av. avec envol à la suspension BS",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "BI élan par-dessous barres (appui des pieds) avec contre mouvement av. avec envol à la suspension BS"
  },
  {
   "id": "fig-barres-5-108",
-  "nom": "Élan circulaire en ar (carpé ou écarté)",
+  "nom": "Élan circulaire arrière",
   "agres": "barres",
   "niveau": 1,
   "ordre": 140,
   "themes": [
    "Élans arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 5.108, valeur A.",
+  "description": "Nom officiel FIG (élément 5.108, valeur A) : Élan circulaire en ar (carpé ou écarté)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Élan circulaire en ar (carpé ou écarté)"
  },
  {
   "id": "fig-barres-6-101",
-  "nom": "De BS – élan par-dessous barre avec ½ tour (180°) ou 1/1 tour (360°) à la station",
+  "nom": "Sortie filée avec tour",
   "agres": "barres",
   "niveau": 1,
   "ordre": 141,
   "themes": [],
-  "description": "Code de pointage FIG (GAF) : élément 6.101, valeur A.",
+  "description": "Nom officiel FIG (élément 6.101, valeur A) : De BS – élan par-dessous barre avec ½ tour (180°) ou 1/1 tour (360°) à la station",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "De BS – élan par-dessous barre avec ½ tour (180°) ou 1/1 tour (360°) à la station"
  },
  {
   "id": "fig-barres-6-201",
-  "nom": "De BS -– élan par-dessous barre et salto av. groupé ou carpé",
+  "nom": "Sortie filée salto avant",
   "agres": "barres",
   "niveau": 2,
   "ordre": 142,
   "themes": [],
-  "description": "Code de pointage FIG (GAF) : élément 6.201, valeur B.",
+  "description": "Nom officiel FIG (élément 6.201, valeur B) : De BS -– élan par-dessous barre et salto av. groupé ou carpé",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "De BS -– élan par-dessous barre et salto av. groupé ou carpé"
  },
  {
   "id": "fig-barres-6-102",
-  "nom": "De BS – élan libre par- dessous barre avec ½ (180°) ou 1/1 tour (360°) à la station",
+  "nom": "Sortie filée libre avec tour",
   "agres": "barres",
   "niveau": 1,
   "ordre": 143,
   "themes": [],
-  "description": "Code de pointage FIG (GAF) : élément 6.102, valeur A.",
+  "description": "Nom officiel FIG (élément 6.102, valeur A) : De BS – élan libre par- dessous barre avec ½ (180°) ou 1/1 tour (360°) à la station",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "De BS – élan libre par- dessous barre avec ½ (180°) ou 1/1 tour (360°) à la station"
  },
  {
   "id": "fig-barres-6-104",
-  "nom": "Élan en av. et salto ar. groupé, carpé ou tendu (Flyaway)",
+  "nom": "Sortie salto arrière (Flyaway)",
   "agres": "barres",
   "niveau": 1,
   "ordre": 144,
   "themes": [],
-  "description": "Code de pointage FIG (GAF) : élément 6.104, valeur A.",
+  "description": "Nom officiel FIG (élément 6.104, valeur A) : Élan en av. et salto ar. groupé, carpé ou tendu (Flyaway)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Élan en av. et salto ar. groupé, carpé ou tendu (Flyaway)"
  },
  {
   "id": "fig-barres-6-204",
-  "nom": "Élan en av. et salto ar. groupé, ou tendu avec ½ tour (180°) ou 1/1 tour (360°)",
+  "nom": "Flyaway avec vrille",
   "agres": "barres",
   "niveau": 2,
   "ordre": 145,
   "themes": [],
-  "description": "Code de pointage FIG (GAF) : élément 6.204, valeur B.",
+  "description": "Nom officiel FIG (élément 6.204, valeur B) : Élan en av. et salto ar. groupé, ou tendu avec ½ tour (180°) ou 1/1 tour (360°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Élan en av. et salto ar. groupé, ou tendu avec ½ tour (180°) ou 1/1 tour (360°)"
  },
  {
   "id": "fig-barres-6-205",
-  "nom": "Élan en av. et double salto ar. groupé",
+  "nom": "Double salto arrière groupé",
   "agres": "barres",
   "niveau": 2,
   "ordre": 146,
   "themes": [],
-  "description": "Code de pointage FIG (GAF) : élément 6.205, valeur B.",
+  "description": "Nom officiel FIG (élément 6.205, valeur B) : Élan en av. et double salto ar. groupé",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Élan en av. et double salto ar. groupé"
  },
  {
   "id": "fig-barres-6-108",
-  "nom": "Elan en ar. salto av. groupé, carpé ou tendu ou élan circulaire écarté libre en av. BS et salto av. groupé",
+  "nom": "Sortie salto avant par l'élan arrière",
   "agres": "barres",
   "niveau": 1,
   "ordre": 147,
   "themes": [],
-  "description": "Code de pointage FIG (GAF) : élément 6.108, valeur A.",
+  "description": "Nom officiel FIG (élément 6.108, valeur A) : Elan en ar. salto av. groupé, carpé ou tendu ou élan circulaire écarté libre en av. BS et salto av. groupé",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Elan en ar. salto av. groupé, carpé ou tendu ou élan circulaire écarté libre en av. BS et salto av. groupé"
  },
  {
   "id": "fig-barres-6-208",
-  "nom": "Élan en ar. salto av. groupé, ou tendu avec ½ tour (180°) ou 1/1 tour (360°)",
+  "nom": "Salto avant avec vrille en sortie",
   "agres": "barres",
   "niveau": 2,
   "ordre": 148,
   "themes": [],
-  "description": "Code de pointage FIG (GAF) : élément 6.208, valeur B.",
+  "description": "Nom officiel FIG (élément 6.208, valeur B) : Élan en ar. salto av. groupé, ou tendu avec ½ tour (180°) ou 1/1 tour (360°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Élan en ar. salto av. groupé, ou tendu avec ½ tour (180°) ou 1/1 tour (360°)"
  },
  {
   "id": "fig-barres-6-209",
-  "nom": "Tour d'appui facial en ar. (aussi libre) BI ou BS – poisson",
+  "nom": "Sortie poisson",
   "agres": "barres",
   "niveau": 2,
   "ordre": 149,
   "themes": [],
-  "description": "Code de pointage FIG (GAF) : élément 6.209, valeur B.",
+  "description": "Nom officiel FIG (élément 6.209, valeur B) : Tour d'appui facial en ar. (aussi libre) BI ou BS – poisson",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Tour d'appui facial en ar. (aussi libre) BI ou BS – poisson"
  },
  {
   "id": "fig-barres-6-210",
-  "nom": "BS – salto av. groupé",
+  "nom": "Salto avant de la BS",
   "agres": "barres",
   "niveau": 2,
   "ordre": 150,
   "themes": [],
-  "description": "Code de pointage FIG (GAF) : élément 6.210, valeur B.",
+  "description": "Nom officiel FIG (élément 6.210, valeur B) : BS – salto av. groupé",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "BS – salto av. groupé"
  },
  {
   "id": "fig-poutre-1-101",
-  "nom": "Saut appel 1 pied - à la réception la position arabesque doit être visible (jambe à l’horizontale minimum)",
+  "nom": "Entrée saut en arabesque",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 151,
   "themes": [],
-  "description": "Code de pointage FIG (GAF) : élément 1.101, valeur A.",
+  "description": "Nom officiel FIG (élément 1.101, valeur A) : Saut appel 1 pied - à la réception la position arabesque doit être visible (jambe à l’horizontale minimum)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut appel 1 pied - à la réception la position arabesque doit être visible (jambe à l’horizontale minimum)"
  },
  {
   "id": "fig-poutre-1-201",
-  "nom": "Saut appel 1 pied au grand écart",
+  "nom": "Entrée saut au grand écart",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 152,
   "themes": [],
-  "description": "Code de pointage FIG (GAF) : élément 1.201, valeur B.",
+  "description": "Nom officiel FIG (élément 1.201, valeur B) : Saut appel 1 pied au grand écart",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut appel 1 pied au grand écart"
  },
  {
   "id": "fig-poutre-1-102",
-  "nom": "Saut de voleur - appel 1 pied franchissement libre par-dessus la poutre, une jambe après l'autre, à l'appui dorsal – élan à 90° par rapport à la poutre ou Saut ciseau par-dessus la poutre au siège transversal en appui sur les cuisses - élan oblique par rapport à la poutre",
+  "nom": "Saut de voleur ou ciseau",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 153,
   "themes": [],
-  "description": "Code de pointage FIG (GAF) : élément 1.102, valeur A.",
+  "description": "Nom officiel FIG (élément 1.102, valeur A) : Saut de voleur - appel 1 pied franchissement libre par-dessus la poutre, une jambe après l'autre, à l'appui dorsal – élan à 90° par rapport à la poutre ou Saut ciseau par-dessus la poutre au siège transversal en appui sur les cuisses - élan oblique par rapport à la poutre",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut de voleur - appel 1 pied franchissement libre par-dessus la poutre, une jambe après l'autre, à l'appui dorsal – élan à 90° par rapport à la poutre ou Saut ciseau par-dessus la poutre au siège transversal en appui sur les cuisses - élan oblique par rapport à la poutre"
  },
  {
   "id": "fig-poutre-1-103",
-  "nom": "Station faciale – couronnement à l'appui dorsal aussi avec ½ tour (180°)",
+  "nom": "Couronnement à l'appui dorsal",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 154,
   "themes": [],
-  "description": "Code de pointage FIG (GAF) : élément 1.103, valeur A.",
+  "description": "Nom officiel FIG (élément 1.103, valeur A) : Station faciale – couronnement à l'appui dorsal aussi avec ½ tour (180°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Station faciale – couronnement à l'appui dorsal aussi avec ½ tour (180°)"
  },
  {
   "id": "fig-poutre-1-103-2",
-  "nom": "Saut avec appui des mains, ¾ de tour (270°) au siège transversal en appui sur les cuisses",
+  "nom": "Saut ¾ tour au siège",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 155,
   "themes": [],
-  "description": "Code de pointage FIG (GAF) : élément 1.103, valeur A.",
+  "description": "Nom officiel FIG (élément 1.103, valeur A) : Saut avec appui des mains, ¾ de tour (270°) au siège transversal en appui sur les cuisses",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut avec appui des mains, ¾ de tour (270°) au siège transversal en appui sur les cuisses"
  },
  {
   "id": "fig-poutre-1-204",
-  "nom": "Saut avec ½ tour (180°) à l'appui libre jambes écartées latéral ou saut en ar. par-dessus la poutre en position écartée, à l’appui facial ou en grand écart – élan 90° par rapport à la poutre",
+  "nom": "Saut écart à l'appui",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 156,
   "themes": [],
-  "description": "Code de pointage FIG (GAF) : élément 1.204, valeur B.",
+  "description": "Nom officiel FIG (élément 1.204, valeur B) : Saut avec ½ tour (180°) à l'appui libre jambes écartées latéral ou saut en ar. par-dessus la poutre en position écartée, à l’appui facial ou en grand écart – élan 90° par rapport à la poutre",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut avec ½ tour (180°) à l'appui libre jambes écartées latéral ou saut en ar. par-dessus la poutre en position écartée, à l’appui facial ou en grand écart – élan 90° par rapport à la poutre"
  },
  {
   "id": "fig-poutre-1-105",
-  "nom": "Saut appel 2 pieds avec appui des mains au grand écart latéral, ou écarté latéral, (la position finale doit montrer le grand écart sans les mains qui touchent la poutre ; en position écart latéral le buste doit toucher la poutre)",
+  "nom": "Entrée au grand écart latéral",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 157,
   "themes": [],
-  "description": "Code de pointage FIG (GAF) : élément 1.105, valeur A.",
+  "description": "Nom officiel FIG (élément 1.105, valeur A) : Saut appel 2 pieds avec appui des mains au grand écart latéral, ou écarté latéral, (la position finale doit montrer le grand écart sans les mains qui touchent la poutre ; en position écart latéral le buste doit toucher la poutre)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut appel 2 pieds avec appui des mains au grand écart latéral, ou écarté latéral, (la position finale doit montrer le grand écart sans les mains qui touchent la poutre ; en position écart latéral le buste doit toucher la poutre)"
  },
  {
   "id": "fig-poutre-1-105-2",
-  "nom": "Appel deux pieds ou saut appel 1 pied au grand-écart transversal – élan oblique par rapport à la poutre (appui des mains)",
+  "nom": "Entrée au grand écart transversal",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 158,
   "themes": [],
-  "description": "Code de pointage FIG (GAF) : élément 1.105, valeur A.",
+  "description": "Nom officiel FIG (élément 1.105, valeur A) : Appel deux pieds ou saut appel 1 pied au grand-écart transversal – élan oblique par rapport à la poutre (appui des mains)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Appel deux pieds ou saut appel 1 pied au grand-écart transversal – élan oblique par rapport à la poutre (appui des mains)"
  },
  {
   "id": "fig-poutre-1-106",
-  "nom": "Station faciale – franchissement groupé ou carpé, à l'appui dorsal",
+  "nom": "Franchissement groupé ou carpé",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 159,
   "themes": [],
-  "description": "Code de pointage FIG (GAF) : élément 1.106, valeur A.",
+  "description": "Nom officiel FIG (élément 1.106, valeur A) : Station faciale – franchissement groupé ou carpé, à l'appui dorsal",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Station faciale – franchissement groupé ou carpé, à l'appui dorsal"
  },
  {
   "id": "fig-poutre-1-207",
-  "nom": "Saut – roulade av. au bout ou au milieu de la poutre",
+  "nom": "Entrée roulade avant",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 160,
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.207, valeur B.",
+  "description": "Nom officiel FIG (élément 1.207, valeur B) : Saut – roulade av. au bout ou au milieu de la poutre",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut – roulade av. au bout ou au milieu de la poutre"
  },
  {
   "id": "fig-poutre-1-207-2",
-  "nom": "Saut à l’appui libre écarté au bout de poutre - élan en ar. roulade av.",
+  "nom": "Élan arrière et roulade avant",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 161,
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.207, valeur B.",
+  "description": "Nom officiel FIG (élément 1.207, valeur B) : Saut à l’appui libre écarté au bout de poutre - élan en ar. roulade av.",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut à l’appui libre écarté au bout de poutre - élan en ar. roulade av."
  },
  {
   "id": "fig-poutre-1-108",
-  "nom": "Renversement latéral les 2 bras fléchis à la position renversée sur la poitrine",
+  "nom": "Roue à la position renversée",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 162,
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.108, valeur A.",
+  "description": "Nom officiel FIG (élément 1.108, valeur A) : Renversement latéral les 2 bras fléchis à la position renversée sur la poitrine",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Renversement latéral les 2 bras fléchis à la position renversée sur la poitrine"
  },
  {
   "id": "fig-poutre-1-108-2",
-  "nom": "Station faciale, saut à la position renversée sur la poitrine, 2 bras fléchis",
+  "nom": "Saut à la position renversée",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 163,
   "themes": [],
-  "description": "Code de pointage FIG (GAF) : élément 1.108, valeur A.",
+  "description": "Nom officiel FIG (élément 1.108, valeur A) : Station faciale, saut à la position renversée sur la poitrine, 2 bras fléchis",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Station faciale, saut à la position renversée sur la poitrine, 2 bras fléchis"
  },
  {
   "id": "fig-poutre-1-208",
-  "nom": "Saut avec ½ tour (180°) à la position mi-renversée sur la nuque – ½ tour (180°) sur les épaules à la position mi - renversée, sur la poitrine (Silivas)",
+  "nom": "Entrée sur la nuque (Silivas)",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 164,
   "themes": [],
-  "description": "Code de pointage FIG (GAF) : élément 1.208, valeur B.",
+  "description": "Nom officiel FIG (élément 1.208, valeur B) : Saut avec ½ tour (180°) à la position mi-renversée sur la nuque – ½ tour (180°) sur les épaules à la position mi - renversée, sur la poitrine (Silivas)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut avec ½ tour (180°) à la position mi-renversée sur la nuque – ½ tour (180°) sur les épaules à la position mi - renversée, sur la poitrine (Silivas)"
  },
  {
   "id": "fig-poutre-1-210",
-  "nom": "Saut, élévation ou élan à l'atr (2 sec.) s'abaisser à une position finale en touchant la poutre aussi avec ½ tour (180°) à l'atr",
+  "nom": "Entrée à l'ATR",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 165,
   "themes": [
    "ATR et variantes"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.210, valeur B.",
+  "description": "Nom officiel FIG (élément 1.210, valeur B) : Saut, élévation ou élan à l'atr (2 sec.) s'abaisser à une position finale en touchant la poutre aussi avec ½ tour (180°) à l'atr",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut, élévation ou élan à l'atr (2 sec.) s'abaisser à une position finale en touchant la poutre aussi avec ½ tour (180°) à l'atr"
  },
  {
   "id": "fig-poutre-1-111",
-  "nom": "Planche avec appui d’un ou les deux bras fléchis (2 sec.) aussi avec les jambes en position écarté transversal",
+  "nom": "Planche bras fléchis",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 166,
   "themes": [],
-  "description": "Code de pointage FIG (GAF) : élément 1.111, valeur A.",
+  "description": "Nom officiel FIG (élément 1.111, valeur A) : Planche avec appui d’un ou les deux bras fléchis (2 sec.) aussi avec les jambes en position écarté transversal",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Planche avec appui d’un ou les deux bras fléchis (2 sec.) aussi avec les jambes en position écarté transversal"
  },
  {
   "id": "fig-poutre-1-211",
-  "nom": "Saut corps carpé à l’appui facial libre au-dessus de l’horizontale à 45° minimum (planche)(2 sec.) s’abaisser à une position finale libre (2 sec.)",
+  "nom": "Saut carpé à la planche",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 167,
   "themes": [],
-  "description": "Code de pointage FIG (GAF) : élément 1.211, valeur B.",
+  "description": "Nom officiel FIG (élément 1.211, valeur B) : Saut corps carpé à l’appui facial libre au-dessus de l’horizontale à 45° minimum (planche)(2 sec.) s’abaisser à une position finale libre (2 sec.)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut corps carpé à l’appui facial libre au-dessus de l’horizontale à 45° minimum (planche)(2 sec.) s’abaisser à une position finale libre (2 sec.)"
  },
  {
   "id": "fig-poutre-1-213",
-  "nom": "Elévation à l'atr latéral – flexion - extension des jambes en sautant avec ¼ de tour (90°) à l'atr transversal - s’abaisser à une position finale libre",
+  "nom": "ATR latéral sauté ¼ de tour",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 168,
   "themes": [
    "ATR et variantes"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.213, valeur B.",
+  "description": "Nom officiel FIG (élément 1.213, valeur B) : Elévation à l'atr latéral – flexion - extension des jambes en sautant avec ¼ de tour (90°) à l'atr transversal - s’abaisser à une position finale libre",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Elévation à l'atr latéral – flexion - extension des jambes en sautant avec ¼ de tour (90°) à l'atr transversal - s’abaisser à une position finale libre"
  },
  {
   "id": "fig-poutre-1-114",
-  "nom": "Saut à l’atr avec les jambes fléchies ou tendues – s’abaisser à une position finale libre",
+  "nom": "Saut à l'ATR",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 169,
   "themes": [
    "ATR et variantes"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.114, valeur A.",
+  "description": "Nom officiel FIG (élément 1.114, valeur A) : Saut à l’atr avec les jambes fléchies ou tendues – s’abaisser à une position finale libre",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut à l’atr avec les jambes fléchies ou tendues – s’abaisser à une position finale libre"
  },
  {
   "id": "fig-poutre-1-214",
-  "nom": "Renversement latéral sur un ou les deux bras",
+  "nom": "Entrée en roue",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 170,
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.214, valeur B.",
+  "description": "Nom officiel FIG (élément 1.214, valeur B) : Renversement latéral sur un ou les deux bras",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Renversement latéral sur un ou les deux bras"
  },
  {
   "id": "fig-poutre-1-215",
-  "nom": "Renversement av. avec appel des mains sur le tremplin, à l'appui dorsal ou avec ¼ de tour (90°) au siège transversal sur les cuisses – élan à 90° par rapport à la poutre",
+  "nom": "Renversement avant sur tremplin",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 171,
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.215, valeur B.",
+  "description": "Nom officiel FIG (élément 1.215, valeur B) : Renversement av. avec appel des mains sur le tremplin, à l'appui dorsal ou avec ¼ de tour (90°) au siège transversal sur les cuisses – élan à 90° par rapport à la poutre",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Renversement av. avec appel des mains sur le tremplin, à l'appui dorsal ou avec ¼ de tour (90°) au siège transversal sur les cuisses – élan à 90° par rapport à la poutre"
  },
  {
   "id": "fig-poutre-1-215-2",
-  "nom": "Renversement latéral en saisissant la poutre, à l’appui facial – élan à 90° par rapport à la poutre",
+  "nom": "Roue en saisissant la poutre",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 172,
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.215, valeur B.",
+  "description": "Nom officiel FIG (élément 1.215, valeur B) : Renversement latéral en saisissant la poutre, à l’appui facial – élan à 90° par rapport à la poutre",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Renversement latéral en saisissant la poutre, à l’appui facial – élan à 90° par rapport à la poutre"
  },
  {
   "id": "fig-poutre-2-101",
-  "nom": "Saut grand jeté (écart de jambes 180°)",
+  "nom": "Grand jeté",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 173,
   "themes": [
    "Préparation gymnique"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.101, valeur A.",
+  "description": "Nom officiel FIG (élément 2.101, valeur A) : Saut grand jeté (écart de jambes 180°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut grand jeté (écart de jambes 180°)"
  },
  {
   "id": "fig-poutre-2-202",
-  "nom": "Saut écart (appel 2 pieds) de la position transversale – (écart de jambes 180°)",
+  "nom": "Saut écart",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 174,
   "themes": [
    "Préparation gymnique"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.202, valeur B.",
+  "description": "Nom officiel FIG (élément 2.202, valeur B) : Saut écart (appel 2 pieds) de la position transversale – (écart de jambes 180°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut écart (appel 2 pieds) de la position transversale – (écart de jambes 180°)"
  },
  {
   "id": "fig-poutre-2-203",
-  "nom": "Saut carpé-écarté (appel 2 pieds) ou saut écart latéral (appel 2 pieds) de la position transversale",
+  "nom": "Saut carpé écarté",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 175,
   "themes": [
    "Préparation gymnique"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.203, valeur B.",
+  "description": "Nom officiel FIG (élément 2.203, valeur B) : Saut carpé-écarté (appel 2 pieds) ou saut écart latéral (appel 2 pieds) de la position transversale",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut carpé-écarté (appel 2 pieds) ou saut écart latéral (appel 2 pieds) de la position transversale"
  },
  {
   "id": "fig-poutre-2-204",
-  "nom": "Saut fouetté avec ½ tour (180°) réception en arabesque (jambe libre au-dessus de l'horizontale)",
+  "nom": "Saut fouetté",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 176,
   "themes": [
    "Préparation gymnique"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.204, valeur B.",
+  "description": "Nom officiel FIG (élément 2.204, valeur B) : Saut fouetté avec ½ tour (180°) réception en arabesque (jambe libre au-dessus de l'horizontale)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut fouetté avec ½ tour (180°) réception en arabesque (jambe libre au-dessus de l'horizontale)"
  },
  {
   "id": "fig-poutre-2-105",
-  "nom": "Saut (appel 1 pied) avec changement de jambe au saut cosaque",
+  "nom": "Changement de jambe cosaque",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 177,
   "themes": [
    "Préparation gymnique"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.105, valeur A.",
+  "description": "Nom officiel FIG (élément 2.105, valeur A) : Saut (appel 1 pied) avec changement de jambe au saut cosaque",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut (appel 1 pied) avec changement de jambe au saut cosaque"
  },
  {
   "id": "fig-poutre-2-206",
-  "nom": "Saut grand jeté avec ¼ tour (90°) à la position carpé-écarté – (2 jambes au-dessus de l’horizontale) réception 1 ou 2 pieds",
+  "nom": "Grand jeté ¼ tour carpé écarté",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 178,
   "themes": [
    "Préparation gymnique"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.206, valeur B.",
+  "description": "Nom officiel FIG (élément 2.206, valeur B) : Saut grand jeté avec ¼ tour (90°) à la position carpé-écarté – (2 jambes au-dessus de l’horizontale) réception 1 ou 2 pieds",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut grand jeté avec ¼ tour (90°) à la position carpé-écarté – (2 jambes au-dessus de l’horizontale) réception 1 ou 2 pieds"
  },
  {
   "id": "fig-poutre-2-107",
-  "nom": "Saut carpé (appel 2 pieds) jambes serrées de la position transversale",
+  "nom": "Saut carpé",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 179,
   "themes": [
    "Préparation gymnique"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.107, valeur A.",
+  "description": "Nom officiel FIG (élément 2.107, valeur A) : Saut carpé (appel 2 pieds) jambes serrées de la position transversale",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut carpé (appel 2 pieds) jambes serrées de la position transversale"
  },
  {
   "id": "fig-poutre-2-207",
-  "nom": "Saut carpé (appel 2 pieds) jambes serrées de la position transversale avec ½ tour (180°)",
+  "nom": "Saut carpé ½ tour",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 180,
   "themes": [
    "Préparation gymnique"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.207, valeur B.",
+  "description": "Nom officiel FIG (élément 2.207, valeur B) : Saut carpé (appel 2 pieds) jambes serrées de la position transversale avec ½ tour (180°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut carpé (appel 2 pieds) jambes serrées de la position transversale avec ½ tour (180°)"
  },
  {
   "id": "fig-poutre-2-108",
-  "nom": "Sissone – (écart de jambes 180° en diagonale/45° du sol) (appel 2 pieds, réception sur un pied)",
+  "nom": "Sissonne",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 181,
   "themes": [
    "Préparation gymnique"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.108, valeur A.",
+  "description": "Nom officiel FIG (élément 2.108, valeur A) : Sissone – (écart de jambes 180° en diagonale/45° du sol) (appel 2 pieds, réception sur un pied)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Sissone – (écart de jambes 180° en diagonale/45° du sol) (appel 2 pieds, réception sur un pied)"
  },
  {
   "id": "fig-poutre-2-208",
-  "nom": "Saut pied-tête (appel 2 pieds - pied ar. à hauteur de tête, corps cambré et tête en extension ar. (écart de jambes 180°) ou saut de chamois",
+  "nom": "Saut pied-tête",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 182,
   "themes": [
    "Préparation gymnique"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.208, valeur B.",
+  "description": "Nom officiel FIG (élément 2.208, valeur B) : Saut pied-tête (appel 2 pieds - pied ar. à hauteur de tête, corps cambré et tête en extension ar. (écart de jambes 180°) ou saut de chamois",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut pied-tête (appel 2 pieds - pied ar. à hauteur de tête, corps cambré et tête en extension ar. (écart de jambes 180°) ou saut de chamois"
  },
  {
   "id": "fig-poutre-2-209",
-  "nom": "Saut (appel 1 pied) avec ½ tour (180°) jambe libre tendue au-dessus de l’horizontale pendant tout le tour",
+  "nom": "Saut ½ tour jambe tendue",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 183,
   "themes": [
    "Préparation gymnique"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.209, valeur B.",
+  "description": "Nom officiel FIG (élément 2.209, valeur B) : Saut (appel 1 pied) avec ½ tour (180°) jambe libre tendue au-dessus de l’horizontale pendant tout le tour",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut (appel 1 pied) avec ½ tour (180°) jambe libre tendue au-dessus de l’horizontale pendant tout le tour"
  },
  {
   "id": "fig-poutre-2-209-2",
-  "nom": "Saut vertical (appel 1 ou 2 pieds) avec 1/1 tour (360°) de la position transversale",
+  "nom": "Saut vertical 1/1 tour",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 184,
   "themes": [
    "Préparation gymnique"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.209, valeur B.",
+  "description": "Nom officiel FIG (élément 2.209, valeur B) : Saut vertical (appel 1 ou 2 pieds) avec 1/1 tour (360°) de la position transversale",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut vertical (appel 1 ou 2 pieds) avec 1/1 tour (360°) de la position transversale"
  },
  {
   "id": "fig-poutre-2-110",
-  "nom": "Saut de chat (genoux au-dessus de l’horizontale alternativement)",
+  "nom": "Saut de chat",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 185,
   "themes": [
    "Préparation gymnique"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.110, valeur A.",
+  "description": "Nom officiel FIG (élément 2.110, valeur A) : Saut de chat (genoux au-dessus de l’horizontale alternativement)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut de chat (genoux au-dessus de l’horizontale alternativement)"
  },
  {
   "id": "fig-poutre-2-110-2",
-  "nom": "Saut ciseau av. (jambes au dessus de l’horizontale)",
+  "nom": "Saut ciseau",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 186,
   "themes": [
    "Préparation gymnique"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.110, valeur A.",
+  "description": "Nom officiel FIG (élément 2.110, valeur A) : Saut ciseau av. (jambes au dessus de l’horizontale)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut ciseau av. (jambes au dessus de l’horizontale)"
  },
  {
   "id": "fig-poutre-2-210",
-  "nom": "Saut de chat avec ½ tour (180°)",
+  "nom": "Saut de chat ½ tour",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 187,
   "themes": [
    "Préparation gymnique"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.210, valeur B.",
+  "description": "Nom officiel FIG (élément 2.210, valeur B) : Saut de chat avec ½ tour (180°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut de chat avec ½ tour (180°)"
  },
  {
   "id": "fig-poutre-2-211",
-  "nom": "Saut groupé (appel 1 ou 2 pieds) avec ½ tour (180°) - de la position transversale (angle hanches & genoux à 45°)",
+  "nom": "Saut groupé ½ tour",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 188,
   "themes": [
    "Préparation gymnique"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.211, valeur B.",
+  "description": "Nom officiel FIG (élément 2.211, valeur B) : Saut groupé (appel 1 ou 2 pieds) avec ½ tour (180°) - de la position transversale (angle hanches & genoux à 45°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut groupé (appel 1 ou 2 pieds) avec ½ tour (180°) - de la position transversale (angle hanches & genoux à 45°)"
  },
  {
   "id": "fig-poutre-2-112",
-  "nom": "Saut cosaque appel 1 ou 2 pieds - de la position transversale (angle des hanches 45° - genoux serrés)",
+  "nom": "Saut cosaque",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 189,
   "themes": [
    "Préparation gymnique"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.112, valeur A.",
+  "description": "Nom officiel FIG (élément 2.112, valeur A) : Saut cosaque appel 1 ou 2 pieds - de la position transversale (angle des hanches 45° - genoux serrés)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut cosaque appel 1 ou 2 pieds - de la position transversale (angle des hanches 45° - genoux serrés)"
  },
  {
   "id": "fig-poutre-2-212",
-  "nom": "Saut cosaque (appel 1 ou 2 pieds) avec ½ tour (180°) de la position transversale",
+  "nom": "Saut cosaque ½ tour",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 190,
   "themes": [
    "Préparation gymnique"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.212, valeur B.",
+  "description": "Nom officiel FIG (élément 2.212, valeur B) : Saut cosaque (appel 1 ou 2 pieds) avec ½ tour (180°) de la position transversale",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut cosaque (appel 1 ou 2 pieds) avec ½ tour (180°) de la position transversale"
  },
  {
   "id": "fig-poutre-3-101",
-  "nom": "Pirouette 1/1 tour (360°) sur une jambe jambe libre à volonté au-dessous de l'horizontale",
+  "nom": "Pirouette 1/1 tour",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 191,
   "themes": [
    "Préparation gymnique"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 3.101, valeur A.",
+  "description": "Nom officiel FIG (élément 3.101, valeur A) : Pirouette 1/1 tour (360°) sur une jambe jambe libre à volonté au-dessous de l'horizontale",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Pirouette 1/1 tour (360°) sur une jambe jambe libre à volonté au-dessous de l'horizontale"
  },
  {
   "id": "fig-poutre-3-201",
-  "nom": "Pirouette 1½ tour (540°) sur une jambe jambe libre à volonté au-dessous de l'horizontale",
+  "nom": "Pirouette 1½ tour",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 192,
   "themes": [
    "Préparation gymnique"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 3.201, valeur B.",
+  "description": "Nom officiel FIG (élément 3.201, valeur B) : Pirouette 1½ tour (540°) sur une jambe jambe libre à volonté au-dessous de l'horizontale",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Pirouette 1½ tour (540°) sur une jambe jambe libre à volonté au-dessous de l'horizontale"
  },
  {
   "id": "fig-poutre-3-206",
-  "nom": "Pirouette plongée ½ tour (180°) en position grand-écart (écart 180°) avec/sans touche passagère de la poutre avec une main",
+  "nom": "Pirouette plongée ½ tour",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 193,
   "themes": [
    "Préparation gymnique"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 3.206, valeur B.",
+  "description": "Nom officiel FIG (élément 3.206, valeur B) : Pirouette plongée ½ tour (180°) en position grand-écart (écart 180°) avec/sans touche passagère de la poutre avec une main",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Pirouette plongée ½ tour (180°) en position grand-écart (écart 180°) avec/sans touche passagère de la poutre avec une main"
  },
  {
   "id": "fig-poutre-3-207",
-  "nom": "1/1 tour (360°) à la station groupée sur une jambe jambe libre tendue pendant tout le tour",
+  "nom": "Tour accroupi 1/1",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 194,
   "themes": [
    "Préparation gymnique"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 3.207, valeur B.",
+  "description": "Nom officiel FIG (élément 3.207, valeur B) : 1/1 tour (360°) à la station groupée sur une jambe jambe libre tendue pendant tout le tour",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "1/1 tour (360°) à la station groupée sur une jambe jambe libre tendue pendant tout le tour"
  },
  {
   "id": "fig-poutre-3-208",
-  "nom": "1/1 à 1½ tour (360° à 540°) en position ventrale appui alternatif des mains autorisé",
+  "nom": "Tour sur le ventre",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 195,
   "themes": [
    "Préparation gymnique"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 3.208, valeur B.",
+  "description": "Nom officiel FIG (élément 3.208, valeur B) : 1/1 à 1½ tour (360° à 540°) en position ventrale appui alternatif des mains autorisé",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "1/1 à 1½ tour (360° à 540°) en position ventrale appui alternatif des mains autorisé"
  },
  {
   "id": "fig-poutre-4-101",
-  "nom": "De la position à genoux assis – se redresser avec une onde du corps en passant par la station sur ½ pointes des pieds",
+  "nom": "Onde du corps à genoux",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 196,
   "themes": [
    "Préparation gymnique"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.101, valeur A.",
+  "description": "Nom officiel FIG (élément 4.101, valeur A) : De la position à genoux assis – se redresser avec une onde du corps en passant par la station sur ½ pointes des pieds",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "De la position à genoux assis – se redresser avec une onde du corps en passant par la station sur ½ pointes des pieds"
  },
  {
   "id": "fig-poutre-4-202",
-  "nom": "Appui libre corps carpé (2 sec.)",
+  "nom": "Appui carpé libre",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 197,
   "themes": [
    "Préparation gymnique"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.202, valeur B.",
+  "description": "Nom officiel FIG (élément 4.202, valeur B) : Appui libre corps carpé (2 sec.)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Appui libre corps carpé (2 sec.)"
  },
  {
   "id": "fig-poutre-4-103",
-  "nom": "Élan à l'atr latéral ou transversal – (2sec.) s’abaisser à une position finale touchant la poutre",
+  "nom": "ATR sur la poutre",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 198,
   "themes": [
    "ATR et variantes"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.103, valeur A.",
+  "description": "Nom officiel FIG (élément 4.103, valeur A) : Élan à l'atr latéral ou transversal – (2sec.) s’abaisser à une position finale touchant la poutre",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Élan à l'atr latéral ou transversal – (2sec.) s’abaisser à une position finale touchant la poutre"
  },
  {
   "id": "fig-poutre-4-203",
-  "nom": "Élan à l’atr transversal – roulade av. avec ou sans appui des mains au siège ou à la station groupée",
+  "nom": "ATR roulade avant",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 199,
   "themes": [
    "ATR et variantes"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.203, valeur B.",
+  "description": "Nom officiel FIG (élément 4.203, valeur B) : Élan à l’atr transversal – roulade av. avec ou sans appui des mains au siège ou à la station groupée",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Élan à l’atr transversal – roulade av. avec ou sans appui des mains au siège ou à la station groupée"
  },
  {
   "id": "fig-poutre-4-204",
-  "nom": "Roulade av. sans appui des mains au siège ou à la station groupée",
+  "nom": "Roulade avant sans les mains",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 200,
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.204, valeur B.",
+  "description": "Nom officiel FIG (élément 4.204, valeur B) : Roulade av. sans appui des mains au siège ou à la station groupée",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Roulade av. sans appui des mains au siège ou à la station groupée"
  },
  {
   "id": "fig-poutre-4-204-2",
-  "nom": "Du siege transversal élan en ar. et roulade av. sur l’épaule corps en extension au siege ou à la station groupé",
+  "nom": "Roulade avant sur l'épaule",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 201,
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.204, valeur B.",
+  "description": "Nom officiel FIG (élément 4.204, valeur B) : Du siege transversal élan en ar. et roulade av. sur l’épaule corps en extension au siege ou à la station groupé",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Du siege transversal élan en ar. et roulade av. sur l’épaule corps en extension au siege ou à la station groupé"
  },
  {
   "id": "fig-poutre-4-105",
-  "nom": "Roulade ar. avec appui des mains sur la poutre – réception sur un ou deux pieds",
+  "nom": "Roulade arrière",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 202,
   "themes": [
    "Acrobaties arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.105, valeur A.",
+  "description": "Nom officiel FIG (élément 4.105, valeur A) : Roulade ar. avec appui des mains sur la poutre – réception sur un ou deux pieds",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Roulade ar. avec appui des mains sur la poutre – réception sur un ou deux pieds"
  },
  {
   "id": "fig-poutre-4-206",
-  "nom": "Roulé latéral, corps groupé – ou roulé latéral corps tendu ou carpé-écarté sur la nuque aussi avec ½ tour (180°) sur l'épaule",
+  "nom": "Roulé latéral",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 203,
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.206, valeur B.",
+  "description": "Nom officiel FIG (élément 4.206, valeur B) : Roulé latéral, corps groupé – ou roulé latéral corps tendu ou carpé-écarté sur la nuque aussi avec ½ tour (180°) sur l'épaule",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Roulé latéral, corps groupé – ou roulé latéral corps tendu ou carpé-écarté sur la nuque aussi avec ½ tour (180°) sur l'épaule"
  },
  {
   "id": "fig-poutre-4-107",
-  "nom": "Renversement latéral sans envol aussi avec appui sur un bras ou renversement latéral avec envol avant ou après l’appui des mains",
+  "nom": "Roue",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 204,
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.107, valeur A.",
+  "description": "Nom officiel FIG (élément 4.107, valeur A) : Renversement latéral sans envol aussi avec appui sur un bras ou renversement latéral avec envol avant ou après l’appui des mains",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Renversement latéral sans envol aussi avec appui sur un bras ou renversement latéral avec envol avant ou après l’appui des mains"
  },
  {
   "id": "fig-poutre-4-108",
-  "nom": "Renversement av. sans envol, avec/ sans appui alternatif des mains (Tinsica)",
+  "nom": "Renversement avant",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 205,
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.108, valeur A.",
+  "description": "Nom officiel FIG (élément 4.108, valeur A) : Renversement av. sans envol, avec/ sans appui alternatif des mains (Tinsica)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Renversement av. sans envol, avec/ sans appui alternatif des mains (Tinsica)"
  },
  {
   "id": "fig-poutre-4-108-2",
-  "nom": "Renversement av.- ar. sans envol (tic-tac)",
+  "nom": "Tic-tac",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 206,
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.108, valeur A.",
+  "description": "Nom officiel FIG (élément 4.108, valeur A) : Renversement av.- ar. sans envol (tic-tac)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Renversement av.- ar. sans envol (tic-tac)"
  },
  {
   "id": "fig-poutre-4-208",
-  "nom": "Renversement av. sans envol avec appui d’un bras",
+  "nom": "Renversement avant un bras",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 207,
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.208, valeur B.",
+  "description": "Nom officiel FIG (élément 4.208, valeur B) : Renversement av. sans envol avec appui d’un bras",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Renversement av. sans envol avec appui d’un bras"
  },
  {
   "id": "fig-poutre-4-109",
-  "nom": "Renversement ar. sans envol avec/sans appui alternatif des mains aussi avec élan au siège",
+  "nom": "Renversement arrière",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 208,
   "themes": [
    "Acrobaties arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.109, valeur A.",
+  "description": "Nom officiel FIG (élément 4.109, valeur A) : Renversement ar. sans envol avec/sans appui alternatif des mains aussi avec élan au siège",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Renversement ar. sans envol avec/sans appui alternatif des mains aussi avec élan au siège"
  },
  {
   "id": "fig-poutre-4-209",
-  "nom": "Renversement ar. sans envol avec appui sur un bras",
+  "nom": "Renversement arrière un bras",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 209,
   "themes": [
    "Acrobaties arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.209, valeur B.",
+  "description": "Nom officiel FIG (élément 4.209, valeur B) : Renversement ar. sans envol avec appui sur un bras",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Renversement ar. sans envol avec appui sur un bras"
  },
  {
   "id": "fig-poutre-4-210",
-  "nom": "Du siège groupé une jambe tendue en av. – renversement ar. sans envol (Valdez)",
+  "nom": "Valdez",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 210,
   "themes": [
    "Acrobaties arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.210, valeur B.",
+  "description": "Nom officiel FIG (élément 4.210, valeur B) : Du siège groupé une jambe tendue en av. – renversement ar. sans envol (Valdez)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Du siège groupé une jambe tendue en av. – renversement ar. sans envol (Valdez)"
  },
  {
   "id": "fig-poutre-5-201",
-  "nom": "Renversement av. avec envol, réception sur 1ou 2 jambes (même élément) aussi avec appui d’un bras",
+  "nom": "Renversement avant avec envol",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 211,
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 5.201, valeur B.",
+  "description": "Nom officiel FIG (élément 5.201, valeur B) : Renversement av. avec envol, réception sur 1ou 2 jambes (même élément) aussi avec appui d’un bras",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Renversement av. avec envol, réception sur 1ou 2 jambes (même élément) aussi avec appui d’un bras"
  },
  {
   "id": "fig-poutre-5-202",
-  "nom": "Flic-flac réception 2 pieds",
+  "nom": "Flic-flac",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 212,
   "themes": [
    "Acrobaties arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 5.202, valeur B.",
+  "description": "Nom officiel FIG (élément 5.202, valeur B) : Flic-flac réception 2 pieds",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Flic-flac réception 2 pieds"
  },
  {
   "id": "fig-poutre-5-204",
-  "nom": "Flic-flac avec jambes décalées - aussi avec appui d’un bras",
+  "nom": "Flic-flac jambes décalées",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 213,
   "themes": [
    "Acrobaties arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 5.204, valeur B.",
+  "description": "Nom officiel FIG (élément 5.204, valeur B) : Flic-flac avec jambes décalées - aussi avec appui d’un bras",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Flic-flac avec jambes décalées - aussi avec appui d’un bras"
  },
  {
   "id": "fig-poutre-5-206",
-  "nom": "Flic-flac Auerbach, aussi avec appui d’un bras",
+  "nom": "Flic-flac Auerbach",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 214,
   "themes": [
    "Acrobaties arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 5.206, valeur B.",
+  "description": "Nom officiel FIG (élément 5.206, valeur B) : Flic-flac Auerbach, aussi avec appui d’un bras",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Flic-flac Auerbach, aussi avec appui d’un bras"
  },
  {
   "id": "fig-poutre-5-207",
-  "nom": "Flic flac ou Flic flac Auerbach avec grande phase d’envol et s’abaisser au siège à cheval",
+  "nom": "Flic-flac au siège à cheval",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 215,
   "themes": [
    "Acrobaties arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 5.207, valeur B.",
+  "description": "Nom officiel FIG (élément 5.207, valeur B) : Flic flac ou Flic flac Auerbach avec grande phase d’envol et s’abaisser au siège à cheval",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Flic flac ou Flic flac Auerbach avec grande phase d’envol et s’abaisser au siège à cheval"
  },
  {
   "id": "fig-poutre-5-208",
@@ -1808,364 +1923,387 @@
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 5.208, valeur B.",
+  "description": "Nom officiel FIG (élément 5.208, valeur B) : Rondade",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Rondade"
  },
  {
   "id": "fig-poutre-6-101",
-  "nom": "Renversement av. libre avec ½ vrille (180°)",
+  "nom": "Sortie renversement avant ½ vrille",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 217,
   "themes": [
    "Sorties"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 6.101, valeur A.",
+  "description": "Nom officiel FIG (élément 6.101, valeur A) : Renversement av. libre avec ½ vrille (180°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Renversement av. libre avec ½ vrille (180°)"
  },
  {
   "id": "fig-poutre-6-201",
-  "nom": "Renversement av. libre avec 1/1 vrille (360°)",
+  "nom": "Sortie renversement avant 1/1 vrille",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 218,
   "themes": [
    "Sorties"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 6.201, valeur B.",
+  "description": "Nom officiel FIG (élément 6.201, valeur B) : Renversement av. libre avec 1/1 vrille (360°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Renversement av. libre avec 1/1 vrille (360°)"
  },
  {
   "id": "fig-poutre-6-201-2",
-  "nom": "Renversement lateral libre avec ½ vrille (180°)",
+  "nom": "Sortie roue libre ½ vrille",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 219,
   "themes": [
    "Sorties"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 6.201, valeur B.",
+  "description": "Nom officiel FIG (élément 6.201, valeur B) : Renversement lateral libre avec ½ vrille (180°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Renversement lateral libre avec ½ vrille (180°)"
  },
  {
   "id": "fig-poutre-6-102",
-  "nom": "Salto av. groupé ou carpé - aussi avec ½ vrille (180°)",
+  "nom": "Sortie salto avant groupé",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 220,
   "themes": [
    "Sorties"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 6.102, valeur A.",
+  "description": "Nom officiel FIG (élément 6.102, valeur A) : Salto av. groupé ou carpé - aussi avec ½ vrille (180°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Salto av. groupé ou carpé - aussi avec ½ vrille (180°)"
  },
  {
   "id": "fig-poutre-6-202",
-  "nom": "Salto av. tendu - aussi avec ½ vrille (180°)",
+  "nom": "Sortie salto avant tendu",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 221,
   "themes": [
    "Sorties"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 6.202, valeur B.",
+  "description": "Nom officiel FIG (élément 6.202, valeur B) : Salto av. tendu - aussi avec ½ vrille (180°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Salto av. tendu - aussi avec ½ vrille (180°)"
  },
  {
   "id": "fig-poutre-6-202-2",
-  "nom": "Salto av. groupé avec 1/1 vrille (360°)",
+  "nom": "Sortie salto avant 1/1 vrille",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 222,
   "themes": [
    "Sorties"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 6.202, valeur B.",
+  "description": "Nom officiel FIG (élément 6.202, valeur B) : Salto av. groupé avec 1/1 vrille (360°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Salto av. groupé avec 1/1 vrille (360°)"
  },
  {
   "id": "fig-poutre-6-203",
-  "nom": "Saut en ar. avec ½ vrille (180°), salto av. groupé ou carpé (Twist)",
+  "nom": "Sortie twist",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 223,
   "themes": [
    "Sorties"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 6.203, valeur B.",
+  "description": "Nom officiel FIG (élément 6.203, valeur B) : Saut en ar. avec ½ vrille (180°), salto av. groupé ou carpé (Twist)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut en ar. avec ½ vrille (180°), salto av. groupé ou carpé (Twist)"
  },
  {
   "id": "fig-poutre-6-104",
-  "nom": "Salto ar. groupé, carpé ou tendu - aussi avec ½ vrille (180°)",
+  "nom": "Sortie salto arrière",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 224,
   "themes": [
    "Sorties"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 6.104, valeur A.",
+  "description": "Nom officiel FIG (élément 6.104, valeur A) : Salto ar. groupé, carpé ou tendu - aussi avec ½ vrille (180°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Salto ar. groupé, carpé ou tendu - aussi avec ½ vrille (180°)"
  },
  {
   "id": "fig-poutre-6-204",
-  "nom": "Salto ar. groupé ou tendu avec 1/1 vrille (360°)",
+  "nom": "Sortie salto arrière 1/1 vrille",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 225,
   "themes": [
    "Sorties"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 6.204, valeur B.",
+  "description": "Nom officiel FIG (élément 6.204, valeur B) : Salto ar. groupé ou tendu avec 1/1 vrille (360°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Salto ar. groupé ou tendu avec 1/1 vrille (360°)"
  },
  {
   "id": "fig-poutre-6-106",
-  "nom": "Salto Auerbach groupé, carpé ou tendu sur le côté de la poutre, aussi avec ½ vrille (180°) (groupé ou tendu)",
+  "nom": "Sortie salto Auerbach sur le côté",
   "agres": "poutre",
   "niveau": 1,
   "ordre": 226,
   "themes": [
    "Sorties"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 6.106, valeur A.",
+  "description": "Nom officiel FIG (élément 6.106, valeur A) : Salto Auerbach groupé, carpé ou tendu sur le côté de la poutre, aussi avec ½ vrille (180°) (groupé ou tendu)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Salto Auerbach groupé, carpé ou tendu sur le côté de la poutre, aussi avec ½ vrille (180°) (groupé ou tendu)"
  },
  {
   "id": "fig-poutre-6-206",
-  "nom": "Salto Auerbach groupé ou tendu avec 1/1 vrille (360°) sur le côté de la poutre",
+  "nom": "Sortie Auerbach 1/1 vrille",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 227,
   "themes": [
    "Sorties"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 6.206, valeur B.",
+  "description": "Nom officiel FIG (élément 6.206, valeur B) : Salto Auerbach groupé ou tendu avec 1/1 vrille (360°) sur le côté de la poutre",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Salto Auerbach groupé ou tendu avec 1/1 vrille (360°) sur le côté de la poutre"
  },
  {
   "id": "fig-poutre-6-207",
-  "nom": "Salto Auerbach groupé ou carpé au bout de la poutre",
+  "nom": "Sortie Auerbach au bout",
   "agres": "poutre",
   "niveau": 2,
   "ordre": 228,
   "themes": [
    "Sorties"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 6.207, valeur B.",
+  "description": "Nom officiel FIG (élément 6.207, valeur B) : Salto Auerbach groupé ou carpé au bout de la poutre",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Salto Auerbach groupé ou carpé au bout de la poutre"
  },
  {
   "id": "fig-sol-1-101",
-  "nom": "Saut grand jeté (écart de jambes 180°)",
+  "nom": "Grand jeté",
   "agres": "sol",
   "niveau": 1,
   "ordre": 229,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.101, valeur A.",
+  "description": "Nom officiel FIG (élément 1.101, valeur A) : Saut grand jeté (écart de jambes 180°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut grand jeté (écart de jambes 180°)"
  },
  {
   "id": "fig-sol-1-201",
-  "nom": "Saut grand jeté avec ½ tour (180°)",
+  "nom": "Grand jeté ½ tour",
   "agres": "sol",
   "niveau": 2,
   "ordre": 230,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.201, valeur B.",
+  "description": "Nom officiel FIG (élément 1.201, valeur B) : Saut grand jeté avec ½ tour (180°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut grand jeté avec ½ tour (180°)"
  },
  {
   "id": "fig-sol-1-202",
-  "nom": "Saut fouetté avec changement de jambe au grand-écart transversal (écart des jambes 180°) - aussi en position pied tête (tour jeté)",
+  "nom": "Tour jeté",
   "agres": "sol",
   "niveau": 2,
   "ordre": 231,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.202, valeur B.",
+  "description": "Nom officiel FIG (élément 1.202, valeur B) : Saut fouetté avec changement de jambe au grand-écart transversal (écart des jambes 180°) - aussi en position pied tête (tour jeté)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut fouetté avec changement de jambe au grand-écart transversal (écart des jambes 180°) - aussi en position pied tête (tour jeté)"
  },
  {
   "id": "fig-sol-1-103",
-  "nom": "Saut groupé (appel 2 pieds) en écartant les jambes au grand-écart transversal (180°) pendant l'envol",
+  "nom": "Saut groupé écarté",
   "agres": "sol",
   "niveau": 1,
   "ordre": 232,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.103, valeur A.",
+  "description": "Nom officiel FIG (élément 1.103, valeur A) : Saut groupé (appel 2 pieds) en écartant les jambes au grand-écart transversal (180°) pendant l'envol",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut groupé (appel 2 pieds) en écartant les jambes au grand-écart transversal (180°) pendant l'envol"
  },
  {
   "id": "fig-sol-1-203",
-  "nom": "Butterfly av. buste parallèle au sol, légèrement cambré, jambes écartées et pieds au-dessus de la hauteur des hanches pendant l’envol",
+  "nom": "Butterfly avant",
   "agres": "sol",
   "niveau": 2,
   "ordre": 233,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.203, valeur B.",
+  "description": "Nom officiel FIG (élément 1.203, valeur B) : Butterfly av. buste parallèle au sol, légèrement cambré, jambes écartées et pieds au-dessus de la hauteur des hanches pendant l’envol",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Butterfly av. buste parallèle au sol, légèrement cambré, jambes écartées et pieds au-dessus de la hauteur des hanches pendant l’envol"
  },
  {
   "id": "fig-sol-1-203-2",
-  "nom": "Butterfly ar. buste parallèle au sol, légèrement cambré, jambes écartées et pieds à ou légèrement au-dessous de la hauteur des hanches pendant l’envol",
+  "nom": "Butterfly arrière",
   "agres": "sol",
   "niveau": 2,
   "ordre": 234,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.203, valeur B.",
+  "description": "Nom officiel FIG (élément 1.203, valeur B) : Butterfly ar. buste parallèle au sol, légèrement cambré, jambes écartées et pieds à ou légèrement au-dessous de la hauteur des hanches pendant l’envol",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Butterfly ar. buste parallèle au sol, légèrement cambré, jambes écartées et pieds à ou légèrement au-dessous de la hauteur des hanches pendant l’envol"
  },
  {
   "id": "fig-sol-1-104",
-  "nom": "Saut grand jeté avec ¼ tour (90°) à la position carpé-écarté (deux jambes au-dessus de l’horizontale) ou écart latéral, réception sur un ou deux pieds.",
+  "nom": "Grand jeté ¼ tour carpé écarté",
   "agres": "sol",
   "niveau": 1,
   "ordre": 235,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.104, valeur A.",
+  "description": "Nom officiel FIG (élément 1.104, valeur A) : Saut grand jeté avec ¼ tour (90°) à la position carpé-écarté (deux jambes au-dessus de l’horizontale) ou écart latéral, réception sur un ou deux pieds.",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut grand jeté avec ¼ tour (90°) à la position carpé-écarté (deux jambes au-dessus de l’horizontale) ou écart latéral, réception sur un ou deux pieds."
  },
  {
   "id": "fig-sol-1-204",
-  "nom": "Saut grand jeté changement de jambe avec ¼ de tour (90°) au grand-écart latéral ou à la position carpé-écarté (deux jambes au-dessus de l’horizontale) (Johnson)",
+  "nom": "Johnson",
   "agres": "sol",
   "niveau": 2,
   "ordre": 236,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.204, valeur B.",
+  "description": "Nom officiel FIG (élément 1.204, valeur B) : Saut grand jeté changement de jambe avec ¼ de tour (90°) au grand-écart latéral ou à la position carpé-écarté (deux jambes au-dessus de l’horizontale) (Johnson)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut grand jeté changement de jambe avec ¼ de tour (90°) au grand-écart latéral ou à la position carpé-écarté (deux jambes au-dessus de l’horizontale) (Johnson)"
  },
  {
   "id": "fig-sol-1-105",
-  "nom": "Saut grand jeté changement de jambe à la position saut cosaque",
+  "nom": "Grand jeté changement cosaque",
   "agres": "sol",
   "niveau": 1,
   "ordre": 237,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.105, valeur A.",
+  "description": "Nom officiel FIG (élément 1.105, valeur A) : Saut grand jeté changement de jambe à la position saut cosaque",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut grand jeté changement de jambe à la position saut cosaque"
  },
  {
   "id": "fig-sol-1-205",
-  "nom": "Saut grand jeté changement de jambe (élan jambe libre à 45°) au grand écart transversal (angle d'écart 180° < après le changement) (saut grand jeté changement de jambe)",
+  "nom": "Grand jeté changement de jambe",
   "agres": "sol",
   "niveau": 2,
   "ordre": 238,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.205, valeur B.",
+  "description": "Nom officiel FIG (élément 1.205, valeur B) : Saut grand jeté changement de jambe (élan jambe libre à 45°) au grand écart transversal (angle d'écart 180° < après le changement) (saut grand jeté changement de jambe)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut grand jeté changement de jambe (élan jambe libre à 45°) au grand écart transversal (angle d'écart 180° < après le changement) (saut grand jeté changement de jambe)"
  },
  {
   "id": "fig-sol-1-106",
@@ -2176,684 +2314,727 @@
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.106, valeur A.",
+  "description": "Nom officiel FIG (élément 1.106, valeur A) : Saut carpé",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut carpé"
  },
  {
   "id": "fig-sol-1-206",
-  "nom": "Saut cambré (appel deux pieds) avec le haut du dos et tête en extension avec les pieds touchant presque la tête (saut de mouton)",
+  "nom": "Saut de mouton",
   "agres": "sol",
   "niveau": 2,
   "ordre": 240,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.206, valeur B.",
+  "description": "Nom officiel FIG (élément 1.206, valeur B) : Saut cambré (appel deux pieds) avec le haut du dos et tête en extension avec les pieds touchant presque la tête (saut de mouton)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut cambré (appel deux pieds) avec le haut du dos et tête en extension avec les pieds touchant presque la tête (saut de mouton)"
  },
  {
   "id": "fig-sol-1-107",
-  "nom": "Saut (appel 2 pieds) carpé-écarté (deux jambes au-dessus de l’horizontale) ou saut écart latéral (écart de jambes180°)",
+  "nom": "Saut carpé écarté",
   "agres": "sol",
   "niveau": 1,
   "ordre": 241,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.107, valeur A.",
+  "description": "Nom officiel FIG (élément 1.107, valeur A) : Saut (appel 2 pieds) carpé-écarté (deux jambes au-dessus de l’horizontale) ou saut écart latéral (écart de jambes180°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut (appel 2 pieds) carpé-écarté (deux jambes au-dessus de l’horizontale) ou saut écart latéral (écart de jambes180°)"
  },
  {
   "id": "fig-sol-1-207",
-  "nom": "Saut (appel 2 pieds) carpé-écarté ou saut écart latéral avec ½ tour (180°)",
+  "nom": "Saut carpé écarté ½ tour",
   "agres": "sol",
   "niveau": 2,
   "ordre": 242,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.207, valeur B.",
+  "description": "Nom officiel FIG (élément 1.207, valeur B) : Saut (appel 2 pieds) carpé-écarté ou saut écart latéral avec ½ tour (180°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut (appel 2 pieds) carpé-écarté ou saut écart latéral avec ½ tour (180°)"
  },
  {
   "id": "fig-sol-1-207-2",
-  "nom": "Saut écart (appel 2 pieds) avec ½ tour",
+  "nom": "Saut écart ½ tour",
   "agres": "sol",
   "niveau": 2,
   "ordre": 243,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.207, valeur B.",
+  "description": "Nom officiel FIG (élément 1.207, valeur B) : Saut écart (appel 2 pieds) avec ½ tour",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut écart (appel 2 pieds) avec ½ tour"
  },
  {
   "id": "fig-sol-1-108",
-  "nom": "Saut (appel 2 pieds) carpé-écarté (deux jambes au-dessus de l’horizontale) ou saut écart latéral, réception en appui couché facial aussi avec ½ tour (180°)",
+  "nom": "Saut carpé écarté à plat ventre",
   "agres": "sol",
   "niveau": 1,
   "ordre": 244,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.108, valeur A.",
+  "description": "Nom officiel FIG (élément 1.108, valeur A) : Saut (appel 2 pieds) carpé-écarté (deux jambes au-dessus de l’horizontale) ou saut écart latéral, réception en appui couché facial aussi avec ½ tour (180°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut (appel 2 pieds) carpé-écarté (deux jambes au-dessus de l’horizontale) ou saut écart latéral, réception en appui couché facial aussi avec ½ tour (180°)"
  },
  {
   "id": "fig-sol-1-108-2",
-  "nom": "Saut (appel 1 pied) avec 1/1 tour (360°) à la position écartée et réception à l’appui couché facial",
+  "nom": "Saut 1/1 tour à plat ventre",
   "agres": "sol",
   "niveau": 1,
   "ordre": 245,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.108, valeur A.",
+  "description": "Nom officiel FIG (élément 1.108, valeur A) : Saut (appel 1 pied) avec 1/1 tour (360°) à la position écartée et réception à l’appui couché facial",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut (appel 1 pied) avec 1/1 tour (360°) à la position écartée et réception à l’appui couché facial"
  },
  {
   "id": "fig-sol-1-208",
-  "nom": "Saut (appel 2 pieds) carpé-écarté (deux jambes au-dessus de l’horizontale) ou saut écart latéral, avec 1/1tour (360°) réception en appui couché facial",
+  "nom": "Saut carpé écarté 1/1 tour à plat ventre",
   "agres": "sol",
   "niveau": 2,
   "ordre": 246,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.208, valeur B.",
+  "description": "Nom officiel FIG (élément 1.208, valeur B) : Saut (appel 2 pieds) carpé-écarté (deux jambes au-dessus de l’horizontale) ou saut écart latéral, avec 1/1tour (360°) réception en appui couché facial",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut (appel 2 pieds) carpé-écarté (deux jambes au-dessus de l’horizontale) ou saut écart latéral, avec 1/1tour (360°) réception en appui couché facial"
  },
  {
   "id": "fig-sol-1-208-2",
-  "nom": "Saut (appel 1 pied) avec 1½ tour (540°) à l’horizontale, réception à l'appui couché facial",
+  "nom": "Saut 1½ tour à plat ventre",
   "agres": "sol",
   "niveau": 2,
   "ordre": 247,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.208, valeur B.",
+  "description": "Nom officiel FIG (élément 1.208, valeur B) : Saut (appel 1 pied) avec 1½ tour (540°) à l’horizontale, réception à l'appui couché facial",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut (appel 1 pied) avec 1½ tour (540°) à l’horizontale, réception à l'appui couché facial"
  },
  {
   "id": "fig-sol-1-109",
-  "nom": "Saut écart (appel 2 pieds) (écart de jambes 180°)",
+  "nom": "Saut écart",
   "agres": "sol",
   "niveau": 1,
   "ordre": 248,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.109, valeur A.",
+  "description": "Nom officiel FIG (élément 1.109, valeur A) : Saut écart (appel 2 pieds) (écart de jambes 180°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut écart (appel 2 pieds) (écart de jambes 180°)"
  },
  {
   "id": "fig-sol-1-109-2",
-  "nom": "Saut de biche (appel 2 pieds)",
+  "nom": "Saut de biche",
   "agres": "sol",
   "niveau": 1,
   "ordre": 249,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.109, valeur A.",
+  "description": "Nom officiel FIG (élément 1.109, valeur A) : Saut de biche (appel 2 pieds)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut de biche (appel 2 pieds)"
  },
  {
   "id": "fig-sol-1-109-3",
-  "nom": "Saut de biche (appel 2 pieds) avec ½ tour (180°)",
+  "nom": "Saut de biche ½ tour",
   "agres": "sol",
   "niveau": 1,
   "ordre": 250,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.109, valeur A.",
+  "description": "Nom officiel FIG (élément 1.109, valeur A) : Saut de biche (appel 2 pieds) avec ½ tour (180°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut de biche (appel 2 pieds) avec ½ tour (180°)"
  },
  {
   "id": "fig-sol-1-109-4",
-  "nom": "Sissonne (écart de jambes 180° en diagonal /45° du sol impulsion 2 pieds, réception 1 pied",
+  "nom": "Sissonne",
   "agres": "sol",
   "niveau": 1,
   "ordre": 251,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.109, valeur A.",
+  "description": "Nom officiel FIG (élément 1.109, valeur A) : Sissonne (écart de jambes 180° en diagonal /45° du sol impulsion 2 pieds, réception 1 pied",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Sissonne (écart de jambes 180° en diagonal /45° du sol impulsion 2 pieds, réception 1 pied"
  },
  {
   "id": "fig-sol-1-209",
-  "nom": "Saut pied tête (appel 2 pieds) (pied ar. à hauteur de la tête, corps cambré, tête en extension ar. écart de jambes 180°)",
+  "nom": "Saut pied-tête",
   "agres": "sol",
   "niveau": 2,
   "ordre": 252,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.209, valeur B.",
+  "description": "Nom officiel FIG (élément 1.209, valeur B) : Saut pied tête (appel 2 pieds) (pied ar. à hauteur de la tête, corps cambré, tête en extension ar. écart de jambes 180°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut pied tête (appel 2 pieds) (pied ar. à hauteur de la tête, corps cambré, tête en extension ar. écart de jambes 180°)"
  },
  {
   "id": "fig-sol-1-209-2",
-  "nom": "Saut de biche pied tête (appel deux pieds) les deux jambes fléchies (pied ar. à hauteur de tête, corps et tête en extension ar.)",
+  "nom": "Saut de biche pied-tête",
   "agres": "sol",
   "niveau": 2,
   "ordre": 253,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.209, valeur B.",
+  "description": "Nom officiel FIG (élément 1.209, valeur B) : Saut de biche pied tête (appel deux pieds) les deux jambes fléchies (pied ar. à hauteur de tête, corps et tête en extension ar.)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut de biche pied tête (appel deux pieds) les deux jambes fléchies (pied ar. à hauteur de tête, corps et tête en extension ar.)"
  },
  {
   "id": "fig-sol-1-209-3",
-  "nom": "Saut écart pied tête (appel 2 pieds) (écart de jambes 180°)",
+  "nom": "Saut écart pied-tête",
   "agres": "sol",
   "niveau": 2,
   "ordre": 254,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.209, valeur B.",
+  "description": "Nom officiel FIG (élément 1.209, valeur B) : Saut écart pied tête (appel 2 pieds) (écart de jambes 180°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut écart pied tête (appel 2 pieds) (écart de jambes 180°)"
  },
  {
   "id": "fig-sol-1-209-4",
-  "nom": "Saut écart pied tête (appel 2 pieds) avec ½ tour (180°) (Vulcan)",
+  "nom": "Saut écart pied-tête ½ tour",
   "agres": "sol",
   "niveau": 2,
   "ordre": 255,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.209, valeur B.",
+  "description": "Nom officiel FIG (élément 1.209, valeur B) : Saut écart pied tête (appel 2 pieds) avec ½ tour (180°) (Vulcan)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut écart pied tête (appel 2 pieds) avec ½ tour (180°) (Vulcan)"
  },
  {
   "id": "fig-sol-1-110",
-  "nom": "Saut vertical (appel 1 ou 2 pieds) avec 1/1 tour (360°)",
+  "nom": "Saut vertical 1/1 tour",
   "agres": "sol",
   "niveau": 1,
   "ordre": 256,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.110, valeur A.",
+  "description": "Nom officiel FIG (élément 1.110, valeur A) : Saut vertical (appel 1 ou 2 pieds) avec 1/1 tour (360°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut vertical (appel 1 ou 2 pieds) avec 1/1 tour (360°)"
  },
  {
   "id": "fig-sol-1-111",
-  "nom": "Saut avec changement alternatif des jambes (genoux au-dessus de l’horizontale) (Saut de chat)",
+  "nom": "Saut de chat",
   "agres": "sol",
   "niveau": 1,
   "ordre": 257,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.111, valeur A.",
+  "description": "Nom officiel FIG (élément 1.111, valeur A) : Saut avec changement alternatif des jambes (genoux au-dessus de l’horizontale) (Saut de chat)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut avec changement alternatif des jambes (genoux au-dessus de l’horizontale) (Saut de chat)"
  },
  {
   "id": "fig-sol-1-211",
-  "nom": "Saut de chat avec 1/1 tour (360°)",
+  "nom": "Saut de chat 1/1 tour",
   "agres": "sol",
   "niveau": 2,
   "ordre": 258,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.211, valeur B.",
+  "description": "Nom officiel FIG (élément 1.211, valeur B) : Saut de chat avec 1/1 tour (360°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut de chat avec 1/1 tour (360°)"
  },
  {
   "id": "fig-sol-1-112",
-  "nom": "Saut (appel 1 pied) avec ½ tour (180°) réception en arabesque avec jambe libre au - dessus de l’horizontal (saut fouetté)",
+  "nom": "Saut fouetté",
   "agres": "sol",
   "niveau": 1,
   "ordre": 259,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.112, valeur A.",
+  "description": "Nom officiel FIG (élément 1.112, valeur A) : Saut (appel 1 pied) avec ½ tour (180°) réception en arabesque avec jambe libre au - dessus de l’horizontal (saut fouetté)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut (appel 1 pied) avec ½ tour (180°) réception en arabesque avec jambe libre au - dessus de l’horizontal (saut fouetté)"
  },
  {
   "id": "fig-sol-1-212",
-  "nom": "Saut (appel 1 pied) avec ½ tour (180°) en écartant la jambe libre au-dessus de l'horizontale pendant tout le tour",
+  "nom": "Saut ½ tour jambe tendue",
   "agres": "sol",
   "niveau": 2,
   "ordre": 260,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.212, valeur B.",
+  "description": "Nom officiel FIG (élément 1.212, valeur B) : Saut (appel 1 pied) avec ½ tour (180°) en écartant la jambe libre au-dessus de l'horizontale pendant tout le tour",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut (appel 1 pied) avec ½ tour (180°) en écartant la jambe libre au-dessus de l'horizontale pendant tout le tour"
  },
  {
   "id": "fig-sol-1-213",
-  "nom": "Saut groupé (appel 1 ou 2 pieds) avec 1/1 tour (360º)",
+  "nom": "Saut groupé 1/1 tour",
   "agres": "sol",
   "niveau": 2,
   "ordre": 261,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.213, valeur B.",
+  "description": "Nom officiel FIG (élément 1.213, valeur B) : Saut groupé (appel 1 ou 2 pieds) avec 1/1 tour (360º)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut groupé (appel 1 ou 2 pieds) avec 1/1 tour (360º)"
  },
  {
   "id": "fig-sol-1-114",
-  "nom": "Saut (appel 1 ou 2 pieds) une jambe fléchie – l’autre tendue en avant au-dessus de l’horizontale, avec les genoux serrés (saut cosaque appel 1 ou 2 pieds)",
+  "nom": "Saut cosaque",
   "agres": "sol",
   "niveau": 1,
   "ordre": 262,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.114, valeur A.",
+  "description": "Nom officiel FIG (élément 1.114, valeur A) : Saut (appel 1 ou 2 pieds) une jambe fléchie – l’autre tendue en avant au-dessus de l’horizontale, avec les genoux serrés (saut cosaque appel 1 ou 2 pieds)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut (appel 1 ou 2 pieds) une jambe fléchie – l’autre tendue en avant au-dessus de l’horizontale, avec les genoux serrés (saut cosaque appel 1 ou 2 pieds)"
  },
  {
   "id": "fig-sol-1-214",
-  "nom": "Saut cosaque (appel 1ou 2 pieds) avec 1/1 tour (360°)",
+  "nom": "Saut cosaque 1/1 tour",
   "agres": "sol",
   "niveau": 2,
   "ordre": 263,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.214, valeur B.",
+  "description": "Nom officiel FIG (élément 1.214, valeur B) : Saut cosaque (appel 1ou 2 pieds) avec 1/1 tour (360°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut cosaque (appel 1ou 2 pieds) avec 1/1 tour (360°)"
  },
  {
   "id": "fig-sol-1-214-2",
-  "nom": "Saut cosaque (appel 1 ou 2 pieds) avec 1/1 tour (360°) – réception à l’appui couché facial",
+  "nom": "Saut cosaque 1/1 tour à plat ventre",
   "agres": "sol",
   "niveau": 2,
   "ordre": 264,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 1.214, valeur B.",
+  "description": "Nom officiel FIG (élément 1.214, valeur B) : Saut cosaque (appel 1 ou 2 pieds) avec 1/1 tour (360°) – réception à l’appui couché facial",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut cosaque (appel 1 ou 2 pieds) avec 1/1 tour (360°) – réception à l’appui couché facial"
  },
  {
   "id": "fig-sol-2-101",
-  "nom": "Pirouette 1/1 tour (360°) sur une jambe jambe libre à volonté au-dessous de l'horizontale",
+  "nom": "Pirouette 1/1 tour",
   "agres": "sol",
   "niveau": 1,
   "ordre": 265,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.101, valeur A.",
+  "description": "Nom officiel FIG (élément 2.101, valeur A) : Pirouette 1/1 tour (360°) sur une jambe jambe libre à volonté au-dessous de l'horizontale",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Pirouette 1/1 tour (360°) sur une jambe jambe libre à volonté au-dessous de l'horizontale"
  },
  {
   "id": "fig-sol-2-201",
-  "nom": "Pirouette 2/1 tours (720°) sur une jambe jambe libre à volonté au-dessous de l'horizontale",
+  "nom": "Pirouette 2/1 tours",
   "agres": "sol",
   "niveau": 2,
   "ordre": 266,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.201, valeur B.",
+  "description": "Nom officiel FIG (élément 2.201, valeur B) : Pirouette 2/1 tours (720°) sur une jambe jambe libre à volonté au-dessous de l'horizontale",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Pirouette 2/1 tours (720°) sur une jambe jambe libre à volonté au-dessous de l'horizontale"
  },
  {
   "id": "fig-sol-2-202",
-  "nom": "Pirouette 1/1 tour (360°) avec le talon de la jambe libre tendue en av. maintenu à l'horizontale pendant tout le tour, (jambe appui peut être tendue ou fléchies)",
+  "nom": "Pirouette jambe tendue devant",
   "agres": "sol",
   "niveau": 2,
   "ordre": 267,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.202, valeur B.",
+  "description": "Nom officiel FIG (élément 2.202, valeur B) : Pirouette 1/1 tour (360°) avec le talon de la jambe libre tendue en av. maintenu à l'horizontale pendant tout le tour, (jambe appui peut être tendue ou fléchies)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Pirouette 1/1 tour (360°) avec le talon de la jambe libre tendue en av. maintenu à l'horizontale pendant tout le tour, (jambe appui peut être tendue ou fléchies)"
  },
  {
   "id": "fig-sol-2-203",
-  "nom": "Pirouette 1/1 tour (360°) avec la jambe libre tenue en haut, écartée à 180°, pendant tout le tour",
+  "nom": "Pirouette jambe tenue en haut",
   "agres": "sol",
   "niveau": 2,
   "ordre": 268,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.203, valeur B.",
+  "description": "Nom officiel FIG (élément 2.203, valeur B) : Pirouette 1/1 tour (360°) avec la jambe libre tenue en haut, écartée à 180°, pendant tout le tour",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Pirouette 1/1 tour (360°) avec la jambe libre tenue en haut, écartée à 180°, pendant tout le tour"
  },
  {
   "id": "fig-sol-2-204",
-  "nom": "Pirouette 1/1 tour (360°) jambe ar. en attitude (genou de la jambe libre à l’horizontale pendant tout le tour)",
+  "nom": "Pirouette en attitude",
   "agres": "sol",
   "niveau": 2,
   "ordre": 269,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.204, valeur B.",
+  "description": "Nom officiel FIG (élément 2.204, valeur B) : Pirouette 1/1 tour (360°) jambe ar. en attitude (genou de la jambe libre à l’horizontale pendant tout le tour)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Pirouette 1/1 tour (360°) jambe ar. en attitude (genou de la jambe libre à l’horizontale pendant tout le tour)"
  },
  {
   "id": "fig-sol-2-205",
-  "nom": "Pirouette 1/1 tour (360°) en arabesque avec jambe ar. libre au-dessus de l’horizontale pendant tout le tour",
+  "nom": "Pirouette en arabesque",
   "agres": "sol",
   "niveau": 2,
   "ordre": 270,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.205, valeur B.",
+  "description": "Nom officiel FIG (élément 2.205, valeur B) : Pirouette 1/1 tour (360°) en arabesque avec jambe ar. libre au-dessus de l’horizontale pendant tout le tour",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Pirouette 1/1 tour (360°) en arabesque avec jambe ar. libre au-dessus de l’horizontale pendant tout le tour"
  },
  {
   "id": "fig-sol-2-206",
-  "nom": "Pirouette plongée 1/1 tour (360°) en position de grand écart sans toucher le sol avec les mains",
+  "nom": "Pirouette plongée",
   "agres": "sol",
   "niveau": 2,
   "ordre": 271,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.206, valeur B.",
+  "description": "Nom officiel FIG (élément 2.206, valeur B) : Pirouette plongée 1/1 tour (360°) en position de grand écart sans toucher le sol avec les mains",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Pirouette plongée 1/1 tour (360°) en position de grand écart sans toucher le sol avec les mains"
  },
  {
   "id": "fig-sol-2-207",
-  "nom": "Pirouette 1/1 tour (360°) à la station groupée sur une jambe jambe libre tendue pendant tout le tour",
+  "nom": "Tour accroupi 1/1",
   "agres": "sol",
   "niveau": 2,
   "ordre": 272,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.207, valeur B.",
+  "description": "Nom officiel FIG (élément 2.207, valeur B) : Pirouette 1/1 tour (360°) à la station groupée sur une jambe jambe libre tendue pendant tout le tour",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Pirouette 1/1 tour (360°) à la station groupée sur une jambe jambe libre tendue pendant tout le tour"
  },
  {
   "id": "fig-sol-2-208",
-  "nom": "2/1 tours ou plus (720°) sur le dos (angle tronc-jambes fermé)",
+  "nom": "Tours sur le dos",
   "agres": "sol",
   "niveau": 2,
   "ordre": 273,
   "themes": [
    "Éléments gymniques"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 2.208, valeur B.",
+  "description": "Nom officiel FIG (élément 2.208, valeur B) : 2/1 tours ou plus (720°) sur le dos (angle tronc-jambes fermé)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "2/1 tours ou plus (720°) sur le dos (angle tronc-jambes fermé)"
  },
  {
   "id": "fig-sol-3-101",
-  "nom": "Saut, élan ou élévation à l'atr retour libre, aussi avec ½ à 1/1 tour (180°- 360°) à l'atr",
+  "nom": "ATR avec ½ ou 1/1 tour",
   "agres": "sol",
   "niveau": 1,
   "ordre": 274,
   "themes": [
    "ATR et variantes"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 3.101, valeur A.",
+  "description": "Nom officiel FIG (élément 3.101, valeur A) : Saut, élan ou élévation à l'atr retour libre, aussi avec ½ à 1/1 tour (180°- 360°) à l'atr",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut, élan ou élévation à l'atr retour libre, aussi avec ½ à 1/1 tour (180°- 360°) à l'atr"
  },
  {
   "id": "fig-sol-3-201",
-  "nom": "Saut, élan ou élévation à l'atr avec 1½ à 2/1 tours (560°- 720°) à l'atr - retour libre",
+  "nom": "ATR avec 1½ ou 2/1 tours",
   "agres": "sol",
   "niveau": 2,
   "ordre": 275,
   "themes": [
    "ATR et variantes"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 3.201, valeur B.",
+  "description": "Nom officiel FIG (élément 3.201, valeur B) : Saut, élan ou élévation à l'atr avec 1½ à 2/1 tours (560°- 720°) à l'atr - retour libre",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut, élan ou élévation à l'atr avec 1½ à 2/1 tours (560°- 720°) à l'atr - retour libre"
  },
  {
   "id": "fig-sol-3-102",
-  "nom": "Saut de poisson, roulade avant",
+  "nom": "Saut de poisson roulade",
   "agres": "sol",
   "niveau": 1,
   "ordre": 276,
   "themes": [
    "Roulades"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 3.102, valeur A.",
+  "description": "Nom officiel FIG (élément 3.102, valeur A) : Saut de poisson, roulade avant",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut de poisson, roulade avant"
  },
  {
   "id": "fig-sol-3-103",
-  "nom": "Roulade ar. à l'atr avec ½ ou 1/1 tour (180 °- 360°) à l'atr",
+  "nom": "Roulade arrière à l'ATR avec tour",
   "agres": "sol",
   "niveau": 1,
   "ordre": 277,
   "themes": [
    "Roulades"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 3.103, valeur A.",
+  "description": "Nom officiel FIG (élément 3.103, valeur A) : Roulade ar. à l'atr avec ½ ou 1/1 tour (180 °- 360°) à l'atr",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Roulade ar. à l'atr avec ½ ou 1/1 tour (180 °- 360°) à l'atr"
  },
  {
   "id": "fig-sol-3-203",
-  "nom": "Roulade ar. à l'atr avec 1½ - 2/1 tours (540° - 720°) à l'atr",
+  "nom": "Roulade arrière à l'ATR 1½ tour",
   "agres": "sol",
   "niveau": 2,
   "ordre": 278,
   "themes": [
    "Roulades"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 3.203, valeur B.",
+  "description": "Nom officiel FIG (élément 3.203, valeur B) : Roulade ar. à l'atr avec 1½ - 2/1 tours (540° - 720°) à l'atr",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Roulade ar. à l'atr avec 1½ - 2/1 tours (540° - 720°) à l'atr"
  },
  {
   "id": "fig-sol-3-104",
-  "nom": "Renversement ar. sans envol de la station ou du siège groupé, une jambe tendue en av. jusqu'à l'atr – 1/1 tour (360°) à l'atr – retour libre",
+  "nom": "Renversement arrière et 1/1 tour à l'ATR",
   "agres": "sol",
   "niveau": 1,
   "ordre": 279,
   "themes": [
    "ATR et variantes"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 3.104, valeur A.",
+  "description": "Nom officiel FIG (élément 3.104, valeur A) : Renversement ar. sans envol de la station ou du siège groupé, une jambe tendue en av. jusqu'à l'atr – 1/1 tour (360°) à l'atr – retour libre",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Renversement ar. sans envol de la station ou du siège groupé, une jambe tendue en av. jusqu'à l'atr – 1/1 tour (360°) à l'atr – retour libre"
  },
  {
   "id": "fig-sol-3-105",
-  "nom": "Renversement av. avec envol – appel d’1 pied ou renversement av. avec envol appel des 2 pieds – avec ou sans phase de balance libre avant l'appui des mains – réception libre",
+  "nom": "Renversement avant avec envol",
   "agres": "sol",
   "niveau": 1,
   "ordre": 280,
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 3.105, valeur A.",
+  "description": "Nom officiel FIG (élément 3.105, valeur A) : Renversement av. avec envol – appel d’1 pied ou renversement av. avec envol appel des 2 pieds – avec ou sans phase de balance libre avant l'appui des mains – réception libre",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Renversement av. avec envol – appel d’1 pied ou renversement av. avec envol appel des 2 pieds – avec ou sans phase de balance libre avant l'appui des mains – réception libre"
  },
  {
   "id": "fig-sol-3-105-2",
-  "nom": "Saut extension en ar. avec ½ vrille (180°) et renversement av. avec envol – réception libre",
+  "nom": "Saut ½ vrille et renversement avant",
   "agres": "sol",
   "niveau": 1,
   "ordre": 281,
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 3.105, valeur A.",
+  "description": "Nom officiel FIG (élément 3.105, valeur A) : Saut extension en ar. avec ½ vrille (180°) et renversement av. avec envol – réception libre",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut extension en ar. avec ½ vrille (180°) et renversement av. avec envol – réception libre"
  },
  {
   "id": "fig-sol-3-106",
@@ -2864,204 +3045,217 @@
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 3.106, valeur A.",
+  "description": "Nom officiel FIG (élément 3.106, valeur A) : Rondade",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Rondade"
  },
  {
   "id": "fig-sol-3-107",
-  "nom": "Toutes les variantes de flic-flac et de flic-flac Auerbach, aussi avec appui sur un bras",
+  "nom": "Flic-flac",
   "agres": "sol",
   "niveau": 1,
   "ordre": 283,
   "themes": [
    "Acrobaties arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 3.107, valeur A.",
+  "description": "Nom officiel FIG (élément 3.107, valeur A) : Toutes les variantes de flic-flac et de flic-flac Auerbach, aussi avec appui sur un bras",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Toutes les variantes de flic-flac et de flic-flac Auerbach, aussi avec appui sur un bras"
  },
  {
   "id": "fig-sol-3-107-2",
-  "nom": "Saut extension en ar. avec ¼ de vrille (90°) – renversement latéral libre – continuant avec ¼ de vrille (90°) à l'appui couché facial (Tsavdaridou)",
+  "nom": "Saut ¼ vrille et roue à plat ventre",
   "agres": "sol",
   "niveau": 1,
   "ordre": 284,
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 3.107, valeur A.",
+  "description": "Nom officiel FIG (élément 3.107, valeur A) : Saut extension en ar. avec ¼ de vrille (90°) – renversement latéral libre – continuant avec ¼ de vrille (90°) à l'appui couché facial (Tsavdaridou)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Saut extension en ar. avec ¼ de vrille (90°) – renversement latéral libre – continuant avec ¼ de vrille (90°) à l'appui couché facial (Tsavdaridou)"
  },
  {
   "id": "fig-sol-3-207",
-  "nom": "Flic-flac avec 1/1 vrille (360°) avant l'appui des mains",
+  "nom": "Flic-flac 1/1 vrille",
   "agres": "sol",
   "niveau": 2,
   "ordre": 285,
   "themes": [
    "Acrobaties arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 3.207, valeur B.",
+  "description": "Nom officiel FIG (élément 3.207, valeur B) : Flic-flac avec 1/1 vrille (360°) avant l'appui des mains",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Flic-flac avec 1/1 vrille (360°) avant l'appui des mains"
  },
  {
   "id": "fig-sol-4-101",
-  "nom": "Salto av. groupé,ou carpé",
+  "nom": "Salto avant groupé ou carpé",
   "agres": "sol",
   "niveau": 1,
   "ordre": 286,
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.101, valeur A.",
+  "description": "Nom officiel FIG (élément 4.101, valeur A) : Salto av. groupé,ou carpé",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Salto av. groupé,ou carpé"
  },
  {
   "id": "fig-sol-4-201",
-  "nom": "Salto av. groupé avec ½ ou 1/1 vrille (180° ou 360°) aussi salto avant carpé avec ½ vrille (180°)",
+  "nom": "Salto avant avec vrille",
   "agres": "sol",
   "niveau": 2,
   "ordre": 287,
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.201, valeur B.",
+  "description": "Nom officiel FIG (élément 4.201, valeur B) : Salto av. groupé avec ½ ou 1/1 vrille (180° ou 360°) aussi salto avant carpé avec ½ vrille (180°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Salto av. groupé avec ½ ou 1/1 vrille (180° ou 360°) aussi salto avant carpé avec ½ vrille (180°)"
  },
  {
   "id": "fig-sol-4-202",
-  "nom": "Salto av. tendu, aussi avec ½ vrille (180°)",
+  "nom": "Salto avant tendu",
   "agres": "sol",
   "niveau": 2,
   "ordre": 288,
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.202, valeur B.",
+  "description": "Nom officiel FIG (élément 4.202, valeur B) : Salto av. tendu, aussi avec ½ vrille (180°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Salto av. tendu, aussi avec ½ vrille (180°)"
  },
  {
   "id": "fig-sol-4-103",
-  "nom": "Renversement av. libre",
+  "nom": "Renversement avant aérien",
   "agres": "sol",
   "niveau": 1,
   "ordre": 289,
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.103, valeur A.",
+  "description": "Nom officiel FIG (élément 4.103, valeur A) : Renversement av. libre",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Renversement av. libre"
  },
  {
   "id": "fig-sol-4-104",
-  "nom": "Renversement latéral libre ou rondade libre",
+  "nom": "Roue aérienne",
   "agres": "sol",
   "niveau": 1,
   "ordre": 290,
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.104, valeur A.",
+  "description": "Nom officiel FIG (élément 4.104, valeur A) : Renversement latéral libre ou rondade libre",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Renversement latéral libre ou rondade libre"
  },
  {
   "id": "fig-sol-4-105",
-  "nom": "Appel en av. 1 ou des 2 pieds – salto latéral groupé ou carpé",
+  "nom": "Salto latéral",
   "agres": "sol",
   "niveau": 1,
   "ordre": 291,
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.105, valeur A.",
+  "description": "Nom officiel FIG (élément 4.105, valeur A) : Appel en av. 1 ou des 2 pieds – salto latéral groupé ou carpé",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Appel en av. 1 ou des 2 pieds – salto latéral groupé ou carpé"
  },
  {
   "id": "fig-sol-4-205",
-  "nom": "Twist groupé ou carpé (appel en ar. avec ½ vrille [180°] – salto av.) – réception libre",
+  "nom": "Twist",
   "agres": "sol",
   "niveau": 2,
   "ordre": 292,
   "themes": [
    "Acrobaties avant"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 4.205, valeur B.",
+  "description": "Nom officiel FIG (élément 4.205, valeur B) : Twist groupé ou carpé (appel en ar. avec ½ vrille [180°] – salto av.) – réception libre",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Twist groupé ou carpé (appel en ar. avec ½ vrille [180°] – salto av.) – réception libre"
  },
  {
   "id": "fig-sol-5-101",
-  "nom": "Salto ar. groupé, carpé, ou tendu",
+  "nom": "Salto arrière",
   "agres": "sol",
   "niveau": 1,
   "ordre": 293,
   "themes": [
    "Acrobaties arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 5.101, valeur A.",
+  "description": "Nom officiel FIG (élément 5.101, valeur A) : Salto ar. groupé, carpé, ou tendu",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Salto ar. groupé, carpé, ou tendu"
  },
  {
   "id": "fig-sol-5-201",
-  "nom": "Salto ar. tendu avec ½ vrille ou salto ar. groupé ou tendu avec 1/1 vrille(180°, 360°)",
+  "nom": "Salto arrière avec vrille",
   "agres": "sol",
   "niveau": 2,
   "ordre": 294,
   "themes": [
    "Acrobaties arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 5.201, valeur B.",
+  "description": "Nom officiel FIG (élément 5.201, valeur B) : Salto ar. tendu avec ½ vrille ou salto ar. groupé ou tendu avec 1/1 vrille(180°, 360°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Salto ar. tendu avec ½ vrille ou salto ar. groupé ou tendu avec 1/1 vrille(180°, 360°)"
  },
  {
   "id": "fig-sol-5-104",
@@ -3072,27 +3266,29 @@
   "themes": [
    "Acrobaties arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 5.104, valeur A.",
+  "description": "Nom officiel FIG (élément 5.104, valeur A) : Salto tempo",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Salto tempo"
  },
  {
   "id": "fig-sol-5-204",
-  "nom": "Salto tempo avec ½ vrille (180°)",
+  "nom": "Salto tempo ½ vrille",
   "agres": "sol",
   "niveau": 2,
   "ordre": 296,
   "themes": [
    "Acrobaties arrière"
   ],
-  "description": "Code de pointage FIG (GAF) : élément 5.204, valeur B.",
+  "description": "Nom officiel FIG (élément 5.204, valeur B) : Salto tempo avec ½ vrille (180°)",
   "criteres": [],
   "progression": [],
   "erreurs": [],
   "securite": "",
-  "media": []
+  "media": [],
+  "officiel": "Salto tempo avec ½ vrille (180°)"
  }
 ]

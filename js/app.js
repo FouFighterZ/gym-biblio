@@ -121,6 +121,7 @@ async function init() {
   await loadThemes();
   await migrateSeedThemes();
   await addFigAB();
+  await shortFigNames();
 
   // Demande à l'iPad de ne jamais effacer nos données (accordé surtout si l'app est installée).
   try { await navigator.storage?.persist?.(); } catch { /* pas grave */ }
@@ -217,6 +218,21 @@ async function addFigAB() {
       }
     });
     await db.setSetting('migr-fig-ab', true);
+  } catch { /* fichier indisponible : on réessaiera au prochain lancement */ }
+}
+
+// Une seule fois : donne un nom court aux fiches FIG déjà installées (le nom officiel
+// passe dans la description), UNIQUEMENT si l'entraîneur ne les a jamais modifiées.
+async function shortFigNames() {
+  if (await db.getSetting('migr-fig-noms')) return;
+  try {
+    const list = await (await fetch('data/fig-ab.json')).json();
+    for (const s of list) {
+      const el = await db.get('elements', s.id);
+      if (!el || el.updatedAt !== el.createdAt || el.nom === s.nom) continue;
+      await db.put('elements', { ...el, nom: s.nom, description: s.description, officiel: s.officiel });
+    }
+    await db.setSetting('migr-fig-noms', true);
   } catch { /* fichier indisponible : on réessaiera au prochain lancement */ }
 }
 
@@ -1054,6 +1070,7 @@ async function restoreBackup(file, status) {
     await db.setSetting('migr-trampo', true); // la sauvegarde fait foi : on ne déplace plus rien
     await db.setSetting('migr-seed-themes', true);
     await db.setSetting('migr-fig-ab', true);
+    await db.setSetting('migr-fig-noms', true);
     status.textContent = '';
     toast('Sauvegarde restaurée ✔', 4000);
     render();
