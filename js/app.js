@@ -26,6 +26,7 @@ const AGRES = {
   sol: { label: 'Sol', long: 'Sol' },
   trampo: { label: 'Trampo', long: 'Trampoline' },
   prepa: { label: 'Préparation physique', long: 'Préparation physique' },
+  souplesse: { label: 'Souplesse et étirements', long: 'Souplesse et étirements' },
 };
 const AGRES_ORDER = Object.keys(AGRES);
 // Difficulté de 1 à 5, montrée par un rond de couleur :
@@ -42,11 +43,15 @@ const DEFAULT_THEMES = {
   sol: ['Acrobaties arrière', 'Acrobaties avant', 'ATR et variantes', 'Éléments gymniques', 'Roulades',
     'Sauts gymniques', 'Pirouettes', 'Souplesse', 'Équilibres'],
   trampo: ['Chandelles et variantes', 'Chutes et retours', 'Ball out', 'Cody', 'Kaboom arrière', 'Kaboom avant'],
-  prepa: ['Gainage', 'Souplesse', 'Renforcement', 'Équilibre', 'Coordination'],
+  // Préparation physique : un thème par groupe musculaire ciblé.
+  prepa: ['Abdominaux', 'Dos', 'Bras et épaules', 'Cuisses et fessiers', 'Mollets et chevilles', 'Corps entier'],
+  souplesse: ['Grands écarts', 'Arrière des jambes', 'Hanches et cuisses', 'Dos', 'Épaules', 'Poignets et chevilles'],
 };
 // Augmenter ce numéro quand on ajoute des thèmes par défaut : ils seront AJOUTÉS
 // aux thèmes de l'iPad au prochain lancement (jamais rien d'effacé ni de renommé).
-const THEMES_DEFAULTS_VERSION = 4;
+const THEMES_DEFAULTS_VERSION = 5;
+// Anciens thèmes de la préparation physique (avant les groupes musculaires).
+const OLD_PREPA_THEMES = ['Gainage', 'Souplesse', 'Renforcement', 'Équilibre', 'Coordination'];
 let THEMES = DEFAULT_THEMES; // chargés depuis la base au démarrage
 
 // État de l'interface (gardé en mémoire tant que l'app est ouverte).
@@ -128,6 +133,8 @@ async function init() {
   await addPack('data/prepa.json', 'migr-prepa'); // exercices de préparation physique
   await addPack('data/trampo.json', 'migr-trampo-pack'); // exercices de trampoline
   await addPack('data/saut.json', 'migr-saut-pack'); // exercices de saut
+  await migrateSouplesse();
+  await addPack('data/souplesse.json', 'migr-souplesse-pack'); // exercices de souplesse
 
   // Demande à l'iPad de ne jamais effacer nos données (accordé surtout si l'app est installée).
   try { await navigator.storage?.persist?.(); } catch { /* pas grave */ }
@@ -267,6 +274,34 @@ async function migrateThemesV3() {
       }
     }
     await db.setSetting('migr-themes-v3', true);
+  } catch { /* fichier indisponible : on réessaiera au prochain lancement */ }
+}
+
+// Une seule fois : crée la catégorie « Souplesse et étirements ».
+// - Les étirements de la préparation physique y sont déplacés.
+// - Les thèmes de la préparation physique deviennent les groupes musculaires :
+//   les anciens thèmes (Gainage, Souplesse…) sont retirés de la liste et des fiches.
+// - Les fiches jamais modifiées prennent leurs nouveaux thèmes (data/prepa.json).
+async function migrateSouplesse() {
+  if (await db.getSetting('migr-souplesse')) return;
+  try {
+    const pack = new Map((await (await fetch('data/prepa.json')).json()).map((s) => [s.id, s]));
+    const ok = (agres, t) => (THEMES[agres] || []).includes(t);
+    for (const el of await db.getAll('elements')) {
+      if (el.agres !== 'prepa') continue;
+      const s = pack.get(el.id);
+      const untouched = el.updatedAt === el.createdAt;
+      let agres = el.agres;
+      if (s) agres = s.agres;
+      else if ((el.themes || []).includes('Souplesse')) agres = 'souplesse';
+      let themes = (el.themes || []).filter((t) => !OLD_PREPA_THEMES.includes(t));
+      if (s && (untouched || agres !== el.agres)) themes = [...new Set([...themes, ...s.themes])];
+      themes = themes.filter((t) => ok(agres, t));
+      await db.put('elements', { ...el, agres, themes });
+    }
+    THEMES.prepa = THEMES.prepa.filter((t) => !OLD_PREPA_THEMES.includes(t));
+    await saveThemes();
+    await db.setSetting('migr-souplesse', true);
   } catch { /* fichier indisponible : on réessaiera au prochain lancement */ }
 }
 
@@ -1109,6 +1144,8 @@ async function restoreBackup(file, status) {
     await db.setSetting('migr-prepa', true);
     await db.setSetting('migr-trampo-pack', true);
     await db.setSetting('migr-saut-pack', true);
+    await db.setSetting('migr-souplesse', true);
+    await db.setSetting('migr-souplesse-pack', true);
     status.textContent = '';
     toast('Sauvegarde restaurée ✔', 4000);
     render();

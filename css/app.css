@@ -12,6 +12,7 @@
   --saut: #e8590c;
   --trampo: #0c8599;
   --prepa: #5c940d;
+  --souplesse: #ae3ec9;
   --tous: #495057;
   --tile: #eceef1;
   --tile-icon: #b4b8bf;
@@ -75,12 +76,13 @@ h2 { font-size: 1.25rem; margin: 0 0 .6rem; }
 .agres-saut { --c: var(--saut); }
 .agres-trampo { --c: var(--trampo); }
 .agres-prepa { --c: var(--prepa); }
+.agres-souplesse { --c: var(--souplesse); }
 .agres-tous { --c: var(--tous); }
 
 /* ---------- Tuiles des agrès (accueil + bandeau) ---------- */
 .tiles {
   display: grid; gap: 1rem; margin-top: 1rem;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
 }
 .tile {
   position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .9rem;

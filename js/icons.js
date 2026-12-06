@@ -18,5 +18,7 @@ export const ICONS = {
   // Trampoline : toile et pieds croisés
   trampo: svg('<path d="M8 24h84"/><path d="M20 28l18 26M38 28L20 54M62 28l18 26M80 28L62 54" stroke-width="4"/>'),
   // Préparation physique : haltère
+  // Souplesse et étirements : gymnaste en grand écart, bras levés
+  souplesse: svg('<circle cx="50" cy="9" r="6" fill="currentColor" stroke="none"/><path d="M50 19v27M50 24L36 12M50 24l14-12M8 54h84M50 46L30 54M50 46l20 8"/>'),
   prepa: svg('<path d="M30 32h40M10 25v14M90 25v14"/><rect x="17" y="15" width="11" height="34" rx="3" fill="currentColor" stroke="none"/><rect x="72" y="15" width="11" height="34" rx="3" fill="currentColor" stroke="none"/>'),
 };
