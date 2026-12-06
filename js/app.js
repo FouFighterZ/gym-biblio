@@ -119,6 +119,7 @@ async function init() {
   await seedOnce();
   await migrateTrampo();
   await loadThemes();
+  await migrateSeedThemes();
 
   // Demande à l'iPad de ne jamais effacer nos données (accordé surtout si l'app est installée).
   try { await navigator.storage?.persist?.(); } catch { /* pas grave */ }
@@ -177,6 +178,24 @@ async function loadThemes() {
     await saveThemes();
     await db.setSetting('themes-defaults', THEMES_DEFAULTS_VERSION);
   }
+}
+
+// Une seule fois : range les exercices de départ dans les thèmes prévus par seed.json,
+// UNIQUEMENT s'ils n'ont encore aucun thème (les choix de l'entraîneur sont gardés)
+// et seulement dans des thèmes qui existent encore pour leur agrès.
+async function migrateSeedThemes() {
+  if (await db.getSetting('migr-seed-themes')) return;
+  try {
+    const seed = await (await fetch('data/seed.json')).json();
+    for (const s of seed) {
+      if (!s.themes?.length) continue;
+      const el = await db.get('elements', s.id);
+      if (!el || el.themes?.length) continue;
+      const themes = s.themes.filter((t) => (THEMES[el.agres] || []).includes(t));
+      if (themes.length) await db.put('elements', { ...el, themes });
+    }
+    await db.setSetting('migr-seed-themes', true);
+  } catch { /* fichier indisponible : on réessaiera au prochain lancement */ }
 }
 
 async function saveThemes() {
@@ -1011,6 +1030,7 @@ async function restoreBackup(file, status) {
     }
     await db.setSetting('seeded', true);
     await db.setSetting('migr-trampo', true); // la sauvegarde fait foi : on ne déplace plus rien
+    await db.setSetting('migr-seed-themes', true);
     status.textContent = '';
     toast('Sauvegarde restaurée ✔', 4000);
     render();

@@ -7,7 +7,9 @@
 # =====================================================================
 param([string]$Message = "Mise à jour de l'app")
 
-$ErrorActionPreference = 'Stop'
+# Les messages d'information de Git (ex. "LF will be replaced by CRLF") ne doivent pas
+# arrêter le script : on vérifie plutôt le code de retour de chaque commande.
+$ErrorActionPreference = 'Continue'
 Set-Location $PSScriptRoot
 
 # 1. Nouveau numéro de version (date et heure) pour que l'iPad voie la mise à jour.
