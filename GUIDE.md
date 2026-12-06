@@ -82,13 +82,24 @@ Tu n'as besoin que d'un navigateur. Pas de programme à installer.
 4. Touche 🔒, choisis ton code. Dans l'espace entraîneur, vérifie « Stockage permanent accordé » ;
    sinon touche « Demander le stockage permanent ».
 
-### Mettre à jour l'app plus tard
-1. Modifie les fichiers (avec Claude), puis dans `sw.js` augmente `VERSION` (`'v1'` → `'v2'`).
-2. Sur GitHub, refais « Add file > Upload files » avec les fichiers modifiés > Commit.
+### Mettre à jour l'app plus tard (automatique)
+Plus besoin d'aller sur GitHub : ce dossier est relié à ton dépôt `FouFighterZ/gym-biblio`.
+1. Quand Claude modifie l'app, il la publie lui-même (script `publier.ps1`).
+   Tu peux aussi publier toi-même : **double-clic sur `publier.cmd`** dans ce dossier.
+   Le numéro de version change tout seul.
+2. Attends 1 à 2 minutes (GitHub met le site à jour).
 3. Sur l'iPad (avec wifi), ouvre l'app : une barre verte « Nouvelle version prête » apparaît. Touche-la.
-   Tes fiches et vidéos ne sont pas touchées.
+   Tes fiches, vidéos et thèmes ne sont pas touchés.
 
 ---
+
+### Organisation de la bibliothèque
+- Accueil : 6 tuiles (Saut, Barres, Poutre, Sol, Trampo, Préparation physique).
+- Page d'un agrès : bandeau des agrès en haut, **Thèmes** à gauche, exercices à droite.
+- Thèmes : à gérer dans l'espace entraîneur (« 🏷️ Thèmes ») ; chaque fiche coche ses thèmes dans « ✏️ Modifier ».
+  En mode entraîneur, « Sans thème » liste les exercices pas encore rangés.
+- Difficulté de chaque exercice : un rond de couleur, du plus facile au plus difficile :
+  🔵 bleu, 🟢 vert, 🟡 jaune, 🟠 orange, 🔴 rouge.
 
 ## 4. Tests à faire sur l'iPad
 
@@ -97,7 +108,7 @@ Coche au fur et à mesure et note ce qui ne va pas.
 **Installation et hors ligne**
 - [ ] Installer l'app (section 3), l'ouvrir une fois depuis l'icône avec le wifi.
 - [ ] Passer en **mode avion**. Fermer l'app (balayer vers le haut dans le sélecteur d'apps), la rouvrir : la bibliothèque s'affiche, « ✈️ Hors ligne » apparaît en haut.
-- [ ] En mode avion : filtres Sol / Poutre / Barres / Saut, filtres ★, recherche « equilibre » (sans accent) trouve « Planche (équilibre…) ».
+- [ ] En mode avion : filtres Sol / Poutre / Barres / Saut, filtres de difficulté (ronds de couleur), recherche « equilibre » (sans accent) trouve « Planche (équilibre…) ».
 
 **Vidéo**
 - [ ] Wifi ou non : 🔒 > code > ouvrir « Roulade avant » > ✏️ Modifier > « Ajouter depuis Photos ou Fichiers » > choisir une vidéo de 30 s. La taille et la durée s'affichent, avec une miniature.

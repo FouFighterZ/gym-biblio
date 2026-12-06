@@ -2,7 +2,8 @@
 // app.js : les écrans de l'application.
 //
 // Navigation par l'adresse (après le #) :
-//   #/            bibliothèque (élèves)
+//   #/            accueil : les tuiles des agrès (élèves)
+//   #/a/<agrès>   page d'un agrès : thèmes + exercices
 //   #/el/<id>     fiche d'un élément
 //   #/coach       espace entraîneur (code demandé)
 //   #/edit/<id>   modifier une fiche ;  #/edit/new  nouvelle fiche
@@ -12,22 +13,44 @@ import * as db from './db.js';
 import { createPlayer } from './player.js';
 import { buildTar, readTar } from './tar.js';
 import { kindOf, typeOf, extOf, fmtBytes, analyze, newId } from './media.js';
+import { ICONS } from './icons.js';
 
 // ---------- Constantes ----------------------------------------------
 
+// Les catégories (tuiles de l'accueil), dans l'ordre d'affichage.
+// label = nom court (tuile), long = nom complet (page de l'agrès).
 const AGRES = {
-  sol: { label: 'Sol' },
-  poutre: { label: 'Poutre' },
-  barres: { label: 'Barres' },
-  saut: { label: 'Saut' },
+  saut: { label: 'Saut', long: 'Saut de cheval' },
+  barres: { label: 'Barres', long: 'Barres asymétriques' },
+  poutre: { label: 'Poutre', long: 'Poutre' },
+  sol: { label: 'Sol', long: 'Sol' },
+  trampo: { label: 'Trampo', long: 'Trampoline' },
+  prepa: { label: 'Préparation physique', long: 'Préparation physique' },
 };
 const AGRES_ORDER = Object.keys(AGRES);
-const NIVEAUX = { 1: 'Facile', 2: 'Moyen', 3: 'Difficile' };
-const stars = (n) => '★'.repeat(n);
+// Difficulté de 1 à 5, montrée par un rond de couleur :
+// bleu (le plus facile), vert, jaune, orange, rouge (le plus difficile).
+const NIVEAUX = { 1: 'Très facile', 2: 'Facile', 3: 'Moyen', 4: 'Difficile', 5: 'Très difficile' };
+const dot = (n, cls = '') => h('span', { class: `dot d${n} ${cls}`, role: 'img', 'aria-label': 'Difficulté : ' + (NIVEAUX[n] || '?') });
+
+// Thèmes proposés au départ (modifiables dans l'espace entraîneur).
+const DEFAULT_THEMES = {
+  saut: ['Course', 'Lune salto', 'Renversement avant sans salto', 'Tsukahara', 'Yurchenko'],
+  barres: ['Changements de barres', 'Élans arrière', 'Élans avant', 'Entrée et prise d\'élan', 'Lâchers'],
+  poutre: ['Préparation gymnique', 'Acrobaties arrière', 'Acrobaties avant', 'ATR et variantes', 'Sorties'],
+  sol: ['Acrobaties arrière', 'Acrobaties avant', 'ATR et variantes', 'Éléments gymniques', 'Roulades'],
+  trampo: ['Ball out', 'Chandelles et variantes', 'Cody', 'Kaboom arrière', 'Kaboom avant'],
+  prepa: [],
+};
+// Augmenter ce numéro quand on ajoute des thèmes par défaut : ils seront AJOUTÉS
+// aux thèmes de l'iPad au prochain lancement (jamais rien d'effacé ni de renommé).
+const THEMES_DEFAULTS_VERSION = 2;
+let THEMES = DEFAULT_THEMES; // chargés depuis la base au démarrage
 
 // État de l'interface (gardé en mémoire tant que l'app est ouverte).
 const state = {
-  agres: 'tous',
+  theme: 'tous',    // thème choisi dans la page d'un agrès
+  themeAgres: null, // agrès auquel ce thème appartient
   niveau: 0,
   q: '',
   coach: false,     // mode entraîneur déverrouillé ? (se reverrouille à chaque relance)
@@ -94,6 +117,8 @@ const lines = (s) => s.split('\n').map((x) => x.trim()).filter(Boolean);
 async function init() {
   await db.openDB();
   await seedOnce();
+  await migrateTrampo();
+  await loadThemes();
 
   // Demande à l'iPad de ne jamais effacer nos données (accordé surtout si l'app est installée).
   try { await navigator.storage?.persist?.(); } catch { /* pas grave */ }
@@ -122,6 +147,40 @@ async function seedOnce() {
     });
   }
   await db.setSetting('seeded', true);
+}
+
+// Une seule fois : les deux sauts au mini-trampoline du contenu de départ passent
+// dans la catégorie "Trampo", UNIQUEMENT s'ils n'ont jamais été modifiés.
+async function migrateTrampo() {
+  if (await db.getSetting('migr-trampo')) return;
+  for (const id of ['saut-extension', 'saut-groupe']) {
+    const el = await db.get('elements', id);
+    if (el && el.agres === 'saut' && el.updatedAt === el.createdAt) {
+      el.agres = 'trampo';
+      await db.put('elements', el);
+    }
+  }
+  await db.setSetting('migr-trampo', true);
+}
+
+// Charge les thèmes enregistrés et, si l'app a de nouveaux thèmes par défaut,
+// ajoute ceux qui manquent (à la fin de la liste de chaque agrès).
+async function loadThemes() {
+  const saved = await db.getSetting('themes');
+  THEMES = saved || structuredClone(DEFAULT_THEMES);
+  for (const k of AGRES_ORDER) THEMES[k] = THEMES[k] || [];
+  const version = (await db.getSetting('themes-defaults')) || 0;
+  if (version < THEMES_DEFAULTS_VERSION) {
+    for (const k of AGRES_ORDER) {
+      for (const t of DEFAULT_THEMES[k]) if (!THEMES[k].includes(t)) THEMES[k].push(t);
+    }
+    await saveThemes();
+    await db.setSetting('themes-defaults', THEMES_DEFAULTS_VERSION);
+  }
+}
+
+async function saveThemes() {
+  await db.setSetting('themes', THEMES);
 }
 
 function updateOnline() {
@@ -193,7 +252,8 @@ async function render() {
     if (parts[0] === 'el' && parts[1]) view = await viewElement(parts[1]);
     else if (parts[0] === 'coach') view = state.coach ? await viewCoach() : await needCoach('#/coach');
     else if (parts[0] === 'edit' && parts[1]) view = state.coach ? await viewEdit(parts[1]) : await needCoach(location.hash);
-    else view = await viewLibrary();
+    else if (parts[0] === 'a' && AGRES[parts[1]]) view = await viewAgres(parts[1]);
+    else view = await viewHome();
   } catch (err) {
     console.error(err);
     view = h('div', { class: 'panel' }, h('h2', null, 'Oups…'), h('p', null, String(err.message || err)),
@@ -218,45 +278,29 @@ async function needCoach(target) {
   return h('p', { class: 'loading' }, '🔒');
 }
 
-// ===================================================================
-// 1. BIBLIOTHÈQUE (élèves)
-// ===================================================================
+// Une tuile d'agrès (pictogramme + nom). "small" = version compacte du bandeau.
+function tile(k, { on = false, small = false } = {}) {
+  const icon = h('span', { class: 'ticon' });
+  icon.innerHTML = ICONS[k]; // dessin fixe défini dans icons.js
+  return h('a', { class: `tile agres-${k}${on ? ' on' : ''}${small ? ' small' : ''}`, href: `#/a/${k}`, 'aria-current': on ? 'page' : null },
+    icon, h('span', { class: 'tlabel' }, small ? AGRES[k].long : AGRES[k].label));
+}
 
-async function viewLibrary() {
-  const all = sortEls(await db.getAll('elements'));
-  const thumbKinds = new Map(); // cache des miniatures pour ne pas les relire à chaque filtre
-
-  const agresBtns = [['tous', 'Tous'], ...AGRES_ORDER.map((k) => [k, AGRES[k].label])].map(([k, label]) =>
-    h('button', { class: `fbtn agres-${k}`, type: 'button', onclick: () => { state.agres = k; update(); } }, label));
-  agresBtns.forEach((b, i) => { b.dataset.key = i === 0 ? 'tous' : AGRES_ORDER[i - 1]; });
-
-  const levelBtns = [0, 1, 2, 3].map((n) =>
-    h('button', {
-      class: 'lbtn', type: 'button', 'aria-label': n ? NIVEAUX[n] : 'Tous les niveaux',
-      onclick: () => { state.niveau = n; update(); },
-    }, n ? h('span', { class: 'stars' }, stars(n)) : 'Tous', n ? h('small', null, NIVEAUX[n]) : null));
-
-  const search = h('input', {
-    type: 'search', class: 'search', placeholder: '🔍 Chercher…', value: state.q,
-    autocomplete: 'off', autocorrect: 'off', 'aria-label': 'Chercher un élément',
-    oninput: (e) => { state.q = e.target.value; update(); },
-  });
-
-  const grid = h('div', { class: 'grid' });
-  const count = h('p', { class: 'count' });
-
-  function card(el) {
-    const thumb = h('div', { class: 'thumb' }, h('span', { class: 'ph' }, AGRES[el.agres]?.label[0] || '?'));
+// Fabrique de cartes d'exercice (avec un petit cache de miniatures).
+function cardMaker() {
+  const thumbs = new Map();
+  return function card(el) {
+    const thumb = h('div', { class: 'thumb' });
+    thumb.innerHTML = ICONS[el.agres] || '';
     const first = el.media?.[0];
     if (first) {
       const fill = (t) => {
-        if (!t) return;
-        thumb.replaceChildren(h('img', { src: t.url, alt: '' }), t.kind === 'video' ? h('span', { class: 'play' }, '▶') : null);
+        if (t) thumb.replaceChildren(h('img', { src: t.url, alt: '' }), t.kind === 'video' ? h('span', { class: 'play' }, '▶') : null);
       };
-      if (thumbKinds.has(first)) fill(thumbKinds.get(first));
+      if (thumbs.has(first)) fill(thumbs.get(first));
       else db.get('thumbs', first).then((t) => {
         const v = t ? { url: objURL(t.blob), kind: t.kind } : null;
-        thumbKinds.set(first, v);
+        thumbs.set(first, v);
         fill(v);
       });
     }
@@ -266,27 +310,102 @@ async function viewLibrary() {
         h('strong', { class: 'card-title' }, el.nom),
         h('span', { class: 'card-meta' },
           h('span', { class: 'chip' }, AGRES[el.agres]?.label),
-          h('span', { class: 'stars', 'aria-label': NIVEAUX[el.niveau] }, stars(el.niveau)))));
-  }
+          dot(el.niveau))));
+  };
+}
+
+// Boutons de difficulté (Tous, puis les 5 ronds de couleur) ; onChange est appelé après un choix.
+function levelButtons(onChange) {
+  const btns = [0, 1, 2, 3, 4, 5].map((n) =>
+    h('button', {
+      class: 'lbtn', type: 'button', 'aria-label': n ? NIVEAUX[n] : 'Tous les niveaux',
+      onclick: () => { state.niveau = n; onChange(); },
+    }, n ? dot(n, 'big') : 'Tous'));
+  const sync = () => btns.forEach((b, i) => b.classList.toggle('on', i === state.niveau));
+  return { el: h('div', { class: 'levels' }, btns), sync };
+}
+
+function searchBox(onChange, placeholder = '🔍 Chercher…') {
+  return h('input', {
+    type: 'search', class: 'search', placeholder, value: state.q,
+    autocomplete: 'off', autocorrect: 'off', 'aria-label': 'Chercher un élément',
+    oninput: (e) => { state.q = e.target.value; onChange(); },
+  });
+}
+
+// ===================================================================
+// 1a. ACCUEIL : les grandes tuiles des agrès (+ recherche dans tout)
+// ===================================================================
+
+async function viewHome() {
+  const all = sortEls(await db.getAll('elements'));
+  const card = cardMaker();
+  const tiles = h('div', { class: 'tiles' }, AGRES_ORDER.map((k) => tile(k)));
+  const results = h('div', { class: 'grid' });
+  const count = h('p', { class: 'count' });
 
   function update() {
-    agresBtns.forEach((b) => b.classList.toggle('on', b.dataset.key === state.agres));
-    levelBtns.forEach((b, i) => b.classList.toggle('on', i === state.niveau));
     const q = fold(state.q.trim());
-    const list = all.filter((el) =>
-      (state.agres === 'tous' || el.agres === state.agres) &&
-      (!state.niveau || el.niveau === state.niveau) &&
-      (!q || fold(el.nom).includes(q)));
-    grid.replaceChildren(...list.map(card));
-    count.textContent = list.length ? '' : 'Aucun élément trouvé.';
+    tiles.hidden = !!q; // pendant une recherche, on montre les résultats à la place des tuiles
+    const list = q ? all.filter((el) => fold(el.nom).includes(q)) : [];
+    results.replaceChildren(...list.map(card));
+    count.textContent = q && !list.length ? 'Aucun élément trouvé.' : '';
   }
   update();
 
-  return h('div', { class: 'library' },
-    h('div', { class: 'filters' }, agresBtns),
-    h('div', { class: 'filters2' }, h('div', { class: 'levels' }, levelBtns), search),
-    count,
-    grid,
+  return h('div', { class: 'home' },
+    h('div', { class: 'filters2' }, searchBox(update, '🔍 Chercher un élément…')),
+    tiles, count, results);
+}
+
+// ===================================================================
+// 1b. PAGE D'UN AGRÈS : bandeau des agrès, thèmes à gauche, exercices à droite
+// ===================================================================
+
+async function viewAgres(agres) {
+  if (state.themeAgres !== agres) { state.theme = 'tous'; state.themeAgres = agres; }
+  const all = sortEls((await db.getAll('elements')).filter((el) => el.agres === agres));
+  const themes = THEMES[agres] || [];
+  const card = cardMaker();
+
+  const grid = h('div', { class: 'grid' });
+  const count = h('p', { class: 'count' });
+  const levels = levelButtons(update);
+
+  // Liste des thèmes : "Tous", puis chaque thème. "Sans thème" seulement pour l'entraîneur.
+  const themeItems = [['tous', 'Tous'], ...themes.map((t) => [t, t])];
+  if (state.coach && all.some((el) => !(el.themes || []).some((t) => themes.includes(t)))) themeItems.push(['__sans', 'Sans thème']);
+  const themeBtns = themeItems.map(([key, label]) => {
+    const b = h('button', { class: 'theme', type: 'button', onclick: () => { state.theme = key; update(); } }, label, h('span', { class: 'tcount' }));
+    b.dataset.key = key;
+    return b;
+  });
+  if (!themeItems.some(([k]) => k === state.theme)) state.theme = 'tous';
+
+  const matchTheme = (el, key) => key === 'tous' ||
+    (key === '__sans' ? !(el.themes || []).some((t) => themes.includes(t)) : (el.themes || []).includes(key));
+
+  function update() {
+    levels.sync();
+    const q = fold(state.q.trim());
+    const base = all.filter((el) => (!state.niveau || el.niveau === state.niveau) && (!q || fold(el.nom).includes(q)));
+    for (const b of themeBtns) {
+      b.classList.toggle('on', b.dataset.key === state.theme);
+      b.querySelector('.tcount').textContent = base.filter((el) => matchTheme(el, b.dataset.key)).length;
+    }
+    const list = base.filter((el) => matchTheme(el, state.theme));
+    grid.replaceChildren(...list.map(card));
+    count.textContent = list.length ? '' : 'Aucun exercice ici pour l\'instant.';
+  }
+  update();
+
+  return h('div', { class: `agres-page agres-${agres}` },
+    h('nav', { class: 'tilebar', 'aria-label': 'Agrès' }, AGRES_ORDER.map((k) => tile(k, { on: k === agres, small: true }))),
+    h('div', { class: themes.length ? 'agres-layout' : 'agres-layout nothemes' },
+      themes.length ? h('aside', { class: 'themes' }, h('h2', null, 'Thèmes'), themeBtns) : null,
+      h('div', { class: 'agres-main' },
+        h('div', { class: 'filters2' }, levels.el, searchBox(update)),
+        count, grid)),
     state.coach ? h('a', { class: 'btn primary fab', href: '#/edit/new' }, '＋ Nouvel élément') : null);
 }
 
@@ -352,12 +471,13 @@ async function viewElement(id) {
 
   return h('div', { class: `element agres-${el.agres}` },
     h('div', { class: 'el-head' },
-      h('a', { class: 'btn back', href: '#/' }, '← Retour'),
+      h('a', { class: 'btn back', href: AGRES[el.agres] ? `#/a/${el.agres}` : '#/' }, '← Retour'),
       h('div', { class: 'el-title' },
         h('h1', null, el.nom),
         h('div', { class: 'card-meta' },
-          h('span', { class: 'chip' }, AGRES[el.agres]?.label),
-          h('span', { class: 'stars big' }, stars(el.niveau)), h('span', { class: 'muted' }, NIVEAUX[el.niveau]))),
+          h('span', { class: 'chip' }, AGRES[el.agres]?.long),
+          (el.themes || []).map((t) => h('span', { class: 'chip soft' }, t)),
+          dot(el.niveau, 'big'), h('span', { class: 'muted' }, NIVEAUX[el.niveau]))),
       state.coach ? h('a', { class: 'btn', href: `#/edit/${encodeURIComponent(el.id)}` }, '✏️ Modifier') : null),
     h('div', { class: 'el-layout' },
       h('div', { class: 'el-media' }, viewer, medias.length > 1 ? strip : null,
@@ -547,6 +667,8 @@ async function viewCoach() {
         render();
       } }, titre, url, h('button', { class: 'btn', type: 'submit' }, 'Ajouter'))),
 
+    themeManager(),
+
     h('section', { class: 'panel' },
       h('h2', null, '📦 Stockage sur l\'iPad'),
       storageInfo),
@@ -556,6 +678,51 @@ async function viewCoach() {
       h('button', { class: 'btn', type: 'button', onclick: () => choosePin('Nouveau code (4 à 6 chiffres)') }, 'Changer le code')));
 }
 
+// Gestion des thèmes de chaque agrès : ajouter, ordonner, supprimer.
+// (Supprimer un thème le retire aussi des fiches qui l'utilisaient.)
+let themeAgresChoice = 'barres';
+function themeManager() {
+  const box = h('section', { class: 'panel' });
+  function draw() {
+    const list = THEMES[themeAgresChoice];
+    const input = h('input', { type: 'text', placeholder: 'Nouveau thème', 'aria-label': 'Nouveau thème' });
+    const move = async (i, dir) => {
+      const j = i + dir;
+      [list[i], list[j]] = [list[j], list[i]];
+      await saveThemes();
+      draw();
+    };
+    box.replaceChildren(
+      h('h2', null, '🏷️ Thèmes'),
+      h('div', { class: 'seg' }, AGRES_ORDER.map((k) =>
+        h('button', { class: `btn small ${k === themeAgresChoice ? 'primary' : ''}`, type: 'button', onclick: () => { themeAgresChoice = k; draw(); } }, AGRES[k].label))),
+      h('ul', { class: 'links' }, list.length ? list.map((t, i) => h('li', null,
+        h('span', null, t),
+        h('div', { class: 'mbtns' },
+          h('button', { class: 'btn small', type: 'button', 'aria-label': 'Monter', disabled: i === 0, onclick: () => move(i, -1) }, '▲'),
+          h('button', { class: 'btn small', type: 'button', 'aria-label': 'Descendre', disabled: i === list.length - 1, onclick: () => move(i, 1) }, '▼'),
+          h('button', { class: 'btn small danger', type: 'button', onclick: async () => {
+            if (!confirm(`Supprimer le thème « ${t} » ? Les exercices restent, ils perdent juste ce thème.`)) return;
+            list.splice(i, 1);
+            await saveThemes();
+            const els = (await db.getAll('elements')).filter((el) => el.agres === themeAgresChoice && (el.themes || []).includes(t));
+            for (const el of els) await db.updateElementFields(el.id, { themes: el.themes.filter((x) => x !== t) });
+            draw();
+          } }, '🗑')))) : h('li', { class: 'muted' }, 'Aucun thème : tous les exercices de cet agrès s\'affichent ensemble.')),
+      h('form', { class: 'row', onsubmit: async (e) => {
+        e.preventDefault();
+        const name = input.value.trim();
+        if (!name || list.includes(name)) return;
+        list.push(name);
+        await saveThemes();
+        draw();
+      } }, input, h('button', { class: 'btn', type: 'submit' }, 'Ajouter')),
+      h('p', { class: 'muted' }, 'Pour ranger un exercice dans un thème : ouvre sa fiche, « ✏️ Modifier », coche le ou les thèmes.'));
+  }
+  draw();
+  return box;
+}
+
 // ===================================================================
 // MODIFIER / CRÉER UNE FICHE
 // ===================================================================
@@ -563,7 +730,8 @@ async function viewCoach() {
 async function viewEdit(id) {
   const isNew = id === 'new';
   const el = isNew
-    ? { nom: '', agres: 'sol', niveau: 1, description: '', criteres: [], progression: [], erreurs: [], securite: '', media: [] }
+    ? { nom: '', agres: AGRES[state.themeAgres] ? state.themeAgres : 'sol', niveau: 1, themes: state.theme && state.theme !== 'tous' && state.theme !== '__sans' ? [state.theme] : [],
+      description: '', criteres: [], progression: [], erreurs: [], securite: '', media: [] }
     : await db.get('elements', id);
   if (!el) return h('p', { class: 'panel' }, 'Élément introuvable.');
 
@@ -583,13 +751,27 @@ async function viewEdit(id) {
   const field = (label, input, hint) => h('label', { class: 'field' }, h('span', { class: 'flabel' }, label), input, hint ? h('small', { class: 'muted' }, hint) : null);
   const perLine = 'Un point par ligne.';
 
-  const form = h('form', { class: 'editform', onsubmit: async (e) => {
+  // Cases à cocher des thèmes : elles changent quand on change d'agrès.
+  const themeBox = h('div', { class: 'seg' });
+  const drawThemes = (agres) => {
+    const list = THEMES[agres] || [];
+    themeBox.replaceChildren(...(list.length ? list.map((t) =>
+      h('label', { class: 'segopt' },
+        h('input', { type: 'checkbox', name: 'theme', value: t, checked: (el.themes || []).includes(t) }), h('span', null, t)))
+      : [h('span', { class: 'muted' }, 'Aucun thème pour cet agrès (tu peux en créer dans l\'espace entraîneur).')]));
+  };
+  drawThemes(el.agres);
+
+  const form = h('form', { class: 'editform', onchange: (e) => {
+    if (e.target.name === 'agres') drawThemes(e.target.value);
+  }, onsubmit: async (e) => {
     e.preventDefault();
     const fd = new FormData(form);
     const fields = {
       nom: f.nom.value.trim(),
       agres: fd.get('agres'),
       niveau: Number(fd.get('niveau')),
+      themes: fd.getAll('theme'),
       description: f.description.value.trim(),
       criteres: lines(f.criteres.value),
       progression: lines(f.progression.value),
@@ -612,7 +794,8 @@ async function viewEdit(id) {
   } },
     field('Nom', f.nom),
     h('div', { class: 'field' }, h('span', { class: 'flabel' }, 'Agrès'), radios('agres', AGRES_ORDER.map((k) => [k, AGRES[k].label]), el.agres)),
-    h('div', { class: 'field' }, h('span', { class: 'flabel' }, 'Niveau'), radios('niveau', [[1, '★ Facile'], [2, '★★ Moyen'], [3, '★★★ Difficile']], el.niveau)),
+    h('div', { class: 'field' }, h('span', { class: 'flabel' }, 'Thèmes'), themeBox),
+    h('div', { class: 'field' }, h('span', { class: 'flabel' }, 'Difficulté'), radios('niveau', [1, 2, 3, 4, 5].map((n) => [n, [dot(n), ' ' + NIVEAUX[n]]]), el.niveau)),
     field('Description', f.description),
     field('Ce que je dois réussir (critères)', f.criteres, perLine),
     field('Mes étapes pour y arriver (progression)', f.progression, perLine),
@@ -749,7 +932,7 @@ async function prepareBackup(status, saveBtn) {
   const thumbMeta = [];
   for (const k of thumbKeys) thumbMeta.push({ id: k, kind: (media.find((m) => m.id === k) || {}).kind });
 
-  const library = { format: 'gymbiblio', version: 1, exportedAt: new Date().toISOString(), elements, links, media: mediaMeta, thumbs: thumbMeta };
+  const library = { format: 'gymbiblio', version: 1, exportedAt: new Date().toISOString(), elements, links, themes: THEMES, media: mediaMeta, thumbs: thumbMeta };
   entries.unshift({ name: 'library.json', blob: new Blob([JSON.stringify(library, null, 1)], { type: 'application/json' }) });
 
   const tar = buildTar(entries);
@@ -821,7 +1004,13 @@ async function restoreBackup(file, status) {
       const b = files.get(`thumbs/${t.id}.jpg`);
       if (b) await db.put('thumbs', { blob: new Blob([await b.arrayBuffer()], { type: 'image/jpeg' }), kind: t.kind }, t.id);
     }
+    if (lib.themes) {
+      THEMES = lib.themes;
+      for (const k of AGRES_ORDER) THEMES[k] = THEMES[k] || [];
+      await saveThemes();
+    }
     await db.setSetting('seeded', true);
+    await db.setSetting('migr-trampo', true); // la sauvegarde fait foi : on ne déplace plus rien
     status.textContent = '';
     toast('Sauvegarde restaurée ✔', 4000);
     render();

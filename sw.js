@@ -2,11 +2,11 @@
 // sw.js : le "service worker". Il garde une copie de TOUS les fichiers
 // de l'app sur l'iPad, pour qu'elle s'ouvre sans internet (mode avion).
 //
-// ⚠️ Quand tu modifies un fichier de l'app, augmente VERSION (v1 -> v2…) :
+// VERSION change à chaque publication (publier.ps1 s'en charge tout seul) :
 // c'est ce qui dit à l'iPad de télécharger la nouvelle version.
 // =====================================================================
 
-const VERSION = 'v1';
+const VERSION = '2026-12-06-1751';
 const CACHE = 'gymbiblio-' + VERSION;
 
 // Liste complète des fichiers de l'app (chemins relatifs au dossier de l'app).
@@ -17,6 +17,7 @@ const FILES = [
   'css/app.css',
   'js/app.js',
   'js/db.js',
+  'js/icons.js',
   'js/media.js',
   'js/player.js',
   'js/tar.js',
