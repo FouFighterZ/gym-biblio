@@ -135,6 +135,7 @@ async function init() {
   await addPack('data/saut.json', 'migr-saut-pack'); // exercices de saut
   await migrateSouplesse();
   await addPack('data/souplesse.json', 'migr-souplesse-pack'); // exercices de souplesse
+  await addPack('data/poutre.json', 'migr-poutre-pack'); // exercices de poutre
 
   // Demande à l'iPad de ne jamais effacer nos données (accordé surtout si l'app est installée).
   try { await navigator.storage?.persist?.(); } catch { /* pas grave */ }
@@ -1146,6 +1147,7 @@ async function restoreBackup(file, status) {
     await db.setSetting('migr-saut-pack', true);
     await db.setSetting('migr-souplesse', true);
     await db.setSetting('migr-souplesse-pack', true);
+    await db.setSetting('migr-poutre-pack', true);
     status.textContent = '';
     toast('Sauvegarde restaurée ✔', 4000);
     render();
