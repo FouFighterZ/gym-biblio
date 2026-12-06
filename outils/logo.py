@@ -23,7 +23,9 @@ SUEDE_DARK = (196, 166, 118)
 METAL = (132, 144, 158)   # pieds de la poutre
 METAL_DARK = (98, 108, 122)
 BODY = (28, 30, 38)       # silhouette noire (corps, tête, cheveux)
-LEO = (214, 51, 108)      # justaucorps rose framboise
+LEO = BODY                # justaucorps : noir aussi (silhouette complète)
+TRIM = (234, 245, 251)    # liseré clair qui dessine la coupe du justaucorps
+PINK = (214, 51, 108)     # chouchou rose (seule touche de couleur)
 SHINE = (255, 255, 255)   # brillants du justaucorps
 MOTION = (255, 255, 255)  # traits de mouvement
 
@@ -117,13 +119,22 @@ ellipse_rot(760, 232, 18, 12, -38, BODY)
 limb((530, 378), (448, 318), 34, 26, 1.0, LEO)
 limb((448, 318), (384, 291), 26, 20, 1.0, LEO)
 ellipse_rot(366, 284, 18, 12, 20, BODY)
+# Liseré du justaucorps : coupe échancrée sur les hanches et poignets des manches
+stroke(qcurve((512, 544), (536, 530), (552, 494), 16), 6, TRIM)  # coupe échancrée (vue de côté)
+def cuff(a, b, half=13):
+    dx, dy = b[0] - a[0], b[1] - a[1]
+    L = math.hypot(dx, dy)
+    nx, ny = -dy / L, dx / L
+    stroke([(b[0] + nx * half, b[1] + ny * half), (b[0] - nx * half, b[1] - ny * half)], 5, TRIM)
+cuff((668, 300), (738, 248))
+cuff((448, 318), (390, 293))
 # Brillants sur le justaucorps (diagonale)
 for (x, y, r) in [(516, 470, 5), (527, 452, 6), (538, 434, 5), (549, 417, 6), (560, 400, 5)]:
     circle(x, y, r, SHINE)
 # Tête en silhouette, queue de cheval et chouchou rose
 circle(586, 282, 50, BODY)
 d.polygon([S(*p) for p in qcurve((540, 246), (488, 236), (452, 290)) + qcurve((452, 290), (496, 268), (548, 274))], fill=BODY)
-circle(543, 258, 17, LEO)
+circle(543, 258, 17, PINK)
 
 def paper_grain(im):
     """Grain léger, comme une affiche imprimée."""

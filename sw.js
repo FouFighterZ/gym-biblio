@@ -6,7 +6,7 @@
 // c'est ce qui dit à l'iPad de télécharger la nouvelle version.
 // =====================================================================
 
-const VERSION = '2026-12-06-1829';
+const VERSION = '2026-12-06-1835';
 const CACHE = 'gymbiblio-' + VERSION;
 
 // Liste complète des fichiers de l'app (chemins relatifs au dossier de l'app).
