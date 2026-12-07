@@ -12,7 +12,7 @@
 import * as db from './db.js';
 import { createPlayer } from './player.js';
 import { buildTar, readTar } from './tar.js';
-import { kindOf, typeOf, extOf, fmtBytes, analyze, newId } from './media.js';
+import { kindOf, typeOf, extOf, fmtBytes, analyze, newId, lumaOf, isDark } from './media.js';
 import { ICONS } from './icons.js';
 import { figureSVG } from './figures.js';
 
@@ -159,6 +159,32 @@ function slug(s) {
   return fold(s).replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'element';
 }
 
+// Les anciennes miniatures de vidéo prenaient parfois une image noire (début de vidéo).
+// Une seule fois : on les vérifie une à une et on refait celles qui sont noires.
+async function fixDarkThumbs() {
+  if (await db.getSetting('migr-thumbs-noir')) return;
+  let changed = 0;
+  try {
+    for (const id of await db.getAllKeys('thumbs')) {
+      const t = await db.get('thumbs', id);
+      if (!t || t.kind !== 'video') continue;
+      let dark = false;
+      try {
+        const bmp = await createImageBitmap(t.blob);
+        dark = isDark(lumaOf(bmp));
+        bmp.close?.();
+      } catch { continue; }
+      if (!dark) continue;
+      const m = await db.get('media', id);
+      if (!m?.blob) continue;
+      const info = await analyze(m.blob, 'video');
+      if (info.thumb) { await db.put('thumbs', { blob: info.thumb, kind: 'video' }, id); changed++; }
+    }
+    await db.setSetting('migr-thumbs-noir', true);
+  } catch (err) { console.error(err); return; }
+  if (changed && !location.hash.startsWith('#/edit')) render();
+}
+
 const lines = (s) => s.split('\n').map((x) => x.trim()).filter(Boolean);
 
 // ---------- Démarrage -----------------------------------------------
@@ -198,6 +224,7 @@ async function init() {
   registerServiceWorker();
   showVersion();
   render();
+  setTimeout(fixDarkThumbs, 1500); // en arrière-plan, après l'affichage
 }
 
 // Liens « Vidéos Gymneo » de chaque fiche (data/gymneo.json, tirés de seed.json).
@@ -454,24 +481,26 @@ function lockCoach() {
 
 function registerServiceWorker() {
   if (!('serviceWorker' in navigator)) return;
-  navigator.serviceWorker.register('sw.js').then((reg) => {
-    // Une nouvelle version de l'app a été téléchargée : on propose de l'utiliser.
-    reg.addEventListener('updatefound', () => {
-      const nw = reg.installing;
-      nw?.addEventListener('statechange', () => {
-        if (nw.state === 'installed' && navigator.serviceWorker.controller) {
-          const bar = document.getElementById('updateBar');
-          bar.hidden = false;
-          bar.onclick = () => nw.postMessage('skipWaiting'); // la nouvelle version prend la main…
-        }
-      });
-    });
-    // …et on recharge la page quand c'est fait.
-    let reloaded = false;
-    navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (!reloaded && document.getElementById('updateBar').hidden === false) { reloaded = true; location.reload(); }
-    });
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then((reg) => {
+    // Sur l'iPad, l'app reste souvent ouverte en arrière-plan : on cherche une nouvelle
+    // version à chaque retour dans l'app, et au plus toutes les heures.
+    const check = () => { if (navigator.onLine) reg.update().catch(() => {}); };
+    document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') check(); });
+    setInterval(check, 60 * 60 * 1000);
   }).catch(() => { /* ex. ouverture en file:// : pas de hors-ligne, mais l'app marche */ });
+  // La nouvelle version a pris la main : on recharge la page pour l'afficher.
+  // Pendant une modification de fiche, on ne coupe rien : la barre verte attend un toucher.
+  let reloaded = false;
+  const reload = () => { if (!reloaded) { reloaded = true; location.reload(); } };
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController) return; // tout premier lancement : rien à recharger
+    if (!location.hash.startsWith('#/edit')) return reload();
+    const bar = document.getElementById('updateBar');
+    bar.hidden = false;
+    bar.onclick = reload;
+    window.addEventListener('hashchange', () => { if (!location.hash.startsWith('#/edit')) reload(); });
+  });
 }
 
 // ---------- Routeur -------------------------------------------------
@@ -1341,6 +1370,8 @@ async function restoreBackup(file, status) {
     status.textContent = '';
     toast('Sauvegarde restaurée ✔', 4000);
     render();
+    await db.setSetting('migr-thumbs-noir', false); // une ancienne sauvegarde peut avoir des miniatures noires
+    fixDarkThumbs();
   } catch (err) {
     console.error(err);
     status.textContent = '❌ ' + (err?.name === 'QuotaExceededError' ? 'Plus assez de place sur l\'iPad.' : err.message);

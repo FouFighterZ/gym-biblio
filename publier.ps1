@@ -1,7 +1,7 @@
 ﻿# =====================================================================
 # publier.ps1 : envoie la version actuelle de l'app sur GitHub.
 # GitHub Pages la met en ligne en 1 à 2 minutes ; l'iPad la reçoit
-# au prochain lancement de l'app avec le wifi (barre verte "Nouvelle version").
+# dès qu'on ouvre l'app ou qu'on revient dedans avec le wifi (elle se recharge toute seule).
 #
 # Utilisation : double-clic sur publier.cmd (ou Claude le lance pour toi).
 # =====================================================================

@@ -91,7 +91,7 @@ Plus besoin d'aller sur GitHub : ce dossier est relié à ton dépôt `FouFighte
    Tu peux aussi publier toi-même : **double-clic sur `publier.cmd`** dans ce dossier.
    Le numéro de version change tout seul.
 2. Attends 1 à 2 minutes (GitHub met le site à jour).
-3. Sur l'iPad (avec wifi), ouvre l'app : une barre verte « Nouvelle version prête » apparaît. Touche-la.
+3. Sur l'iPad (avec wifi), ouvre l'app ou reviens dedans : la nouvelle version s'installe et s'affiche toute seule en quelques secondes. Si tu es en train de modifier une fiche, une barre verte « Nouvelle version prête » attend que tu aies fini (ou que tu la touches).
    Tes fiches, vidéos et thèmes ne sont pas touchés.
 
 ---
@@ -131,7 +131,7 @@ Coche au fur et à mesure et note ce qui ne va pas.
 - [ ] Ajouter une photo (HEIC de l'appareil photo) et une vidéo depuis l'app Fichiers. Changer l'ordre avec ▲▼.
 
 **Dessins et polices**
-- [ ] Les cartes et les fiches sans vidéo montrent un dessin du mouvement ; après l'ajout d'une vidéo, la miniature de la vidéo le remplace.
+- [ ] Les cartes et les fiches sans vidéo montrent un dessin du mouvement ; après l'ajout d'une vidéo, la miniature de la vidéo le remplace (première image qui n'est pas noire).
 - [ ] En mode avion, les titres gardent la police arrondie (Outfit).
 
 **Fiche élève**

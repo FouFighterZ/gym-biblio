@@ -6,7 +6,7 @@
 // c'est ce qui dit à l'iPad de télécharger la nouvelle version.
 // =====================================================================
 
-const VERSION = '2026-12-07-1439';
+const VERSION = '2026-12-07-1445';
 const CACHE = 'gymbiblio-' + VERSION;
 
 // Liste complète des fichiers de l'app (chemins relatifs au dossier de l'app).
@@ -38,9 +38,15 @@ const FILES = [
   'icons/icon-512.png',
 ];
 
-// Installation : on télécharge et on range tous les fichiers.
+// Installation : on télécharge et on range tous les fichiers, en allant les chercher
+// sur internet (jamais une vieille copie du navigateur), puis la nouvelle version
+// prend la main tout de suite, sans attendre qu'on ferme l'app.
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES)));
+  event.waitUntil((async () => {
+    const c = await caches.open(CACHE);
+    await c.addAll(FILES.map((f) => new Request(f, { cache: 'reload' })));
+    await self.skipWaiting();
+  })());
 });
 
 // Activation : on efface les copies des anciennes versions.
