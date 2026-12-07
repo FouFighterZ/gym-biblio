@@ -26,10 +26,16 @@ const AGRES = {
   poutre: { label: 'Poutre', long: 'Poutre' },
   sol: { label: 'Sol', long: 'Sol' },
   trampo: { label: 'Trampo', long: 'Trampoline' },
+  echauffement: { label: 'Échauffements', long: 'Échauffements' },
   prepa: { label: 'Préparation physique', long: 'Préparation physique' },
   souplesse: { label: 'Souplesse et étirements', long: 'Souplesse et étirements' },
 };
 const AGRES_ORDER = Object.keys(AGRES);
+// Accueil : les agrès ensemble, puis le reste (se préparer).
+const HOME_GROUPS = [
+  { key: 'agres', title: 'Les agrès', items: ['saut', 'barres', 'poutre', 'sol', 'trampo'] },
+  { key: 'autres', title: 'Se préparer', items: ['echauffement', 'prepa', 'souplesse'] },
+];
 // Difficulté de 1 à 5, montrée par des étoiles : ★ (le plus facile) à ★★★★★.
 const NIVEAUX = { 1: 'Très facile', 2: 'Facile', 3: 'Moyen', 4: 'Difficile', 5: 'Très difficile' };
 const stars = (n) => '★'.repeat(Math.max(1, Math.min(5, Number(n) || 1)));
@@ -44,13 +50,14 @@ const DEFAULT_THEMES = {
     'Sauts gymniques', 'Pirouettes', 'Souplesse', 'Équilibres'],
   trampo: ['Chandelles et variantes', 'Chutes et retours', 'Ball out', 'Cody', 'Kaboom arrière', 'Kaboom avant',
     'Rotations longitudinales'],
+  echauffement: ['Cardio', 'Articulations', 'Gammes', 'Jeux'],
   // Préparation physique : un thème par groupe musculaire ciblé.
   prepa: ['Abdominaux', 'Dos', 'Bras et épaules', 'Cuisses et fessiers', 'Mollets et chevilles', 'Corps entier'],
   souplesse: ['Grands écarts', 'Arrière des jambes', 'Hanches et cuisses', 'Dos', 'Épaules', 'Poignets et chevilles'],
 };
 // Augmenter ce numéro quand on ajoute des thèmes par défaut : ils seront AJOUTÉS
 // aux thèmes de l'iPad au prochain lancement (jamais rien d'effacé ni de renommé).
-const THEMES_DEFAULTS_VERSION = 6;
+const THEMES_DEFAULTS_VERSION = 7;
 // Anciens thèmes de la préparation physique (avant les groupes musculaires).
 const OLD_PREPA_THEMES = ['Gainage', 'Souplesse', 'Renforcement', 'Équilibre', 'Coordination'];
 // Thèmes du catalogue Gymneo (formations > éléments techniques), par agrès.
@@ -71,6 +78,7 @@ const state = {
   listKey: null,    // liste affichée : un agrès ('sol'…) ou une recherche ('r:…')
   theme: 'tous',    // thème choisi dans cette liste
   niveau: 0,        // difficulté choisie dans cette liste (0 = toutes)
+  q: '',            // texte cherché dans la page de l'agrès
   coach: false,     // mode entraîneur déverrouillé ? (se reverrouille à chaque relance)
   backupFile: null, // sauvegarde préparée, prête à être enregistrée
 };
@@ -147,6 +155,7 @@ async function init() {
   await migrateSouplesse();
   await addPack('data/souplesse.json', 'migr-souplesse-pack'); // exercices de souplesse
   await addPack('data/poutre.json', 'migr-poutre-pack'); // exercices de poutre
+  await addPack('data/echauffement.json', 'migr-echauffement-pack'); // exercices d'échauffement
   await migrateThemesGymneo();
   await addGymneoLinks();
 
@@ -558,11 +567,14 @@ async function viewHome() {
   });
   return h('div', { class: 'home' },
     h('header', { class: 'band top' }, h('h1', null, 'Choisis ton agrès'), search),
-    h('nav', { class: 'band tiles', id: 'tiles', 'aria-label': 'Agrès' }, AGRES_ORDER.map((k) => {
-      const n = count(k);
-      return h('a', { class: `tile agres-${k}`, href: `#/a/${k}` },
-        icon(k), h('b', null, AGRES[k].label), h('small', null, `${n} mouvement${n > 1 ? 's' : ''}`));
-    })));
+    h('nav', { class: 'band tiles', id: 'tiles', 'aria-label': 'Agrès' }, HOME_GROUPS.map((g) =>
+      h('section', { class: `tgroup tg-${g.key}` },
+        h('h2', { class: 'tgtitle' }, g.title),
+        h('div', { class: 'trow' }, g.items.map((k) => {
+          const n = count(k);
+          return h('a', { class: `tile agres-${k}`, href: `#/a/${k}` },
+            icon(k), h('b', null, AGRES[k].label), h('small', null, `${n} ${g.key === 'agres' ? 'mouvement' : 'exercice'}${n > 1 ? 's' : ''}`));
+        }))))));
 }
 
 // Hauteur des tuiles : elles remplissent l'écran entre le titre et le bas de page.
@@ -582,7 +594,7 @@ const fitLater = () => requestAnimationFrame(fitTiles);
 async function viewList(agres, query) {
   // Nouvel agrès ou nouvelle recherche : on repart de « Tous ».
   const key = agres || 'r:' + query;
-  if (state.listKey !== key) { state.listKey = key; state.niveau = 0; state.theme = 'tous'; }
+  if (state.listKey !== key) { state.listKey = key; state.niveau = 0; state.theme = 'tous'; state.q = ''; }
 
   const q = fold(query.trim());
   const all = sortEls((await db.getAll('elements'))
@@ -621,7 +633,10 @@ async function viewList(agres, query) {
       b.classList.toggle('on', on);
       b.setAttribute('aria-pressed', on);
     }
-    const base = all.filter((el) => !state.niveau || el.niveau === state.niveau);
+    // Recherche dans cet agrès (sans tenir compte des accents ni des majuscules).
+    const words = fold(state.q || '').split(/\s+/).filter(Boolean);
+    const found = all.filter((el) => { const n = fold(el.nom); return words.every((w) => n.includes(w)); });
+    const base = found.filter((el) => !state.niveau || el.niveau === state.niveau);
     for (const b of themeBtns) {
       b.classList.toggle('on', b.dataset.key === state.theme);
       b.querySelector('.tcount').textContent = base.filter((el) => matchTheme(el, b.dataset.key)).length;
@@ -631,15 +646,24 @@ async function viewList(agres, query) {
     empty.hidden = list.length > 0;
     empty.textContent = !all.length
       ? (agres ? 'Pas encore de mouvement ici.' : 'Aucun mouvement trouvé. Touche « Agrès » pour revenir.')
-      : 'Pas de mouvement ici. Choisis un autre niveau ou un autre thème.';
+      : !found.length ? `Aucun mouvement « ${state.q.trim()} » ici.`
+        : 'Pas de mouvement ici. Choisis un autre niveau ou un autre thème.';
   }
   update();
 
+  // Barre de recherche de l'agrès : la liste se filtre pendant qu'on tape.
+  const search = agres ? h('input', {
+    class: 'search lsearch', type: 'search', value: state.q || '',
+    placeholder: `Chercher (${AGRES[agres].label.toLowerCase()})…`, 'aria-label': `Chercher un mouvement : ${AGRES[agres].long}`,
+    autocomplete: 'off', autocorrect: 'off', enterkeyhint: 'search',
+    oninput: (e) => { state.q = e.target.value; update(); },
+    onkeydown: (e) => { if (e.key === 'Enter') e.target.blur(); },
+  }) : null;
   const title = agres
     ? h('h2', null, icon(agres, 'ico'), h('span', null, AGRES[agres].long))
     : h('h2', null, h('span', null, `Recherche : « ${query} »`));
   return h('section', { class: `list agres-${agres || 'tous'}` },
-    h('div', { class: 'lbar' }, h('a', { class: 'bigback', href: '#/' }, '◀ Agrès'), title),
+    h('div', { class: 'lbar' }, h('a', { class: 'bigback', href: '#/' }, '◀ Agrès'), title, search),
     h('div', { class: 'band', style: 'padding-top:4px' },
       h('div', { class: 'chips', role: 'group', 'aria-label': 'Difficulté', style: `--n:${chips.length}` }, chips),
       themeBtns.length ? h('div', { class: 'themes', role: 'group', 'aria-label': 'Thèmes' }, themeBtns) : null,

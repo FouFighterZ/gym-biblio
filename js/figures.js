@@ -452,6 +452,17 @@ const BY_ID = {
   'souplesse-poignets': { pose: 'allFours' },
   'souplesse-cou-de-pied': { pose: 'heelSit' },
   'souplesse-mollets': { pose: 'calfWall', scene: 'wall' },
+  // Échauffements
+  'echauf-course': { pose: 'run', on: 'air', lift: 4 },
+  'echauf-montees-genoux': { pose: 'kneesHigh' },
+  'echauf-talons-fesses': { pose: 'quad' },
+  'echauf-pas-chasses': { pose: 'jack', on: 'air', lift: 6 },
+  'echauf-sauts-pieds-joints': { pose: 'straight', on: 'air', lift: 10 },
+  'echauf-rotations-bras': { pose: 'stand', rot: 'cw' },
+  'echauf-poignets-chevilles': { pose: 'releve' },
+  'echauf-bassin': { pose: 'standSide' },
+  'echauf-fentes-marchees': { pose: 'lunge' },
+  'echauf-jeu-chat': { pose: 'run', on: 'air', lift: 4 },
   // Mini-trampoline (anciens exercices de saut)
   'saut-extension': { pose: 'straight', on: 'air', scene: 'miniTramp' },
   'saut-groupe': { pose: 'tuck', on: 'air', scene: 'miniTramp' },

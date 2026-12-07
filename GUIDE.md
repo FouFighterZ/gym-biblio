@@ -97,9 +97,13 @@ Plus besoin d'aller sur GitHub : ce dossier est relié à ton dépôt `FouFighte
 ---
 
 ### Organisation de la bibliothèque
-- Accueil : « Choisis ton agrès », la recherche, et 7 grandes tuiles (Saut, Barres, Poutre, Sol, Trampo,
-  Préparation physique, Souplesse et étirements), avec les mêmes couleurs et pictogrammes que la version en ligne.
-- Page d'un agrès : bouton « ◀ Agrès », filtres de difficulté en étoiles, puis une rangée de **thèmes** à faire défiler.
+- Accueil : « Choisis ton agrès », la recherche dans toute la bibliothèque, puis deux groupes de tuiles :
+  **Les agrès** (Saut, Barres, Poutre, Sol, Trampo) et **Se préparer** (Échauffements, Préparation physique,
+  Souplesse et étirements). Mêmes couleurs et pictogrammes que la version en ligne.
+- Échauffements : 10 exercices de départ (course, gammes, articulations, jeu du chat), rangés en 4 thèmes
+  (Cardio, Articulations, Gammes, Jeux). Ajoutés une seule fois ; tu peux les modifier ou en créer d'autres.
+- Page d'un agrès : bouton « ◀ Agrès », une **barre de recherche** (seulement dans cet agrès, la liste se filtre
+  pendant qu'on tape), les filtres de difficulté en étoiles, puis une rangée de **thèmes** à faire défiler.
 - Thèmes : à gérer dans l'espace entraîneur (« 🏷️ Thèmes ») ; chaque fiche coche ses thèmes dans « ✏️ Modifier ».
   En mode entraîneur, « Sans thème » liste les exercices pas encore rangés.
 - Difficulté de chaque exercice : de ★ (très facile) à ★★★★★ (très difficile).

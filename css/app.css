@@ -22,6 +22,7 @@
   --trampo: #0fa3a3;
   --prepa: #3a9d4a;
   --souplesse: #e5534b;
+  --echauffement: #c4521f;
 
   --bg: #f6f5fb;
   --ink: #1d1638;
@@ -77,6 +78,7 @@ a { color: inherit; }
 .agres-trampo { --c: var(--trampo); }
 .agres-prepa { --c: var(--prepa); }
 .agres-souplesse { --c: var(--souplesse); }
+.agres-echauffement { --c: var(--echauffement); }
 .agres-tous { --c: var(--ink); }
 
 /* Pictogramme dans un rond blanc transparent */
@@ -91,24 +93,31 @@ a { color: inherit; }
 .top { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; padding-bottom: 12px; padding-top: max(clamp(16px, 3vw, 36px), env(safe-area-inset-top)); }
 .top h1 { font-size: clamp(30px, 5vw, 48px); font-weight: 800; }
 .search { flex: 0 1 300px; min-height: 48px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); padding: 0 18px; font-size: 16px; }
-/* Les tuiles remplissent l'écran (hauteur réglée par app.js) :
-   4 par ligne en paysage, 2 en portrait ; la dernière ligne est centrée. */
-.tiles { --gap: clamp(12px, 2vw, 20px); display: flex; flex-wrap: wrap; justify-content: center; align-content: stretch; gap: var(--gap); min-height: 440px; padding-top: 0; }
+/* Les tuiles remplissent l'écran (hauteur réglée par app.js). */
+/* Deux groupes : « Les agrès » (5 tuiles) et « Se préparer » (3 tuiles).
+   Paysage : une ligne par groupe. Portrait : 2 tuiles par ligne. */
+.tiles { --gap: clamp(10px, 1.6vw, 18px); display: flex; flex-direction: column; gap: clamp(10px, 2vh, 20px); min-height: 440px; padding-top: 0; }
+.tgroup { flex: 1 1 0; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.tg-agres { flex-grow: 1.15; }
+.tgtitle { font-size: clamp(17px, 2.4vh, 22px); font-weight: 800; color: var(--soft); text-transform: uppercase; letter-spacing: .06em; }
+.trow { flex: 1; display: flex; flex-wrap: wrap; justify-content: center; align-content: stretch; gap: var(--gap); min-height: 0; }
 .tile {
-  flex: 0 0 calc((100% - 3 * var(--gap)) / 4);
+  flex: 1 1 0;
   border: 0; border-radius: 28px; background: var(--c); color: #fff; text-decoration: none; overflow: hidden;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(6px, 1.5vh, 14px);
   padding: 10px; text-align: center; box-shadow: 0 10px 24px rgba(40, 20, 90, .18); transition: transform .12s;
 }
 .tile:active { transform: scale(.97); }
-.tile .badge { width: clamp(70px, min(13vh, 15vw), 170px); }
-.tile b { font-family: Outfit, system-ui, sans-serif; font-size: clamp(22px, min(4.6vh, 3.6vw), 44px); line-height: 1.05; }
+.tile .badge { width: clamp(56px, min(10vh, 11vw), 140px); }
+.tile b { font-family: Outfit, system-ui, sans-serif; font-size: clamp(20px, min(3.8vh, 2.8vw), 38px); line-height: 1.05; }
 .tile small { font-size: clamp(15px, 2.2vh, 19px); opacity: .9; }
-/* Portrait : 2 par ligne, donc 4 lignes ; pictogrammes et textes un peu plus petits pour tenir. */
+/* Portrait : 2 par ligne, donc 5 lignes ; pictogrammes et textes un peu plus petits pour tenir. */
 @media (orientation: portrait), (max-width: 700px) {
-  .tile { flex-basis: calc((100% - var(--gap)) / 2); min-height: 0; gap: clamp(4px, 1vh, 10px); }
-  .tile .badge { width: clamp(56px, min(8.5vh, 17vw), 150px); }
-  .tile b { font-size: clamp(20px, min(3.3vh, 6vw), 40px); }
+  .tile { flex: 0 0 calc((100% - var(--gap)) / 2); min-height: 0; gap: clamp(4px, 1vh, 10px); }
+  .tg-agres { flex-grow: 3; }
+  .tg-autres { flex-grow: 2; }
+  .tile .badge { width: clamp(44px, min(6.5vh, 15vw), 130px); }
+  .tile b { font-size: clamp(18px, min(2.8vh, 5.5vw), 36px); }
   .tile small { font-size: clamp(14px, 1.6vh, 17px); }
 }
 @media (max-width: 600px) { .tile { min-height: 150px; } }
@@ -120,6 +129,10 @@ a { color: inherit; }
 }
 .lbar h2 { font-size: clamp(26px, 4.5vw, 42px); flex: 1; display: flex; align-items: center; gap: 12px; }
 .lbar h2 svg { width: 44px; height: 44px; flex: none; }
+/* Recherche dans la page d'un agrès (à droite du titre ; dessous sur un écran étroit) */
+.lbar { flex-wrap: wrap; }
+.lsearch { flex: 0 1 300px; border-color: transparent; color: var(--ink); }
+@media (max-width: 700px) { .lsearch { flex: 1 1 100%; order: 3; } }
 .bigback {
   min-height: 56px; padding: 0 22px; border-radius: 999px; border: 0; background: #fff; color: #1d1638;
   font-weight: 800; font-family: Outfit, system-ui, sans-serif; font-size: 20px; text-decoration: none;
