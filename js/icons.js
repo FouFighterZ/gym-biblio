@@ -1,24 +1,27 @@
 // =====================================================================
 // icons.js : pictogrammes des agrès, dessinés en SVG (aucun fichier image,
 // donc rien à télécharger). La couleur suit le texte (currentColor).
+// Sol, Poutre, Barres et Saut sont repris tels quels de la version en ligne ;
+// Trampo, Préparation physique et Souplesse sont dessinés dans le même style
+// (formes pleines, ombre au sol, faces plus claires en transparence).
 // =====================================================================
 
-const svg = (inner) =>
-  `<svg viewBox="0 0 100 64" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${inner}</svg>`;
+const svg = (inner) => `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">${inner}</svg>`;
+const shadow = '<ellipse cx="32" cy="57" rx="27" ry="2.6" fill="#000" opacity=".14"/>';
 
 export const ICONS = {
-  // Table de saut : plateau arrondi sur deux pieds
-  saut: svg('<path d="M22 22c0-6 5-9 11-9h44c6 0 8 5 4 9l-4 4H26c-3 0-4-2-4-4z" fill="currentColor" stroke="none"/><path d="M36 30l-5 26M64 30l5 26"/>'),
-  // Barres asymétriques vues de côté : deux montants, barre basse et barre haute
-  barres: svg('<path d="M30 60V30M70 60V14M20 60h20M60 60h20"/><circle cx="30" cy="24" r="6" fill="currentColor" stroke="none"/><circle cx="70" cy="8" r="6" fill="currentColor" stroke="none"/>'),
-  // Poutre : une longue barre sur deux pieds
-  poutre: svg('<rect x="8" y="12" width="84" height="11" rx="4" fill="currentColor" stroke="none"/><path d="M22 27l-4 29M78 27l4 29"/>'),
-  // Sol : praticable vu en perspective
-  sol: svg('<path d="M50 12L92 34L50 56L8 34Z"/><path d="M50 23L71 34L50 45L29 34Z" stroke-width="3"/>'),
-  // Trampoline : toile et pieds croisés
-  trampo: svg('<path d="M8 24h84"/><path d="M20 28l18 26M38 28L20 54M62 28l18 26M80 28L62 54" stroke-width="4"/>'),
+  // Praticable vu en perspective
+  sol: svg(`${shadow}<path d="M5 33 L24 20 H59 L40 33 Z" fill="currentColor"/><path d="M5 33 H40 V42 H5 Z" fill="currentColor" opacity=".72"/><path d="M40 33 L59 20 V29 L40 42 Z" fill="currentColor" opacity=".45"/><path d="M12.5 31.4 L25.8 22.2 H51.5 L38.2 31.4 Z" stroke="#000" stroke-opacity=".16" stroke-width="1.6" stroke-linejoin="round"/><path d="M16.7 33v9M28.3 33v9" stroke="#000" stroke-opacity=".16" stroke-width="1.6"/>`),
+  // Poutre sur deux pieds
+  poutre: svg(`${shadow}<path d="M17 26 L11.5 51 M47 26 L52.5 51" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M14.5 39.5 H49.5" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".55"/><rect x="4" y="51" width="15" height="4.5" rx="2.25" fill="currentColor"/><rect x="45" y="51" width="15" height="4.5" rx="2.25" fill="currentColor"/><rect x="3" y="17" width="58" height="10" rx="5" fill="currentColor"/><rect x="6" y="23.5" width="52" height="3.5" rx="1.75" fill="#000" opacity=".13"/>`),
+  // Barres asymétriques
+  barres: svg(`${shadow}<g opacity=".55" stroke="currentColor" stroke-linecap="round"><path d="M24 30 H59" stroke-width="4"/><path d="M27.5 30 V54 M55.5 30 V54" stroke-width="3.5"/><path d="M23 54.5 H32 M51 54.5 H60" stroke-width="3.5"/></g><g stroke="currentColor" stroke-linecap="round"><path d="M5 13 H42" stroke-width="4.5"/><path d="M9 13 V54 M38 13 V54" stroke-width="4"/><path d="M4 54.5 H14 M33 54.5 H43" stroke-width="4"/></g><circle cx="23.5" cy="13" r="2" fill="#000" opacity=".15"/>`),
+  // Tremplin et table de saut
+  saut: svg(`${shadow}<path d="M3 54.5 L20 45.5 Q23 44 23 47.5 V54.5 Z" fill="currentColor" opacity=".8"/><path d="M33 40 H53 L57 54.5 H29 Z" fill="currentColor"/><path d="M38.5 27 H47.5 L49.5 40 H36.5 Z" fill="currentColor" opacity=".7"/><rect x="25" y="16" width="36" height="11" rx="5.5" fill="currentColor"/><rect x="28" y="23.5" width="30" height="3.5" rx="1.75" fill="#000" opacity=".13"/>`),
+  // Trampoline : toile tendue sur son cadre, et la trajectoire d'un saut
+  trampo: svg(`${shadow}<path d="M14 15 Q32 1 50 15" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6" opacity=".7"/><circle cx="32" cy="12" r="4.5" fill="currentColor"/><path d="M12 33 L8 54 M52 33 L56 54" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><path d="M20 33 L22 54 M44 33 L42 54" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" opacity=".55"/><rect x="3" y="26" width="58" height="8" rx="4" fill="currentColor"/><path d="M10 29 H54" stroke="#000" stroke-opacity=".16" stroke-width="2" stroke-linecap="round"/>`),
   // Préparation physique : haltère
-  // Souplesse et étirements : gymnaste en grand écart, bras levés
-  souplesse: svg('<circle cx="50" cy="9" r="6" fill="currentColor" stroke="none"/><path d="M50 19v27M50 24L36 12M50 24l14-12M8 54h84M50 46L30 54M50 46l20 8"/>'),
-  prepa: svg('<path d="M30 32h40M10 25v14M90 25v14"/><rect x="17" y="15" width="11" height="34" rx="3" fill="currentColor" stroke="none"/><rect x="72" y="15" width="11" height="34" rx="3" fill="currentColor" stroke="none"/>'),
+  prepa: svg(`${shadow}<rect x="14" y="31" width="36" height="5" rx="2.5" fill="currentColor" opacity=".7"/><rect x="9" y="18" width="9" height="31" rx="3" fill="currentColor"/><rect x="46" y="18" width="9" height="31" rx="3" fill="currentColor"/><rect x="3" y="23" width="6" height="21" rx="2.5" fill="currentColor" opacity=".72"/><rect x="55" y="23" width="6" height="21" rx="2.5" fill="currentColor" opacity=".72"/><path d="M11 21v25M48 21v25" stroke="#000" stroke-opacity=".13" stroke-width="2" stroke-linecap="round"/>`),
+  // Souplesse : gymnaste en grand écart, bras levés
+  souplesse: svg(`${shadow}<circle cx="32" cy="12" r="5.5" fill="currentColor"/><path d="M32 21 V40" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M32 25 L19 13 M32 25 L45 13" stroke="currentColor" stroke-width="4" stroke-linecap="round" opacity=".72"/><path d="M32 41 L5 52 M32 41 L59 52" stroke="currentColor" stroke-width="5.5" stroke-linecap="round"/><path d="M5 55 H59" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" opacity=".45"/>`),
 };

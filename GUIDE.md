@@ -79,7 +79,7 @@ Tu n'as besoin que d'un navigateur. Pas de programme à installer.
 1. Sur l'iPad, **avec le wifi**, ouvre cette adresse dans **Safari**.
 2. Touche **Partager** (carré avec flèche) > **Sur l'écran d'accueil** > **Ajouter**.
 3. Ouvre l'app **depuis la nouvelle icône**. Attends quelques secondes (elle se copie pour le hors-ligne).
-4. Touche 🔒, choisis ton code. Dans l'espace entraîneur, vérifie « Stockage permanent accordé » ;
+4. Touche « Entraîneur » (en bas de l'accueil), choisis ton code, puis « Espace entraîneur ». Dans l'espace entraîneur, vérifie « Stockage permanent accordé » ;
    sinon touche « Demander le stockage permanent ».
 
 ### Mettre à jour l'app plus tard (automatique)
@@ -94,12 +94,16 @@ Plus besoin d'aller sur GitHub : ce dossier est relié à ton dépôt `FouFighte
 ---
 
 ### Organisation de la bibliothèque
-- Accueil : 6 tuiles (Saut, Barres, Poutre, Sol, Trampo, Préparation physique).
-- Page d'un agrès : bandeau des agrès en haut, **Thèmes** à gauche, exercices à droite.
+- Accueil : « Choisis ton agrès », la recherche, et 7 grandes tuiles (Saut, Barres, Poutre, Sol, Trampo,
+  Préparation physique, Souplesse et étirements), avec les mêmes couleurs et pictogrammes que la version en ligne.
+- Page d'un agrès : bouton « ◀ Agrès », filtres de difficulté en étoiles, puis une rangée de **thèmes** à faire défiler.
 - Thèmes : à gérer dans l'espace entraîneur (« 🏷️ Thèmes ») ; chaque fiche coche ses thèmes dans « ✏️ Modifier ».
   En mode entraîneur, « Sans thème » liste les exercices pas encore rangés.
-- Difficulté de chaque exercice : un rond de couleur, du plus facile au plus difficile :
-  🔵 bleu, 🟢 vert, 🟡 jaune, 🟠 orange, 🔴 rouge.
+- Difficulté de chaque exercice : de ★ (très facile) à ★★★★★ (très difficile).
+  Une page n'affiche que les niveaux qu'elle contient.
+- Fiche : encadré **« Vidéos Gymneo »** en haut à droite (liens vers les formations, internet et compte Gymneo
+  nécessaires). Sur la liste, le badge « ▶ Gymneo » signale les fiches qui en ont. Les liens se modifient dans
+  « ✏️ Modifier » > « Vidéos Gymneo » (une ligne par lien : titre | adresse).
 
 ## 4. Tests à faire sur l'iPad
 
@@ -107,11 +111,11 @@ Coche au fur et à mesure et note ce qui ne va pas.
 
 **Installation et hors ligne**
 - [ ] Installer l'app (section 3), l'ouvrir une fois depuis l'icône avec le wifi.
-- [ ] Passer en **mode avion**. Fermer l'app (balayer vers le haut dans le sélecteur d'apps), la rouvrir : la bibliothèque s'affiche, « ✈️ Hors ligne » apparaît en haut.
-- [ ] En mode avion : filtres Sol / Poutre / Barres / Saut, filtres de difficulté (ronds de couleur), recherche « equilibre » (sans accent) trouve « Planche (équilibre…) ».
+- [ ] Passer en **mode avion**. Fermer l'app (balayer vers le haut dans le sélecteur d'apps), la rouvrir : la bibliothèque s'affiche, « ✈️ Hors ligne » apparaît en bas de l'accueil.
+- [ ] En mode avion : filtres Sol / Poutre / Barres / Saut, filtres de difficulté (étoiles), recherche « equilibre » (sans accent) trouve « Planche (équilibre…) ».
 
 **Vidéo**
-- [ ] Wifi ou non : 🔒 > code > ouvrir « Roulade avant » > ✏️ Modifier > « Ajouter depuis Photos ou Fichiers » > choisir une vidéo de 30 s. La taille et la durée s'affichent, avec une miniature.
+- [ ] Wifi ou non : « Entraîneur » > code > ouvrir « Roulade avant » > ✏️ Modifier > « Ajouter depuis Photos ou Fichiers » > choisir une vidéo de 30 s. La taille et la durée s'affichent, avec une miniature.
 - [ ] Mode avion, fermer et rouvrir l'app, ouvrir « Roulade avant » : la vidéo se lit, en boucle.
 - [ ] Ralenti 0,25× et 0,5×, puis ⏸ et ⏮ / ⏭ image par image.
 - [ ] Ajouter une photo (HEIC de l'appareil photo) et une vidéo depuis l'app Fichiers. Changer l'ordre avec ▲▼.
@@ -128,7 +132,7 @@ Coche au fur et à mesure et note ce qui ne va pas.
 - [ ] Mauvais code 3 fois : l'app bloque 30 s.
 - [ ] Ajouter un lien dans « Ressources entraîneur » ; en mode avion, le message « Pas de connexion » s'affiche.
 - [ ] Créer un nouvel élément, le modifier, le supprimer.
-- [ ] Fermer l'app et la rouvrir : le mode entraîneur est reverrouillé (🔒).
+- [ ] Fermer l'app et la rouvrir : le mode entraîneur est reverrouillé (le bouton affiche de nouveau « Entraîneur »).
 
 **Accès guidé et affichage**
 - [ ] Activer l'Accès guidé dans l'app : tout reste utilisable (filtres, fiches, vidéos).

@@ -29,10 +29,9 @@ const AGRES = {
   souplesse: { label: 'Souplesse et étirements', long: 'Souplesse et étirements' },
 };
 const AGRES_ORDER = Object.keys(AGRES);
-// Difficulté de 1 à 5, montrée par un rond de couleur :
-// bleu (le plus facile), vert, jaune, orange, rouge (le plus difficile).
+// Difficulté de 1 à 5, montrée par des étoiles : ★ (le plus facile) à ★★★★★.
 const NIVEAUX = { 1: 'Très facile', 2: 'Facile', 3: 'Moyen', 4: 'Difficile', 5: 'Très difficile' };
-const dot = (n, cls = '') => h('span', { class: `dot d${n} ${cls}`, role: 'img', 'aria-label': 'Difficulté : ' + (NIVEAUX[n] || '?') });
+const stars = (n) => '★'.repeat(Math.max(1, Math.min(5, Number(n) || 1)));
 
 // Thèmes proposés au départ (modifiables dans l'espace entraîneur).
 const DEFAULT_THEMES = {
@@ -56,10 +55,9 @@ let THEMES = DEFAULT_THEMES; // chargés depuis la base au démarrage
 
 // État de l'interface (gardé en mémoire tant que l'app est ouverte).
 const state = {
-  theme: 'tous',    // thème choisi dans la page d'un agrès
-  themeAgres: null, // agrès auquel ce thème appartient
-  niveau: 0,
-  q: '',
+  listKey: null,    // liste affichée : un agrès ('sol'…) ou une recherche ('r:…')
+  theme: 'tous',    // thème choisi dans cette liste
+  niveau: 0,        // difficulté choisie dans cette liste (0 = toutes)
   coach: false,     // mode entraîneur déverrouillé ? (se reverrouille à chaque relance)
   backupFile: null, // sauvegarde préparée, prête à être enregistrée
 };
@@ -136,6 +134,7 @@ async function init() {
   await migrateSouplesse();
   await addPack('data/souplesse.json', 'migr-souplesse-pack'); // exercices de souplesse
   await addPack('data/poutre.json', 'migr-poutre-pack'); // exercices de poutre
+  await addGymneoLinks();
 
   // Demande à l'iPad de ne jamais effacer nos données (accordé surtout si l'app est installée).
   try { await navigator.storage?.persist?.(); } catch { /* pas grave */ }
@@ -144,10 +143,39 @@ async function init() {
   window.addEventListener('hashchange', render);
   window.addEventListener('online', updateOnline);
   window.addEventListener('offline', updateOnline);
+  // Les tuiles de l'accueil remplissent l'écran : on recalcule quand l'iPad tourne.
+  window.addEventListener('resize', fitLater);
+  window.addEventListener('orientationchange', () => setTimeout(fitTiles, 300));
+  window.visualViewport?.addEventListener('resize', fitLater);
   updateOnline();
   updateCoachUI();
   registerServiceWorker();
+  showVersion();
   render();
+}
+
+// Liens « Vidéos Gymneo » de chaque fiche (data/gymneo.json, tirés de seed.json).
+// Ajoutés seulement aux fiches qui n'ont encore JAMAIS eu ce champ : si l'entraîneur
+// a modifié ou vidé ses liens, on n'y touche plus. Rappelé après une restauration.
+async function addGymneoLinks() {
+  try {
+    const links = await (await fetch('data/gymneo.json')).json();
+    for (const [id, list] of Object.entries(links)) {
+      const el = await db.get('elements', id);
+      if (el && el.liensGymneo === undefined) await db.put('elements', { ...el, liensGymneo: list });
+    }
+  } catch { /* fichier indisponible : on réessaiera au prochain lancement */ }
+}
+
+// Numéro de la version installée (date de publication), affiché en bas de l'accueil.
+async function showVersion() {
+  try {
+    const key = (await caches.keys()).find((k) => k.startsWith('gymbiblio-'));
+    const m = key?.match(/(\d{4})-(\d{2})-(\d{2})-(\d{2})(\d{2})/);
+    if (!m) return;
+    const mois = ['janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'][+m[2] - 1];
+    document.getElementById('version').textContent = `Version ${+m[3]} ${mois} ${m[4]}h${m[5]}`;
+  } catch { /* pas de cache (ex. test local) : pas de numéro */ }
 }
 
 // Contenu de départ : importé UNE SEULE FOIS, au tout premier lancement.
@@ -315,20 +343,21 @@ function updateOnline() {
 }
 
 function updateCoachUI() {
-  document.getElementById('coachBtn').textContent = state.coach ? '🔓' : '🔒';
-  document.getElementById('coachBadge').hidden = !state.coach;
-  document.body.classList.toggle('is-coach', state.coach);
+  document.getElementById('coachBtn').textContent = state.coach ? 'Quitter le mode entraîneur' : 'Entraîneur';
+  document.body.classList.toggle('coach', state.coach);
 }
 
+// Bouton « Entraîneur » (bas de page ou fiche) : entre ou sort du mode entraîneur
+// en restant sur le même écran.
 async function onCoachButton() {
   if (state.coach) {
-    location.hash = '#/coach';
+    lockCoach();
     return;
   }
   if (await askPin()) {
     state.coach = true;
     updateCoachUI();
-    location.hash = '#/coach';
+    render();
   }
 }
 
@@ -336,7 +365,9 @@ function lockCoach() {
   state.coach = false;
   state.backupFile = null;
   updateCoachUI();
-  location.hash = '#/';
+  // Les écrans réservés à l'entraîneur ramènent à l'accueil ; les autres restent affichés.
+  if (/^#\/(coach|edit)/.test(location.hash)) location.hash = '#/';
+  else render();
 }
 
 // ---------- Service worker (fonctionnement hors ligne) --------------
@@ -375,22 +406,30 @@ async function render() {
 
   const parts = location.hash.replace(/^#\/?/, '').split('/').map(decodeURIComponent);
   let view;
+  let kind = 'list'; // 'home' | 'list' | 'page' (fiche, espace entraîneur, modification)
   try {
-    if (parts[0] === 'el' && parts[1]) view = await viewElement(parts[1]);
-    else if (parts[0] === 'coach') view = state.coach ? await viewCoach() : await needCoach('#/coach');
-    else if (parts[0] === 'edit' && parts[1]) view = state.coach ? await viewEdit(parts[1]) : await needCoach(location.hash);
-    else if (parts[0] === 'a' && AGRES[parts[1]]) view = await viewAgres(parts[1]);
-    else view = await viewHome();
+    if (parts[0] === 'el' && parts[1]) { kind = 'page'; view = await viewElement(parts[1]); }
+    else if (parts[0] === 'coach') { kind = 'page'; view = state.coach ? await viewCoach() : await needCoach('#/coach'); }
+    else if (parts[0] === 'edit' && parts[1]) { kind = 'page'; view = state.coach ? await viewEdit(parts[1]) : await needCoach(location.hash); }
+    else if (parts[0] === 'a' && AGRES[parts[1]]) view = await viewList(parts[1], '');
+    else if (parts[0] === 'r' && parts[1]) view = await viewList(null, parts[1]);
+    else { kind = 'home'; view = await viewHome(); }
   } catch (err) {
     console.error(err);
+    kind = 'page';
     view = h('div', { class: 'panel' }, h('h2', null, 'Oups…'), h('p', null, String(err.message || err)),
       h('a', { class: 'btn', href: '#/' }, 'Retour'));
   }
   if (token !== renderToken) return; // un autre écran a été demandé entre-temps
   const main = document.getElementById('main');
+  // Fiche, espace entraîneur et modification : sans le bas de page ; les écrans
+  // de l'entraîneur gardent une marge (la fiche, elle, va d'un bord à l'autre).
+  main.className = kind === 'page' && parts[0] !== 'el' ? 'page' : '';
+  document.body.classList.toggle('no-foot', kind === 'page');
   main.replaceChildren(view);
   oldUrls.forEach((u) => URL.revokeObjectURL(u));
   window.scrollTo(0, 0);
+  if (kind === 'home') fitTiles();
 }
 
 // Écran protégé demandé sans être entraîneur : on demande le code.
@@ -405,24 +444,30 @@ async function needCoach(target) {
   return h('p', { class: 'loading' }, '🔒');
 }
 
-// Une tuile d'agrès (pictogramme + nom). "small" = version compacte du bandeau.
-function tile(k, { on = false, small = false } = {}) {
-  const icon = h('span', { class: 'ticon' });
-  icon.innerHTML = ICONS[k]; // dessin fixe défini dans icons.js
-  return h('a', { class: `tile agres-${k}${on ? ' on' : ''}${small ? ' small' : ''}`, href: `#/a/${k}`, 'aria-current': on ? 'page' : null },
-    icon, h('span', { class: 'tlabel' }, small ? AGRES[k].long : AGRES[k].label));
+// Pictogramme d'un agrès (dessin fixe défini dans icons.js).
+function icon(k, cls = 'badge') {
+  const s = h('span', { class: cls });
+  s.innerHTML = ICONS[k] || '';
+  return s;
 }
 
 // Fabrique de cartes d'exercice (avec un petit cache de miniatures).
-function cardMaker() {
+// withTag = afficher le nom de l'agrès sur la carte (résultats de recherche).
+function cardMaker(withTag = false) {
   const thumbs = new Map();
   return function card(el) {
-    const thumb = h('div', { class: 'thumb' });
-    thumb.innerHTML = ICONS[el.agres] || '';
+    const thumb = h('div', { class: 'thumb' },
+      icon(el.agres),
+      withTag ? h('span', { class: 'tag' }, AGRES[el.agres]?.label) : null,
+      h('span', { class: 'stars', 'aria-label': 'Difficulté : ' + (NIVEAUX[el.niveau] || '') }, stars(el.niveau)),
+      el.liensGymneo?.length ? h('span', { class: 'gy' }, '▶ Gymneo') : null);
     const first = el.media?.[0];
     if (first) {
+      // La miniature de la première vidéo ou photo remplace le pictogramme.
       const fill = (t) => {
-        if (t) thumb.replaceChildren(h('img', { src: t.url, alt: '' }), t.kind === 'video' ? h('span', { class: 'play' }, '▶') : null);
+        if (!t) return;
+        thumb.querySelector('.badge')?.replaceWith(h('img', { src: t.url, alt: '' }));
+        if (t.kind === 'video') thumb.append(h('span', { class: 'play' }, '▶'));
       };
       if (thumbs.has(first)) fill(thumbs.get(first));
       else db.get('thumbs', first).then((t) => {
@@ -433,107 +478,117 @@ function cardMaker() {
     }
     return h('a', { class: `card agres-${el.agres}`, href: `#/el/${encodeURIComponent(el.id)}` },
       thumb,
-      h('div', { class: 'card-body' },
-        h('strong', { class: 'card-title' }, el.nom),
-        h('span', { class: 'card-meta' },
-          h('span', { class: 'chip' }, AGRES[el.agres]?.label),
-          dot(el.niveau))));
+      h('div', { class: 'b' }, h('h3', null, el.nom), el.description ? h('p', null, el.description) : null));
   };
 }
 
-// Boutons de difficulté (Tous, puis les 5 ronds de couleur) ; onChange est appelé après un choix.
-function levelButtons(onChange) {
-  const btns = [0, 1, 2, 3, 4, 5].map((n) =>
-    h('button', {
-      class: 'lbtn', type: 'button', 'aria-label': n ? NIVEAUX[n] : 'Tous les niveaux',
-      onclick: () => { state.niveau = n; onChange(); },
-    }, n ? dot(n, 'big') : 'Tous'));
-  const sync = () => btns.forEach((b, i) => b.classList.toggle('on', i === state.niveau));
-  return { el: h('div', { class: 'levels' }, btns), sync };
-}
-
-function searchBox(onChange, placeholder = '🔍 Chercher…') {
-  return h('input', {
-    type: 'search', class: 'search', placeholder, value: state.q,
-    autocomplete: 'off', autocorrect: 'off', 'aria-label': 'Chercher un élément',
-    oninput: (e) => { state.q = e.target.value; onChange(); },
-  });
-}
-
 // ===================================================================
-// 1a. ACCUEIL : les grandes tuiles des agrès (+ recherche dans tout)
+// 1a. ACCUEIL : « Choisis ton agrès », recherche, grandes tuiles
 // ===================================================================
 
 async function viewHome() {
-  const all = sortEls(await db.getAll('elements'));
-  const card = cardMaker();
-  const tiles = h('div', { class: 'tiles' }, AGRES_ORDER.map((k) => tile(k)));
-  const results = h('div', { class: 'grid' });
-  const count = h('p', { class: 'count' });
-
-  function update() {
-    const q = fold(state.q.trim());
-    tiles.hidden = !!q; // pendant une recherche, on montre les résultats à la place des tuiles
-    const list = q ? all.filter((el) => fold(el.nom).includes(q)) : [];
-    results.replaceChildren(...list.map(card));
-    count.textContent = q && !list.length ? 'Aucun élément trouvé.' : '';
-  }
-  update();
-
+  const all = await db.getAll('elements');
+  const count = (k) => all.filter((el) => el.agres === k).length;
+  const search = h('input', {
+    class: 'search', type: 'search', placeholder: 'Chercher un mouvement…', 'aria-label': 'Chercher un mouvement',
+    autocomplete: 'off', autocorrect: 'off', enterkeyhint: 'search',
+    // On cherche en touchant « Rechercher » (ou Entrée) sur le clavier.
+    onkeydown: (e) => {
+      if (e.key !== 'Enter') return;
+      const q = e.target.value.trim();
+      if (!q) return;
+      e.target.blur();
+      location.hash = '#/r/' + encodeURIComponent(q);
+    },
+  });
   return h('div', { class: 'home' },
-    h('div', { class: 'filters2' }, searchBox(update, '🔍 Chercher un élément…')),
-    tiles, count, results);
+    h('header', { class: 'band top' }, h('h1', null, 'Choisis ton agrès'), search),
+    h('nav', { class: 'band tiles', id: 'tiles', 'aria-label': 'Agrès' }, AGRES_ORDER.map((k) => {
+      const n = count(k);
+      return h('a', { class: `tile agres-${k}`, href: `#/a/${k}` },
+        icon(k), h('b', null, AGRES[k].label), h('small', null, `${n} mouvement${n > 1 ? 's' : ''}`));
+    })));
 }
 
+// Hauteur des tuiles : elles remplissent l'écran entre le titre et le bas de page.
+function fitTiles() {
+  const t = document.getElementById('tiles');
+  if (!t) return;
+  const top = t.getBoundingClientRect().top + window.scrollY;
+  const foot = (document.getElementById('foot')?.offsetHeight || 60) + 12;
+  t.style.height = Math.max(440, Math.round(window.innerHeight - top - foot)) + 'px';
+}
+const fitLater = () => requestAnimationFrame(fitTiles);
+
 // ===================================================================
-// 1b. PAGE D'UN AGRÈS : bandeau des agrès, thèmes à gauche, exercices à droite
+// 1b. LISTE : un agrès (ou une recherche), filtres ★, thèmes, cartes
 // ===================================================================
 
-async function viewAgres(agres) {
-  if (state.themeAgres !== agres) { state.theme = 'tous'; state.themeAgres = agres; }
-  const all = sortEls((await db.getAll('elements')).filter((el) => el.agres === agres));
-  const themes = THEMES[agres] || [];
-  const card = cardMaker();
+async function viewList(agres, query) {
+  // Nouvel agrès ou nouvelle recherche : on repart de « Tous ».
+  const key = agres || 'r:' + query;
+  if (state.listKey !== key) { state.listKey = key; state.niveau = 0; state.theme = 'tous'; }
 
-  const grid = h('div', { class: 'grid' });
-  const count = h('p', { class: 'count' });
-  const levels = levelButtons(update);
+  const q = fold(query.trim());
+  const all = sortEls((await db.getAll('elements'))
+    .filter((el) => (agres ? el.agres === agres : fold(el.nom).includes(q))));
+  const themes = agres ? THEMES[agres] || [] : [];
+  const card = cardMaker(!agres);
 
-  // Liste des thèmes : "Tous", puis chaque thème. "Sans thème" seulement pour l'entraîneur.
-  const themeItems = [['tous', 'Tous'], ...themes.map((t) => [t, t])];
-  if (state.coach && all.some((el) => !(el.themes || []).some((t) => themes.includes(t)))) themeItems.push(['__sans', 'Sans thème']);
-  const themeBtns = themeItems.map(([key, label]) => {
-    const b = h('button', { class: 'theme', type: 'button', onclick: () => { state.theme = key; update(); } }, label, h('span', { class: 'tcount' }));
-    b.dataset.key = key;
+  // Boutons de difficulté : « Tous », puis seulement les niveaux présents dans cet agrès.
+  const levels = [0, ...[1, 2, 3, 4, 5].filter((n) => all.some((el) => el.niveau === n))];
+  if (!levels.includes(state.niveau)) state.niveau = 0;
+  const chips = levels.map((n) => {
+    const b = h('button', { class: 'chip', type: 'button', onclick: () => { state.niveau = n; update(); } },
+      n ? [h('span', null, stars(n)), h('small', null, NIVEAUX[n])] : 'Tous');
+    b.dataset.n = n;
     return b;
   });
-  if (!themeItems.some(([k]) => k === state.theme)) state.theme = 'tous';
 
-  const matchTheme = (el, key) => key === 'tous' ||
-    (key === '__sans' ? !(el.themes || []).some((t) => themes.includes(t)) : (el.themes || []).includes(key));
+  // Rangée des thèmes. « Sans thème » seulement pour l'entraîneur.
+  const matchTheme = (el, k) => k === 'tous' ||
+    (k === '__sans' ? !(el.themes || []).some((t) => themes.includes(t)) : (el.themes || []).includes(k));
+  const themeItems = themes.length ? [['tous', 'Tous les thèmes'], ...themes.map((t) => [t, t])] : [];
+  if (themes.length && state.coach && all.some((el) => matchTheme(el, '__sans'))) themeItems.push(['__sans', 'Sans thème']);
+  if (!themeItems.some(([k]) => k === state.theme)) state.theme = 'tous';
+  const themeBtns = themeItems.map(([k, label]) => {
+    const b = h('button', { class: 'theme', type: 'button', onclick: () => { state.theme = k; update(); } }, label, h('span', { class: 'tcount' }));
+    b.dataset.key = k;
+    return b;
+  });
+
+  const grid = h('div', { class: 'grid' });
+  const empty = h('div', { class: 'empty', hidden: true });
 
   function update() {
-    levels.sync();
-    const q = fold(state.q.trim());
-    const base = all.filter((el) => (!state.niveau || el.niveau === state.niveau) && (!q || fold(el.nom).includes(q)));
+    for (const b of chips) {
+      const on = Number(b.dataset.n) === state.niveau;
+      b.classList.toggle('on', on);
+      b.setAttribute('aria-pressed', on);
+    }
+    const base = all.filter((el) => !state.niveau || el.niveau === state.niveau);
     for (const b of themeBtns) {
       b.classList.toggle('on', b.dataset.key === state.theme);
       b.querySelector('.tcount').textContent = base.filter((el) => matchTheme(el, b.dataset.key)).length;
     }
     const list = base.filter((el) => matchTheme(el, state.theme));
     grid.replaceChildren(...list.map(card));
-    count.textContent = list.length ? '' : 'Aucun exercice ici pour l\'instant.';
+    empty.hidden = list.length > 0;
+    empty.textContent = !all.length
+      ? (agres ? 'Pas encore de mouvement ici.' : 'Aucun mouvement trouvé. Touche « Agrès » pour revenir.')
+      : 'Pas de mouvement ici. Choisis un autre niveau ou un autre thème.';
   }
   update();
 
-  return h('div', { class: `agres-page agres-${agres}` },
-    h('nav', { class: 'tilebar', 'aria-label': 'Agrès' }, AGRES_ORDER.map((k) => tile(k, { on: k === agres, small: true }))),
-    h('div', { class: themes.length ? 'agres-layout' : 'agres-layout nothemes' },
-      themes.length ? h('aside', { class: 'themes' }, h('h2', null, 'Thèmes'), themeBtns) : null,
-      h('div', { class: 'agres-main' },
-        h('div', { class: 'filters2' }, levels.el, searchBox(update)),
-        count, grid)),
-    state.coach ? h('a', { class: 'btn primary fab', href: '#/edit/new' }, '＋ Nouvel élément') : null);
+  const title = agres
+    ? h('h2', null, icon(agres, 'ico'), h('span', null, AGRES[agres].long))
+    : h('h2', null, h('span', null, `Recherche : « ${query} »`));
+  return h('section', { class: `list agres-${agres || 'tous'}` },
+    h('div', { class: 'lbar' }, h('a', { class: 'bigback', href: '#/' }, '◀ Agrès'), title),
+    h('div', { class: 'band', style: 'padding-top:4px' },
+      h('div', { class: 'chips', role: 'group', 'aria-label': 'Difficulté', style: `--n:${chips.length}` }, chips),
+      themeBtns.length ? h('div', { class: 'themes', role: 'group', 'aria-label': 'Thèmes' }, themeBtns) : null,
+      grid, empty));
 }
 
 // ===================================================================
@@ -542,13 +597,13 @@ async function viewAgres(agres) {
 
 async function viewElement(id) {
   const el = await db.get('elements', id);
-  if (!el) return h('div', { class: 'panel' }, h('p', null, 'Cet élément n\'existe plus.'), h('a', { class: 'btn', href: '#/' }, '← Retour'));
+  if (!el) return h('div', { class: 'band' }, h('div', { class: 'empty' }, 'Cet élément n\'existe plus.'), h('p', null, h('a', { class: 'btn', href: '#/' }, '◀ Agrès')));
 
   const medias = (await Promise.all((el.media || []).map((m) => db.get('media', m)))).filter(Boolean);
 
   // --- Galerie : grande zone + bande de miniatures
   const viewer = h('div', { class: 'viewer' });
-  const strip = h('div', { class: 'strip' });
+  const strip = h('div', { class: 'mthumbs' });
   let player = null;
   cleanups.push(() => player?.destroy());
 
@@ -567,55 +622,71 @@ async function viewElement(id) {
     [...strip.children].forEach((c, j) => c.classList.toggle('on', j === i));
   }
 
+  let mediaBox;
   if (medias.length) {
     for (const [i, m] of medias.entries()) {
-      const b = h('button', { class: 'sthumb', type: 'button', 'aria-label': `Média ${i + 1}`, onclick: () => show(i) },
-        h('span', { class: 'ph' }, m.kind === 'video' ? '🎬' : '🖼️'));
+      const b = h('button', { type: 'button', 'aria-label': `Média ${i + 1}`, onclick: () => show(i) }, m.kind === 'video' ? '🎬' : '🖼️');
       db.get('thumbs', m.id).then((t) => {
         if (t) b.replaceChildren(h('img', { src: objURL(t.blob), alt: '' }), m.kind === 'video' ? h('span', { class: 'play' }, '▶') : null);
       });
       strip.append(b);
     }
     show(0);
+    mediaBox = h('div', { class: 'media' }, viewer, medias.length > 1 ? strip : null);
   } else {
-    viewer.append(h('div', { class: 'nomedia' }, h('span', null, '🎬'), h('p', null, 'Pas encore de vidéo')));
+    mediaBox = h('div', { class: 'media' }, h('div', { class: 'nomedia' }, h('div', null, icon(el.agres),
+      h('p', null, 'La photo ou la vidéo de ce mouvement', h('br'), 'sera ajoutée par ton entraîneur.'))));
   }
 
-  // --- "Ce que je dois réussir" : cases à cocher (non enregistrées)
-  const bravo = h('div', { class: 'bravo', hidden: true, role: 'status' }, '🎉 Bravo ! Tu as tout réussi !');
-  const boxes = [];
-  const checklist = h('ul', { class: 'checklist' }, (el.criteres || []).map((c) => {
-    const cb = h('input', { type: 'checkbox', onchange: () => {
-      const all = boxes.every((b) => b.checked);
+  // --- « Ce que je dois réussir » : l'élève coche lui-même (rien n'est enregistré)
+  const bravo = h('p', { class: 'bravo', hidden: true, role: 'status' }, '🎉 Bravo, tous les critères sont réussis !');
+  const crit = h('ul', { class: 'crit' }, (el.criteres || []).map((c) => h('li', null,
+    h('button', { type: 'button', 'aria-pressed': 'false', onclick: (e) => {
+      const b = e.currentTarget;
+      const on = !b.classList.contains('ok');
+      b.classList.toggle('ok', on);
+      b.setAttribute('aria-pressed', on);
+      b.querySelector('.tick').textContent = on ? '✓' : '';
+      const btns = [...crit.querySelectorAll('button')];
+      const all = btns.every((x) => x.classList.contains('ok'));
       bravo.hidden = !all;
       if (all) { bravo.classList.remove('pop'); void bravo.offsetWidth; bravo.classList.add('pop'); }
-    } });
-    boxes.push(cb);
-    return h('li', null, h('label', { class: 'check' }, cb, h('span', { class: 'box', 'aria-hidden': 'true' }), h('span', null, c)));
-  }));
+    } }, h('span', { class: 'tick' }), h('span', null, c)))));
 
-  const section = (cls, title, ...content) => h('section', { class: 'sheet ' + cls }, h('h2', null, title), ...content);
+  // --- Encadré « Vidéos Gymneo » (en haut à droite). Visible par tous s'il y a des liens ;
+  // l'entraîneur le voit aussi vide, pour penser à en ajouter.
+  const gl = (el.liensGymneo || []).filter((l) => /^https:\/\//.test(l.url || ''));
+  const gymneo = gl.length || state.coach ? h('section', { class: 'box' },
+    h('h3', null, h('span', { class: 'n' }, '▶'), 'Vidéos Gymneo'),
+    navigator.onLine
+      ? h('p', { class: 'hint gwarn' }, '🌐 Ouvre la formation sur Gymneo : il faut internet et un compte Gymneo.')
+      : h('p', { class: 'hint gwarn off' }, '✈️ Pas d\'internet en ce moment : ces vidéos ne s\'ouvriront pas.'),
+    h('div', { class: 'glinks' }, gl.length
+      ? gl.map((l) => h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.titre || 'Voir sur Gymneo'))
+      : h('p', { class: 'none' }, 'Pas encore de vidéo Gymneo. Ajoute un lien avec « ✏️ Modifier ».'))) : null;
+
+  const box = (cls, n, title, ...content) => h('section', { class: 'box ' + cls }, h('h3', null, n ? h('span', { class: 'n' }, n) : null, title), ...content);
 
   return h('div', { class: `element agres-${el.agres}` },
-    h('div', { class: 'el-head' },
-      h('a', { class: 'btn back', href: AGRES[el.agres] ? `#/a/${el.agres}` : '#/' }, '← Retour'),
-      h('div', { class: 'el-title' },
-        h('h1', null, el.nom),
-        h('div', { class: 'card-meta' },
-          h('span', { class: 'chip' }, AGRES[el.agres]?.long),
-          (el.themes || []).map((t) => h('span', { class: 'chip soft' }, t)),
-          dot(el.niveau, 'big'), h('span', { class: 'muted' }, NIVEAUX[el.niveau]))),
-      state.coach ? h('a', { class: 'btn', href: `#/edit/${encodeURIComponent(el.id)}` }, '✏️ Modifier') : null),
-    h('div', { class: 'el-layout' },
-      h('div', { class: 'el-media' }, viewer, medias.length > 1 ? strip : null,
+    h('div', { class: 'shead' },
+      h('a', { class: 'bigback', href: AGRES[el.agres] ? `#/a/${el.agres}` : '#/' }, '◀ Retour'),
+      h('h2', null, el.nom),
+      h('span', { class: 'sstars', 'aria-label': 'Difficulté : ' + (NIVEAUX[el.niveau] || '') }, stars(el.niveau)),
+      state.coach
+        ? h('a', { class: 'hbtn', href: `#/edit/${encodeURIComponent(el.id)}` }, '✏️ Modifier')
+        : h('button', { class: 'hbtn', type: 'button', onclick: onCoachButton }, 'Entraîneur')),
+    h('div', { class: 'sgrid' },
+      h('div', null,
+        mediaBox,
         el.description ? h('p', { class: 'desc' }, el.description) : null),
-      h('div', { class: 'el-text' },
-        el.criteres?.length ? section('s-criteres', '✅ Ce que je dois réussir', checklist, bravo) : null,
-        el.progression?.length ? section('s-etapes', '🪜 Mes étapes pour y arriver',
-          h('ol', { class: 'steps' }, el.progression.map((p) => h('li', null, p)))) : null,
-        el.erreurs?.length ? section('s-erreurs', '⚠️ Attention aux erreurs',
-          h('ul', { class: 'errs' }, el.erreurs.map((p) => h('li', null, p)))) : null,
-        el.securite ? section('s-secu', '🛡️ Sécurité', h('p', null, el.securite)) : null)));
+      h('div', null,
+        gymneo,
+        el.criteres?.length ? box('', '✓', 'Ce que je dois réussir', crit, bravo) : null,
+        el.progression?.length ? box('', '↗', 'Mes étapes pour y arriver',
+          h('ol', { class: 'prog' }, el.progression.map((p) => h('li', null, p)))) : null,
+        el.erreurs?.length ? box('', '!', 'Attention aux erreurs',
+          h('ul', { class: 'err' }, el.erreurs.map((p) => h('li', null, p)))) : null,
+        el.securite ? box('safe', null, 'Sécurité', h('p', { style: 'margin:0' }, el.securite)) : null)));
 }
 
 // Photo en plein écran ; on touche pour fermer.
@@ -857,8 +928,9 @@ function themeManager() {
 async function viewEdit(id) {
   const isNew = id === 'new';
   const el = isNew
-    ? { nom: '', agres: AGRES[state.themeAgres] ? state.themeAgres : 'sol', niveau: 1, themes: state.theme && state.theme !== 'tous' && state.theme !== '__sans' ? [state.theme] : [],
-      description: '', criteres: [], progression: [], erreurs: [], securite: '', media: [] }
+    ? { nom: '', agres: AGRES[state.listKey] ? state.listKey : 'sol', niveau: 1,
+      themes: AGRES[state.listKey] && state.theme !== 'tous' && state.theme !== '__sans' ? [state.theme] : [],
+      description: '', criteres: [], progression: [], erreurs: [], securite: '', liensGymneo: [], media: [] }
     : await db.get('elements', id);
   if (!el) return h('p', { class: 'panel' }, 'Élément introuvable.');
 
@@ -869,7 +941,15 @@ async function viewEdit(id) {
     progression: h('textarea', { rows: 4 }, (el.progression || []).join('\n')),
     erreurs: h('textarea', { rows: 3 }, (el.erreurs || []).join('\n')),
     securite: h('textarea', { rows: 2 }, el.securite || ''),
+    // Une ligne par lien : « titre | https://… »
+    gymneo: h('textarea', { rows: 3, placeholder: 'La roue (formation) | https://www.gymneo.tv/…', autocapitalize: 'off' },
+      (el.liensGymneo || []).map((l) => (l.titre ? l.titre + ' | ' : '') + l.url).join('\n')),
   };
+  // Lit les lignes « titre | adresse » ; les lignes sans adresse https:// sont ignorées.
+  const parseLinks = (s) => lines(s).map((l) => {
+    const i = l.lastIndexOf('|');
+    return { titre: i >= 0 ? l.slice(0, i).trim() : '', url: (i >= 0 ? l.slice(i + 1) : l).trim() };
+  }).filter((l) => /^https:\/\/\S+$/.test(l.url));
 
   const radios = (name, options, current) => h('div', { class: 'seg' }, options.map(([val, label]) =>
     h('label', { class: `segopt ${name === 'agres' ? 'agres-' + val : ''}` },
@@ -904,30 +984,34 @@ async function viewEdit(id) {
       progression: lines(f.progression.value),
       erreurs: lines(f.erreurs.value),
       securite: f.securite.value.trim(),
+      liensGymneo: parseLinks(f.gymneo.value),
     };
     if (!fields.nom) { toast('Il faut un nom.'); return; }
+    const ignored = lines(f.gymneo.value).length - fields.liensGymneo.length;
+    const note = ignored > 0 ? ` (${ignored} lien(s) Gymneo ignoré(s) : l'adresse doit commencer par https://)` : '';
     if (isNew) {
       const all = await db.getAll('elements');
       const ordre = Math.max(0, ...all.filter((x) => x.agres === fields.agres).map((x) => x.ordre || 0)) + 1;
       const newIdValue = slug(fields.nom) + '-' + Math.random().toString(36).slice(2, 6);
       await db.put('elements', { id: newIdValue, ...fields, ordre, media: [], createdAt: Date.now(), updatedAt: Date.now() });
-      toast('Fiche créée ✔ Tu peux maintenant ajouter des vidéos et des photos.', 4000);
+      toast('Fiche créée ✔ Tu peux maintenant ajouter des vidéos et des photos.' + note, 5000);
       location.hash = `#/edit/${encodeURIComponent(newIdValue)}`;
     } else {
       await db.updateElementFields(el.id, fields);
-      toast('Enregistré ✔');
+      toast('Enregistré ✔' + note, note ? 5000 : 2800);
       location.hash = `#/el/${encodeURIComponent(el.id)}`;
     }
   } },
     field('Nom', f.nom),
     h('div', { class: 'field' }, h('span', { class: 'flabel' }, 'Agrès'), radios('agres', AGRES_ORDER.map((k) => [k, AGRES[k].label]), el.agres)),
     h('div', { class: 'field' }, h('span', { class: 'flabel' }, 'Thèmes'), themeBox),
-    h('div', { class: 'field' }, h('span', { class: 'flabel' }, 'Difficulté'), radios('niveau', [1, 2, 3, 4, 5].map((n) => [n, [dot(n), ' ' + NIVEAUX[n]]]), el.niveau)),
+    h('div', { class: 'field' }, h('span', { class: 'flabel' }, 'Difficulté'), radios('niveau', [1, 2, 3, 4, 5].map((n) => [n, [h('span', { class: 'st' }, stars(n)), NIVEAUX[n]]]), el.niveau)),
     field('Description', f.description),
     field('Ce que je dois réussir (critères)', f.criteres, perLine),
     field('Mes étapes pour y arriver (progression)', f.progression, perLine),
     field('Attention aux erreurs', f.erreurs, perLine),
     field('Sécurité', f.securite),
+    field('Vidéos Gymneo', f.gymneo, 'Un lien par ligne : un titre, une barre verticale |, puis l\'adresse qui commence par https://. Affichés dans la fiche, dans l\'encadré « Vidéos Gymneo ».'),
     h('div', { class: 'row sticky' },
       h('button', { class: 'btn primary', type: 'submit' }, isNew ? 'Créer la fiche' : '✔ Enregistrer'),
       h('a', { class: 'btn ghost', href: isNew ? '#/coach' : `#/el/${encodeURIComponent(el.id)}` }, 'Annuler'),
@@ -1148,6 +1232,7 @@ async function restoreBackup(file, status) {
     await db.setSetting('migr-souplesse', true);
     await db.setSetting('migr-souplesse-pack', true);
     await db.setSetting('migr-poutre-pack', true);
+    await addGymneoLinks(); // une ancienne sauvegarde n'a pas encore les liens Gymneo
     status.textContent = '';
     toast('Sauvegarde restaurée ✔', 4000);
     render();

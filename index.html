@@ -6,9 +6,10 @@
   <!-- Sécurité / vie privée : la page n'a le droit de charger QUE ses propres fichiers
        (aucun site tiers, aucun CDN, aucun traceur). Les médias viennent de l'iPad (blob:). -->
   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'">
+        content="default-src 'self'; img-src 'self' blob: data:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'">
   <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#1f6feb">
+  <meta name="theme-color" content="#f6f5fb" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#120f26" media="(prefers-color-scheme: dark)">
   <!-- Réglages pour l'installation sur l'écran d'accueil de l'iPad -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
@@ -22,16 +23,20 @@
   <script type="module" src="js/app.js"></script>
 </head>
 <body>
-  <header class="topbar">
-    <a href="#/" class="brand" aria-label="Accueil">🤸 Gym Biblio</a>
-    <span id="offline" class="pill" hidden>✈️ Hors ligne</span>
-    <span class="spacer"></span>
-    <span id="coachBadge" class="pill coach" hidden>Entraîneur</span>
-    <button id="coachBtn" class="iconbtn" aria-label="Mode entraîneur">🔒</button>
-  </header>
-
-  <!-- Le contenu de chaque écran est dessiné ici par js/app.js -->
+  <!-- Le contenu de chaque écran (accueil, liste, fiche, espace entraîneur)
+       est dessiné ici par js/app.js -->
   <main id="main"><p class="loading">Chargement…</p></main>
+
+  <!-- Bas de page : visible sur l'accueil et les listes -->
+  <footer class="band foot" id="foot">
+    <span id="offline" class="pill" hidden>✈️ Hors ligne</span>
+    <span class="coachbar">
+      <a class="solid" href="#/edit/new">+ Nouvel élément</a>
+      <a class="ghost" href="#/coach">Espace entraîneur</a>
+    </span>
+    <span id="version" class="version"></span>
+    <button class="ghost" id="coachBtn" type="button">Entraîneur</button>
+  </footer>
 
   <div id="toast" role="status" aria-live="polite"></div>
   <button id="updateBar" class="updatebar" hidden>Nouvelle version prête : toucher ici pour l'utiliser</button>
