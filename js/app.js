@@ -160,10 +160,11 @@ function slug(s) {
 }
 
 // Les anciennes miniatures de vidéo prenaient parfois une image noire (début de vidéo).
-// Une seule fois : on les vérifie une à une et on refait celles qui sont noires.
+// On les vérifie une à une et on refait celles qui sont noires (3 essais au plus par vidéo).
 async function fixDarkThumbs() {
-  if (await db.getSetting('migr-thumbs-noir')) return;
-  let changed = 0;
+  if (await db.getSetting('migr-thumbs-noir2')) return;
+  const tries = (await db.getSetting('thumbs-noir-essais')) || {};
+  let changed = 0, left = 0;
   try {
     for (const id of await db.getAllKeys('thumbs')) {
       const t = await db.get('thumbs', id);
@@ -175,12 +176,20 @@ async function fixDarkThumbs() {
         bmp.close?.();
       } catch { continue; }
       if (!dark) continue;
+      if ((tries[id] || 0) >= 3) continue;
+      tries[id] = (tries[id] || 0) + 1;
+      await db.setSetting('thumbs-noir-essais', tries);
       const m = await db.get('media', id);
       if (!m?.blob) continue;
       const info = await analyze(m.blob, 'video');
-      if (info.thumb) { await db.put('thumbs', { blob: info.thumb, kind: 'video' }, id); changed++; }
+      if (!info.thumb) { left++; continue; }
+      await db.put('thumbs', { blob: info.thumb, kind: 'video' }, id);
+      changed++;
+      const bmp = await createImageBitmap(info.thumb).catch(() => null);
+      if (bmp && isDark(lumaOf(bmp))) left++;
+      bmp?.close?.();
     }
-    await db.setSetting('migr-thumbs-noir', true);
+    if (!left) await db.setSetting('migr-thumbs-noir2', true);
   } catch (err) { console.error(err); return; }
   if (changed && !location.hash.startsWith('#/edit')) render();
 }
@@ -1370,7 +1379,8 @@ async function restoreBackup(file, status) {
     status.textContent = '';
     toast('Sauvegarde restaurée ✔', 4000);
     render();
-    await db.setSetting('migr-thumbs-noir', false); // une ancienne sauvegarde peut avoir des miniatures noires
+    await db.setSetting('migr-thumbs-noir2', false); // une ancienne sauvegarde peut avoir des miniatures noires
+    await db.setSetting('thumbs-noir-essais', {});
     fixDarkThumbs();
   } catch (err) {
     console.error(err);
