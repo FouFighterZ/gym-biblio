@@ -166,6 +166,18 @@ async function addGymneoLinks() {
       if (el && el.liensGymneo === undefined) await db.put('elements', { ...el, liensGymneo: list });
     }
   } catch { /* fichier indisponible : on réessaiera au prochain lancement */ }
+  await removeSlowMotionLinks();
+}
+
+// Les vidéos Gymneo « au ralenti » (slow-motion) demandent l'abonnement Pro :
+// on les retire des fiches déjà enregistrées sur l'iPad (et d'une ancienne sauvegarde restaurée).
+async function removeSlowMotionLinks() {
+  for (const el of await db.getAll('elements')) {
+    const list = el.liensGymneo;
+    if (!Array.isArray(list)) continue;
+    const kept = list.filter((l) => !/\/slow-motion\//i.test(l.url || ''));
+    if (kept.length !== list.length) await db.put('elements', { ...el, liensGymneo: kept });
+  }
 }
 
 // Numéro de la version installée (date de publication), affiché en bas de l'accueil.

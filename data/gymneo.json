@@ -3,20 +3,12 @@
   {
    "titre": "Les roulades avant (formation)",
    "url": "https://www.gymneo.tv/fr/catalogue/formations-gymnastique/elements-techniques/sol/les-roulades-avant/"
-  },
-  {
-   "titre": "Roulade avant groupé (ralenti)",
-   "url": "https://www.gymneo.tv/fr/catalogue/formations-gymnastique/slow-motion/sol-au-ralenti/roulades-sol-au-ralenti/slow-motion-roulade-avant-groupe/"
   }
  ],
  "roulade-arriere": [
   {
    "titre": "Roulades arrière bras fléchis, corps groupé (formation)",
    "url": "https://www.gymneo.tv/fr/catalogue/formations-gymnastique/elements-techniques/sol/les-roulades-arriere-bras-flechis-corps-groupe/"
-  },
-  {
-   "titre": "Roulade arrière corps groupé (ralenti)",
-   "url": "https://www.gymneo.tv/fr/catalogue/formations-gymnastique/slow-motion/sol-au-ralenti/roulades-sol-au-ralenti/slow-motion-roulade-arriere-corps-groupe/"
   },
   {
    "titre": "Roulade arrière bras tendus (formation, plus avancé)",
@@ -43,30 +35,18 @@
   {
    "titre": "La fente avant (formation)",
    "url": "https://www.gymneo.tv/fr/catalogue/formations-gymnastique/elements-techniques/sol/la-fente-avant-3/"
-  },
-  {
-   "titre": "Fente avant ATR (ralenti)",
-   "url": "https://www.gymneo.tv/fr/catalogue/formations-gymnastique/slow-motion/sol-au-ralenti/atr-et-variante/slow-motion-fente-avant-atr/"
   }
  ],
  "roue": [
   {
    "titre": "La roue au sol (formation)",
    "url": "https://www.gymneo.tv/fr/catalogue/formations-gymnastique/elements-techniques/sol/roue-2/"
-  },
-  {
-   "titre": "Roue (ralenti)",
-   "url": "https://www.gymneo.tv/fr/catalogue/formations-gymnastique/slow-motion/sol-au-ralenti/acrobaties-avant-sol-au-ralenti/slow-motion-roue/"
   }
  ],
  "rondade": [
   {
    "titre": "La rondade (formation)",
    "url": "https://www.gymneo.tv/fr/catalogue/formations-gymnastique/elements-techniques/sol/rondade-3/"
-  },
-  {
-   "titre": "Rondade (ralenti)",
-   "url": "https://www.gymneo.tv/fr/catalogue/formations-gymnastique/slow-motion/sol-au-ralenti/acrobaties-avant-sol-au-ralenti/slow-motion-la-rondade/"
   }
  ],
  "marche-demi-pointes": [
@@ -89,10 +69,6 @@
   {
    "titre": "Le balancé jambes serrées en barre inférieure (formation)",
    "url": "https://www.gymneo.tv/fr/catalogue/formations-gymnastique/elements-techniques/barres-asymetriques/le-balance-jambes-serrees-en-barre-inferieure-balance-de-bascule/"
-  },
-  {
-   "titre": "Balancé jambes serrées (ralenti)",
-   "url": "https://www.gymneo.tv/fr/catalogue/formations-gymnastique/slow-motion/barres-asymetriques-au-ralenti/elans-arriere-barres-asymetriques-au-ralenti/slow-motion-balance-jambes-serrees/"
   }
  ],
  "appui-facial": [
@@ -111,10 +87,6 @@
   {
    "titre": "Le tour d'appui arrière (formation)",
    "url": "https://www.gymneo.tv/fr/catalogue/formations-gymnastique/elements-techniques/barres-asymetriques/le-tour-dappui-arriere/"
-  },
-  {
-   "titre": "Tour d'appui arrière (ralenti)",
-   "url": "https://www.gymneo.tv/fr/catalogue/formations-gymnastique/slow-motion/barres-asymetriques-au-ralenti/tours-proches-barres-asymetriques-au-ralenti/slow-motion-tour-dappui-arriere/"
   }
  ],
  "impulsion-tremplin": [
@@ -131,10 +103,6 @@
   {
    "titre": "Le saut droit ou « chandelle » au trampoline (formation)",
    "url": "https://www.gymneo.tv/fr/catalogue/formations-gymnastique/elements-techniques/trampoline/le-saut-droit-ou-saut-chandelle-3/"
-  },
-  {
-   "titre": "Chandelle au trampoline (ralenti)",
-   "url": "https://www.gymneo.tv/fr/catalogue/formations-gymnastique/slow-motion/trampoline-au-ralenti/chandelles-et-variantes-au-ralenti/slow-motion-la-chandelle/"
   }
  ]
 }
