@@ -15,6 +15,9 @@ utilisable **hors ligne**, sans compte, sans serveur, sans traceur.
 | `js/db.js` | Le stockage sur l'iPad (IndexedDB) |
 | `js/player.js` | Le lecteur vidéo (boucle, ralenti, image par image) |
 | `js/media.js` | L'import des photos/vidéos et les miniatures |
+| `js/figures.js` | Les dessins de chaque mouvement (petit bonhomme dessiné par l'app, sans fichier image) |
+| `fonts/` | Les polices Outfit (titres) et Inter (texte), copiées dans l'app (licence libre OFL, fichiers `OFL-*.txt`) |
+| `outils/planche.html` | Outil de contrôle : affiche tous les dessins sur une page (pas utilisé par l'app) |
 | `js/tar.js` | Le fichier de sauvegarde (format TAR, ouvrable avec 7-Zip sur PC) |
 | `sw.js` | Le « service worker » : copie de l'app sur l'iPad pour le mode avion |
 | `data/seed.json` | Les 25 éléments de départ (importés une seule fois) |
@@ -104,6 +107,9 @@ Plus besoin d'aller sur GitHub : ce dossier est relié à ton dépôt `FouFighte
 - Fiche : encadré **« Vidéos Gymneo »** en haut à droite (liens vers les formations, internet et compte Gymneo
   nécessaires). Sur la liste, le badge « ▶ Gymneo » signale les fiches qui en ont. Les liens se modifient dans
   « ✏️ Modifier » > « Vidéos Gymneo » (une ligne par lien : titre | adresse).
+- Dessins : chaque carte et chaque fiche montre un petit bonhomme qui fait le mouvement (choisi d'après le nom
+  de l'exercice). Dès que tu ajoutes une photo ou une vidéo, elle **remplace** le dessin.
+  Pour voir tous les dessins d'un coup sur le PC : `outils/planche.html` (ex. `outils/planche.html?a=poutre`).
 
 ## 4. Tests à faire sur l'iPad
 
@@ -119,6 +125,10 @@ Coche au fur et à mesure et note ce qui ne va pas.
 - [ ] Mode avion, fermer et rouvrir l'app, ouvrir « Roulade avant » : la vidéo se lit, en boucle.
 - [ ] Ralenti 0,25× et 0,5×, puis ⏸ et ⏮ / ⏭ image par image.
 - [ ] Ajouter une photo (HEIC de l'appareil photo) et une vidéo depuis l'app Fichiers. Changer l'ordre avec ▲▼.
+
+**Dessins et polices**
+- [ ] Les cartes et les fiches sans vidéo montrent un dessin du mouvement ; après l'ajout d'une vidéo, la miniature de la vidéo le remplace.
+- [ ] En mode avion, les titres gardent la police arrondie (Outfit).
 
 **Fiche élève**
 - [ ] Cocher tous les critères : « Bravo ! » apparaît. Revenir puis rouvrir la fiche : les coches sont vides.

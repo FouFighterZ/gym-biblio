@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planche des dessins</title>
+<!-- Outil pour l'entraîneur et Claude : affiche le dessin de chaque fiche de data/*.json
+     pour vérifier d'un coup d'œil. Ouvrir via un serveur local (pas utilisé par l'app). -->
+<link rel="stylesheet" href="../css/app.css">
+<style>
+  body { padding: 16px; }
+  .g { display: grid; grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); gap: 10px; }
+  .c { background: var(--c); color: #fff; border-radius: 12px; padding: 4px 4px 8px; font-size: 12px; text-align: center; }
+  .c svg { width: 100%; height: auto; display: block; }
+  h2 { margin: 18px 0 8px; }
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script type="module">
+import { figureSVG, figureSpec } from '../js/figures.js';
+const files = ['seed', 'fig-ab', 'poutre', 'prepa', 'saut', 'souplesse', 'trampo'];
+const all = [];
+for (const f of files) for (const el of await (await fetch(`../data/${f}.json`)).json()) {
+  if (['saut-extension', 'saut-groupe'].includes(el.id)) el.agres = 'trampo';
+  all.push(el);
+}
+const by = {};
+for (const el of all) (by[el.agres] ||= []).push(el);
+const out = document.getElementById('out');
+// planche.html?a=poutre : un seul agrès ; &p=2 : la 2e page de 40 dessins
+const q = new URLSearchParams(location.search);
+const per = +(q.get('n') || 40);
+if (q.get('w')) document.querySelector('style').append('.g{grid-template-columns:repeat(auto-fill,minmax(' + q.get('w') + 'px,1fr))}');
+for (let [a, list] of Object.entries(by)) {
+  if (q.get('a') && q.get('a') !== a) continue;
+  if (q.get('p')) list = list.slice((q.get('p') - 1) * per, q.get('p') * per);
+  out.insertAdjacentHTML('beforeend', `<h2>${a} (${list.length})</h2><div class="g">${list.map((el) =>
+    `<div class="c agres-${a}" title="${el.id} ${JSON.stringify(figureSpec(el)).replace(/"/g, "'")}">${figureSVG(el)}${el.nom}</div>`).join('')}</div>`);
+}
+</script>
+</body>
+</html>

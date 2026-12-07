@@ -14,6 +14,7 @@ import { createPlayer } from './player.js';
 import { buildTar, readTar } from './tar.js';
 import { kindOf, typeOf, extOf, fmtBytes, analyze, newId } from './media.js';
 import { ICONS } from './icons.js';
+import { figureSVG } from './figures.js';
 
 // ---------- Constantes ----------------------------------------------
 
@@ -453,11 +454,18 @@ function icon(k, cls = 'badge') {
 
 // Fabrique de cartes d'exercice (avec un petit cache de miniatures).
 // withTag = afficher le nom de l'agrès sur la carte (résultats de recherche).
+// Dessin du mouvement (SVG généré par l'app elle-même, rien n'est téléchargé).
+function fig(el) {
+  const s = h('span', { class: 'fig', 'aria-hidden': 'true' });
+  s.innerHTML = figureSVG(el);
+  return s;
+}
+
 function cardMaker(withTag = false) {
   const thumbs = new Map();
   return function card(el) {
     const thumb = h('div', { class: 'thumb' },
-      icon(el.agres),
+      fig(el),
       withTag ? h('span', { class: 'tag' }, AGRES[el.agres]?.label) : null,
       h('span', { class: 'stars', 'aria-label': 'Difficulté : ' + (NIVEAUX[el.niveau] || '') }, stars(el.niveau)),
       el.liensGymneo?.length ? h('span', { class: 'gy' }, '▶ Gymneo') : null);
@@ -466,7 +474,7 @@ function cardMaker(withTag = false) {
       // La miniature de la première vidéo ou photo remplace le pictogramme.
       const fill = (t) => {
         if (!t) return;
-        thumb.querySelector('.badge')?.replaceWith(h('img', { src: t.url, alt: '' }));
+        thumb.querySelector('.fig')?.replaceWith(h('img', { src: t.url, alt: '' }));
         if (t.kind === 'video') thumb.append(h('span', { class: 'play' }, '▶'));
       };
       if (thumbs.has(first)) fill(thumbs.get(first));
@@ -634,7 +642,7 @@ async function viewElement(id) {
     show(0);
     mediaBox = h('div', { class: 'media' }, viewer, medias.length > 1 ? strip : null);
   } else {
-    mediaBox = h('div', { class: 'media' }, h('div', { class: 'nomedia' }, h('div', null, icon(el.agres),
+    mediaBox = h('div', { class: 'media' }, h('div', { class: 'nomedia' }, h('div', null, fig(el),
       h('p', null, 'La photo ou la vidéo de ce mouvement', h('br'), 'sera ajoutée par ton entraîneur.'))));
   }
 
