@@ -98,7 +98,7 @@ Plus besoin d'aller sur GitHub : ce dossier est relié à ton dépôt `FouFighte
 
 ### Organisation de la bibliothèque
 - Accueil : « Choisis ton agrès », la recherche dans toute la bibliothèque, puis deux groupes de tuiles :
-  **Les agrès** (Saut, Barres, Poutre, Sol, Trampo) et **Se préparer** (Échauffements, Préparation physique,
+  **Les agrès** (Sol, Barres, Poutre, Saut, Trampo) et **Se préparer** (Échauffements, Préparation physique,
   Souplesse et étirements). Mêmes couleurs et pictogrammes que la version en ligne.
 - Échauffements : 10 exercices de départ (course, gammes, articulations, jeu du chat), rangés en 4 thèmes
   (Cardio, Articulations, Gammes, Jeux). Ajoutés une seule fois ; tu peux les modifier ou en créer d'autres.

@@ -21,10 +21,10 @@ import { figureSVG } from './figures.js';
 // Les catégories (tuiles de l'accueil), dans l'ordre d'affichage.
 // label = nom court (tuile), long = nom complet (page de l'agrès).
 const AGRES = {
-  saut: { label: 'Saut', long: 'Saut de cheval' },
+  sol: { label: 'Sol', long: 'Sol' },
   barres: { label: 'Barres', long: 'Barres asymétriques' },
   poutre: { label: 'Poutre', long: 'Poutre' },
-  sol: { label: 'Sol', long: 'Sol' },
+  saut: { label: 'Saut', long: 'Saut de cheval' },
   trampo: { label: 'Trampo', long: 'Trampoline' },
   echauffement: { label: 'Échauffements', long: 'Échauffements' },
   prepa: { label: 'Préparation physique', long: 'Préparation physique' },
@@ -33,7 +33,7 @@ const AGRES = {
 const AGRES_ORDER = Object.keys(AGRES);
 // Accueil : les agrès ensemble, puis le reste (se préparer).
 const HOME_GROUPS = [
-  { key: 'agres', title: 'Les agrès', items: ['saut', 'barres', 'poutre', 'sol', 'trampo'] },
+  { key: 'agres', title: 'Les agrès', items: ['sol', 'barres', 'poutre', 'saut', 'trampo'] },
   { key: 'autres', title: 'Se préparer', items: ['echauffement', 'prepa', 'souplesse'] },
 ];
 // Difficulté de 1 à 5, montrée par des étoiles : ★ (le plus facile) à ★★★★★.
@@ -130,6 +130,29 @@ function sortEls(list) {
   return list.sort((a, b) =>
     AGRES_ORDER.indexOf(a.agres) - AGRES_ORDER.indexOf(b.agres) ||
     a.niveau - b.niveau || (a.ordre || 0) - (b.ordre || 0) || a.nom.localeCompare(b.nom, 'fr'));
+}
+
+// Recherche : chaque mot tapé doit se trouver dans le nom (sans accents ni majuscules).
+// Les résultats sont classés du plus proche au plus lointain :
+//   0 nom identique (« roue » -> Roue), 1 nom qui commence par la recherche (Roue aérienne),
+//   2 chaque mot tapé commence un mot du nom (Entrée en roue), 3 mot trouvé au milieu d'un mot (Pirouette).
+// À score égal : l'ordre habituel (agrès, du plus facile au plus difficile), puis le nom le plus court.
+function searchEls(list, query) {
+  const q = fold(query).replace(/[^a-z0-9½¼¾/ ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!q) return list;
+  const words = q.split(' ');
+  const scored = [];
+  for (const el of list) {
+    const n = fold(el.nom).replace(/[^a-z0-9½¼¾/ ]+/g, ' ').replace(/\s+/g, ' ').trim();
+    if (!words.every((w) => n.includes(w))) continue;
+    const starts = (w) => (' ' + n).includes(' ' + w);
+    // Le nom entre parenthèses compte aussi comme nom exact : « Appui tendu renversé (ATR) ».
+    const alias = fold((el.nom.match(/\(([^)]*)\)/) || [])[1]).trim();
+    const score = n === q || alias === q ? 0 : n.startsWith(q) ? 1 : words.every(starts) ? 2 : 3;
+    scored.push({ el, score, len: n.length });
+  }
+  const order = new Map(sortEls(scored.map((x) => x.el)).map((el, i) => [el, i]));
+  return scored.sort((a, b) => a.score - b.score || order.get(a.el) - order.get(b.el) || a.len - b.len).map((x) => x.el);
 }
 
 function slug(s) {
@@ -596,9 +619,8 @@ async function viewList(agres, query) {
   const key = agres || 'r:' + query;
   if (state.listKey !== key) { state.listKey = key; state.niveau = 0; state.theme = 'tous'; state.q = ''; }
 
-  const q = fold(query.trim());
-  const all = sortEls((await db.getAll('elements'))
-    .filter((el) => (agres ? el.agres === agres : fold(el.nom).includes(q))));
+  const every = await db.getAll('elements');
+  const all = agres ? sortEls(every.filter((el) => el.agres === agres)) : searchEls(every, query);
   const themes = agres ? THEMES[agres] || [] : [];
   const card = cardMaker(!agres);
 
@@ -634,8 +656,7 @@ async function viewList(agres, query) {
       b.setAttribute('aria-pressed', on);
     }
     // Recherche dans cet agrès (sans tenir compte des accents ni des majuscules).
-    const words = fold(state.q || '').split(/\s+/).filter(Boolean);
-    const found = all.filter((el) => { const n = fold(el.nom); return words.every((w) => n.includes(w)); });
+    const found = searchEls(all, state.q || '');
     const base = found.filter((el) => !state.niveau || el.niveau === state.niveau);
     for (const b of themeBtns) {
       b.classList.toggle('on', b.dataset.key === state.theme);
