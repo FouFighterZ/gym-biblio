@@ -1286,7 +1286,7 @@ async function prepareBackup(status, saveBtn) {
 
   const tar = buildTar(entries);
   const date = new Date().toISOString().slice(0, 10);
-  state.backupFile = new File([tar], `gym-biblio-${date}.tar`, { type: 'application/x-tar' });
+  state.backupFile = new File([tar], `gym-masterclass-${date}.tar`, { type: 'application/x-tar' });
   status.textContent = `Sauvegarde prête : ${elements.length} éléments, ${media.length} médias, ${fmtBytes(state.backupFile.size)}. Touche « Enregistrer le fichier ».`;
   saveBtn.hidden = false;
   saveBtn.textContent = `💾 2. Enregistrer le fichier (${fmtBytes(state.backupFile.size)})`;
@@ -1322,9 +1322,9 @@ async function restoreBackup(file, status) {
     status.textContent = 'Lecture de la sauvegarde…';
     const files = await readTar(file);
     const libBlob = files.get('library.json');
-    if (!libBlob) throw new Error('Ce fichier n\'est pas une sauvegarde Gym Biblio.');
+    if (!libBlob) throw new Error('Ce fichier n\'est pas une sauvegarde Gym Masterclass.');
     const lib = JSON.parse(await libBlob.text());
-    if (lib.format !== 'gymbiblio') throw new Error('Ce fichier n\'est pas une sauvegarde Gym Biblio.');
+    if (lib.format !== 'gymbiblio') throw new Error('Ce fichier n\'est pas une sauvegarde Gym Masterclass.');
     const missing = lib.media.filter((m) => !files.has(m.file));
     if (missing.length) throw new Error(`Sauvegarde incomplète : ${missing.length} média(s) manquant(s).`);
 

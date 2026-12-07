@@ -1,4 +1,6 @@
-# Gym Biblio : guide
+# Gym Masterclass : guide
+
+(L'app s'appelait « Gym Biblio » : le dossier `GymBiblio`, le dépôt `gym-biblio`, l'adresse du site et les noms internes gardent l'ancien nom, pour ne rien perdre.)
 
 Application web installable (PWA) pour iPad : bibliothèque d'éléments de gymnastique,
 utilisable **hors ligne**, sans compte, sans serveur, sans traceur.
