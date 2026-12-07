@@ -37,21 +37,33 @@ const stars = (n) => '★'.repeat(Math.max(1, Math.min(5, Number(n) || 1)));
 // Thèmes proposés au départ (modifiables dans l'espace entraîneur).
 const DEFAULT_THEMES = {
   saut: ['Course', 'Plinth', 'Lune salto', 'Renversement avant sans salto', 'Tsukahara', 'Yurchenko'],
-  barres: ['Changements de barres', 'Élans arrière', 'Élans avant', 'Entrée et prise d\'élan', 'Lâchers', 'Sorties'],
+  barres: ['Changements de barres', 'Élans arrière', 'Élans avant', 'Entrée et prise d\'élan', 'Lâchers', 'Sorties', 'Tours proches'],
   poutre: ['Entrées', 'Préparation gymnique', 'Sauts', 'Tours et pirouettes', 'Équilibres',
     'Acrobaties arrière', 'Acrobaties avant', 'ATR et variantes', 'Sorties'],
   sol: ['Acrobaties arrière', 'Acrobaties avant', 'ATR et variantes', 'Éléments gymniques', 'Roulades',
     'Sauts gymniques', 'Pirouettes', 'Souplesse', 'Équilibres'],
-  trampo: ['Chandelles et variantes', 'Chutes et retours', 'Ball out', 'Cody', 'Kaboom arrière', 'Kaboom avant'],
+  trampo: ['Chandelles et variantes', 'Chutes et retours', 'Ball out', 'Cody', 'Kaboom arrière', 'Kaboom avant',
+    'Rotations longitudinales'],
   // Préparation physique : un thème par groupe musculaire ciblé.
   prepa: ['Abdominaux', 'Dos', 'Bras et épaules', 'Cuisses et fessiers', 'Mollets et chevilles', 'Corps entier'],
   souplesse: ['Grands écarts', 'Arrière des jambes', 'Hanches et cuisses', 'Dos', 'Épaules', 'Poignets et chevilles'],
 };
 // Augmenter ce numéro quand on ajoute des thèmes par défaut : ils seront AJOUTÉS
 // aux thèmes de l'iPad au prochain lancement (jamais rien d'effacé ni de renommé).
-const THEMES_DEFAULTS_VERSION = 5;
+const THEMES_DEFAULTS_VERSION = 6;
 // Anciens thèmes de la préparation physique (avant les groupes musculaires).
 const OLD_PREPA_THEMES = ['Gainage', 'Souplesse', 'Renforcement', 'Équilibre', 'Coordination'];
+// Thèmes du catalogue Gymneo (formations > éléments techniques), par agrès.
+// Pour ces thèmes-là, les fiches de départ sont rangées comme sur Gymneo
+// (ex. la roue au sol dans « Acrobaties avant »). Les autres thèmes sont propres à l'app.
+const GYMNEO_THEMES = {
+  sol: ['Acrobaties arrière', 'Acrobaties avant', 'ATR et variantes', 'Éléments gymniques', 'Roulades'],
+  poutre: ['ATR et variantes', 'Acrobaties avant', 'Acrobaties arrière', 'Sorties', 'Préparation gymnique'],
+  barres: ["Entrée et prise d'élan", 'Tours proches', 'Changements de barres', 'Lâchers', 'Élans arrière',
+    'Élans avant', 'Sorties'],
+  saut: ['Course', 'Renversement avant sans salto', 'Lune salto', 'Tsukahara', 'Yurchenko'],
+  trampo: ['Chandelles et variantes', 'Rotations longitudinales', 'Kaboom arrière', 'Kaboom avant', 'Cody', 'Ball out'],
+};
 let THEMES = DEFAULT_THEMES; // chargés depuis la base au démarrage
 
 // État de l'interface (gardé en mémoire tant que l'app est ouverte).
@@ -135,6 +147,7 @@ async function init() {
   await migrateSouplesse();
   await addPack('data/souplesse.json', 'migr-souplesse-pack'); // exercices de souplesse
   await addPack('data/poutre.json', 'migr-poutre-pack'); // exercices de poutre
+  await migrateThemesGymneo();
   await addGymneoLinks();
 
   // Demande à l'iPad de ne jamais effacer nos données (accordé surtout si l'app est installée).
@@ -344,6 +357,28 @@ async function migrateSouplesse() {
     THEMES.prepa = THEMES.prepa.filter((t) => !OLD_PREPA_THEMES.includes(t));
     await saveThemes();
     await db.setSetting('migr-souplesse', true);
+  } catch { /* fichier indisponible : on réessaiera au prochain lancement */ }
+}
+
+// Une seule fois (et après une restauration) : range les fiches de départ dans les
+// thèmes Gymneo comme sur le catalogue Gymneo. Seuls les thèmes Gymneo de la fiche
+// changent ; les autres thèmes (ajoutés par l'app ou par l'entraîneur) sont gardés.
+// Les fiches créées par l'entraîneur ne sont pas touchées.
+async function migrateThemesGymneo(force = false) {
+  if (!force && await db.getSetting('migr-themes-gymneo')) return;
+  try {
+    const files = ['seed', 'fig-ab', 'poutre', 'saut', 'trampo'];
+    const packs = await Promise.all(files.map(async (f) => (await fetch(`data/${f}.json`)).json()));
+    for (const s of packs.flat()) {
+      const el = await db.get('elements', s.id);
+      const gy = GYMNEO_THEMES[el?.agres];
+      if (!el || !gy || el.agres !== s.agres) continue;
+      const mine = (el.themes || []).filter((t) => !gy.includes(t));
+      const wanted = (s.themes || []).filter((t) => gy.includes(t) && (THEMES[el.agres] || []).includes(t));
+      const themes = [...wanted, ...mine];
+      if (themes.join('|') !== (el.themes || []).join('|')) await db.put('elements', { ...el, themes });
+    }
+    await db.setSetting('migr-themes-gymneo', true);
   } catch { /* fichier indisponible : on réessaiera au prochain lancement */ }
 }
 
@@ -1252,6 +1287,11 @@ async function restoreBackup(file, status) {
     await db.setSetting('migr-souplesse', true);
     await db.setSetting('migr-souplesse-pack', true);
     await db.setSetting('migr-poutre-pack', true);
+    for (const k of AGRES_ORDER) {
+      for (const t of DEFAULT_THEMES[k]) if (!THEMES[k].includes(t)) THEMES[k].push(t);
+    }
+    await saveThemes();
+    await migrateThemesGymneo(true); // une ancienne sauvegarde : on range comme sur Gymneo
     await addGymneoLinks(); // une ancienne sauvegarde n'a pas encore les liens Gymneo
     status.textContent = '';
     toast('Sauvegarde restaurée ✔', 4000);

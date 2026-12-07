@@ -89,7 +89,7 @@
 "progression":["Sur une ligne au sol","Sur la poutre basse, jambes à mi-hauteur","Jusqu'à la verticale sur la poutre basse","Sur la poutre haute"],
 "erreurs":["Bras pliés","Épaules qui avancent trop"],
 "securite":"Poutre basse au début, tapis de chaque côté.","media":[]},
-{"id":"poutre-roue-basse","themes":["Acrobaties avant"],"nom":"Roue sur la poutre basse","agres":"poutre","niveau":3,"ordre":25,
+{"id":"poutre-roue-basse","themes":["Acrobaties avant","ATR et variantes"],"nom":"Roue sur la poutre basse","agres":"poutre","niveau":3,"ordre":25,
 "description":"Je fais une roue sur la poutre basse en restant sur la ligne.",
 "criteres":["Je commence et je finis en fente","Mes mains se posent l'une après l'autre sur la poutre","Je passe par la verticale, jambes tendues","Mes pieds retombent sur la poutre l'un après l'autre"],
 "progression":["Roue sur une ligne au sol","Roue sur un banc ou une poutre au sol","Sur la poutre basse avec parade","Sur la poutre haute avec parade"],

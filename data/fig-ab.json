@@ -278,7 +278,7 @@
   "niveau": 1,
   "ordre": 117,
   "themes": [
-   "Élans arrière"
+   "Entrée et prise d'élan"
   ],
   "description": "Nom officiel FIG (élément 2.101, valeur A) : Élan en ar. à l'atr jambes écartées ou avec corps carpé, aussi en sautant pour changer les prises",
   "criteres": [],
@@ -295,7 +295,7 @@
   "niveau": 2,
   "ordre": 118,
   "themes": [
-   "Élans arrière"
+   "Entrée et prise d'élan"
   ],
   "description": "Nom officiel FIG (élément 2.201, valeur B) : Élan en ar. à l'atr jambes serrées et corps tendu, aussi en sautant pour changer les prises, aussi avec ½ tour (180°) jambes serrées ou écartées",
   "criteres": [],
@@ -330,7 +330,7 @@
   "niveau": 1,
   "ordre": 120,
   "themes": [
-   "Élans avant"
+   "Tours proches"
   ],
   "description": "Nom officiel FIG (élément 2.104, valeur A) : Tour d’appui av. (les hanches touchent la barre)",
   "criteres": [],
@@ -347,7 +347,7 @@
   "niveau": 1,
   "ordre": 121,
   "themes": [
-   "Élans arrière"
+   "Tours proches"
   ],
   "description": "Nom officiel FIG (élément 2.105, valeur A) : Tour d’appui ar.(le bassin touche la barre)",
   "criteres": [],
@@ -364,7 +364,7 @@
   "niveau": 1,
   "ordre": 122,
   "themes": [
-   "Élans arrière"
+   "Tours proches"
   ],
   "description": "Nom officiel FIG (élément 2.105, valeur A) : Tour d'appui ar. libre ou tour d’appui ar. sur BI – impulsion des hanches (\"false-pop\") – et reprendre BI",
   "criteres": [],
@@ -381,8 +381,7 @@
   "niveau": 2,
   "ordre": 123,
   "themes": [
-   "Changements de barres",
-   "Élans arrière"
+   "Changements de barres"
   ],
   "description": "Nom officiel FIG (élément 2.206, valeur B) : De BI, élan libre par-dessous barre, contre mouvement avec envol à la suspension BS",
   "criteres": [],
@@ -433,7 +432,7 @@
   "niveau": 1,
   "ordre": 126,
   "themes": [
-   "Élans avant"
+   "Tours proches"
   ],
   "description": "Nom officiel FIG (élément 4.101, valeur A) : Élan circulaire libre en av (jambes écartées) à l'appui libre",
   "criteres": [],
@@ -467,7 +466,7 @@
   "niveau": 1,
   "ordre": 128,
   "themes": [
-   "Élans avant"
+   "Tours proches"
   ],
   "description": "Nom officiel FIG (élément 4.103, valeur A) : Élan circulaire libre en av. en prises cubitales à l'appui libre (jambes écartées)",
   "criteres": [],
@@ -484,7 +483,7 @@
   "niveau": 1,
   "ordre": 129,
   "themes": [
-   "Élans arrière"
+   "Tours proches"
   ],
   "description": "Nom officiel FIG (élément 4.104, valeur A) : Élan circulaire libre en ar. à l'appui libre (jambes écartées)",
   "criteres": [],
@@ -501,7 +500,8 @@
   "niveau": 2,
   "ordre": 130,
   "themes": [
-   "Élans avant"
+   "Tours proches",
+   "Changements de barres"
   ],
   "description": "Nom officiel FIG (élément 4.205, valeur B) : Face à l’intérieur Stalder en ar. et contre-mouvement en av. avec envol à la suspension BS",
   "criteres": [],
@@ -518,7 +518,7 @@
   "niveau": 1,
   "ordre": 131,
   "themes": [
-   "Élans avant"
+   "Tours proches"
   ],
   "description": "Nom officiel FIG (élément 4.106, valeur A) : Appui dorsal – tour dorsal (carpé) en av. à l’appui dorsal",
   "criteres": [],
@@ -535,7 +535,7 @@
   "niveau": 1,
   "ordre": 132,
   "themes": [
-   "Élans arrière"
+   "Tours proches"
   ],
   "description": "Nom officiel FIG (élément 4.107, valeur A) : Appui dorsal – tour d’appui dorsal (carpé) en ar. à l’appui dorsal",
   "criteres": [],
@@ -552,8 +552,8 @@
   "niveau": 2,
   "ordre": 133,
   "themes": [
-   "Changements de barres",
-   "Élans arrière"
+   "Tours proches",
+   "Changements de barres"
   ],
   "description": "Nom officiel FIG (élément 4.208, valeur B) : Élan circulaire carpé libre en ar. BI avec contre-mouvement et envol à la suspension BS",
   "criteres": [],
@@ -570,8 +570,8 @@
   "niveau": 1,
   "ordre": 134,
   "themes": [
-   "Changements de barres",
-   "Élans avant"
+   "Tours proches",
+   "Changements de barres"
   ],
   "description": "Nom officiel FIG (élément 5.101, valeur A) : Appui dorsal BI ou BS – tour d'appui dorsal en av. (carpé) avec coupé écart en ar. à la susension à la même barre",
   "criteres": [],
@@ -588,8 +588,8 @@
   "niveau": 2,
   "ordre": 135,
   "themes": [
-   "Changements de barres",
-   "Élans arrière"
+   "Tours proches",
+   "Changements de barres"
   ],
   "description": "Nom officiel FIG (élément 5.202, valeur B) : Appui dorsal BS – tour d'appui dorsal en ar. en sautant à la suspension BI",
   "criteres": [],
@@ -623,7 +623,7 @@
   "niveau": 1,
   "ordre": 137,
   "themes": [
-   "Élans avant"
+   "Tours proches"
   ],
   "description": "Nom officiel FIG (élément 5.105, valeur A) : Élan circulaire av. (carpé ou écarté)",
   "criteres": [],
@@ -640,7 +640,7 @@
   "niveau": 1,
   "ordre": 138,
   "themes": [
-   "Élans avant"
+   "Tours proches"
   ],
   "description": "Nom officiel FIG (élément 5.106, valeur A) : Élan circulaire av. en prise cubitale (carpé ou écarté)",
   "criteres": [],
@@ -657,8 +657,8 @@
   "niveau": 2,
   "ordre": 139,
   "themes": [
-   "Changements de barres",
-   "Élans arrière"
+   "Tours proches",
+   "Changements de barres"
   ],
   "description": "Nom officiel FIG (élément 5.207, valeur B) : BI élan par-dessous barres (appui des pieds) avec contre mouvement av. avec envol à la suspension BS",
   "criteres": [],
@@ -675,7 +675,7 @@
   "niveau": 1,
   "ordre": 140,
   "themes": [
-   "Élans arrière"
+   "Tours proches"
   ],
   "description": "Nom officiel FIG (élément 5.108, valeur A) : Élan circulaire en ar (carpé ou écarté)",
   "criteres": [],
@@ -1052,7 +1052,8 @@
   "ordre": 162,
   "themes": [
    "Entrées",
-   "Acrobaties avant"
+   "Acrobaties avant",
+   "ATR et variantes"
   ],
   "description": "Nom officiel FIG (élément 1.108, valeur A) : Renversement latéral les 2 bras fléchis à la position renversée sur la poitrine",
   "criteres": [],
@@ -1194,7 +1195,8 @@
   "ordre": 170,
   "themes": [
    "Entrées",
-   "Acrobaties avant"
+   "Acrobaties avant",
+   "ATR et variantes"
   ],
   "description": "Nom officiel FIG (élément 1.214, valeur B) : Renversement latéral sur un ou les deux bras",
   "criteres": [],
@@ -1230,7 +1232,8 @@
   "ordre": 172,
   "themes": [
    "Entrées",
-   "Acrobaties avant"
+   "Acrobaties avant",
+   "ATR et variantes"
   ],
   "description": "Nom officiel FIG (élément 1.215, valeur B) : Renversement latéral en saisissant la poutre, à l’appui facial – élan à 90° par rapport à la poutre",
   "criteres": [],
@@ -1775,7 +1778,8 @@
   "niveau": 1,
   "ordre": 204,
   "themes": [
-   "Acrobaties avant"
+   "Acrobaties avant",
+   "ATR et variantes"
   ],
   "description": "Nom officiel FIG (élément 4.107, valeur A) : Renversement latéral sans envol aussi avec appui sur un bras ou renversement latéral avec envol avant ou après l’appui des mains",
   "criteres": [],
@@ -2200,7 +2204,8 @@
   "niveau": 1,
   "ordre": 229,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.101, valeur A) : Saut grand jeté (écart de jambes 180°)",
   "criteres": [],
@@ -2217,7 +2222,8 @@
   "niveau": 2,
   "ordre": 230,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.201, valeur B) : Saut grand jeté avec ½ tour (180°)",
   "criteres": [],
@@ -2234,7 +2240,8 @@
   "niveau": 2,
   "ordre": 231,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.202, valeur B) : Saut fouetté avec changement de jambe au grand-écart transversal (écart des jambes 180°) - aussi en position pied tête (tour jeté)",
   "criteres": [],
@@ -2251,7 +2258,8 @@
   "niveau": 1,
   "ordre": 232,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.103, valeur A) : Saut groupé (appel 2 pieds) en écartant les jambes au grand-écart transversal (180°) pendant l'envol",
   "criteres": [],
@@ -2268,7 +2276,8 @@
   "niveau": 2,
   "ordre": 233,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.203, valeur B) : Butterfly av. buste parallèle au sol, légèrement cambré, jambes écartées et pieds au-dessus de la hauteur des hanches pendant l’envol",
   "criteres": [],
@@ -2285,7 +2294,8 @@
   "niveau": 2,
   "ordre": 234,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.203, valeur B) : Butterfly ar. buste parallèle au sol, légèrement cambré, jambes écartées et pieds à ou légèrement au-dessous de la hauteur des hanches pendant l’envol",
   "criteres": [],
@@ -2302,7 +2312,8 @@
   "niveau": 1,
   "ordre": 235,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.104, valeur A) : Saut grand jeté avec ¼ tour (90°) à la position carpé-écarté (deux jambes au-dessus de l’horizontale) ou écart latéral, réception sur un ou deux pieds.",
   "criteres": [],
@@ -2319,7 +2330,8 @@
   "niveau": 2,
   "ordre": 236,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.204, valeur B) : Saut grand jeté changement de jambe avec ¼ de tour (90°) au grand-écart latéral ou à la position carpé-écarté (deux jambes au-dessus de l’horizontale) (Johnson)",
   "criteres": [],
@@ -2336,7 +2348,8 @@
   "niveau": 1,
   "ordre": 237,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.105, valeur A) : Saut grand jeté changement de jambe à la position saut cosaque",
   "criteres": [],
@@ -2353,7 +2366,8 @@
   "niveau": 2,
   "ordre": 238,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.205, valeur B) : Saut grand jeté changement de jambe (élan jambe libre à 45°) au grand écart transversal (angle d'écart 180° < après le changement) (saut grand jeté changement de jambe)",
   "criteres": [],
@@ -2370,7 +2384,8 @@
   "niveau": 1,
   "ordre": 239,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.106, valeur A) : Saut carpé",
   "criteres": [],
@@ -2387,7 +2402,8 @@
   "niveau": 2,
   "ordre": 240,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.206, valeur B) : Saut cambré (appel deux pieds) avec le haut du dos et tête en extension avec les pieds touchant presque la tête (saut de mouton)",
   "criteres": [],
@@ -2404,7 +2420,8 @@
   "niveau": 1,
   "ordre": 241,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.107, valeur A) : Saut (appel 2 pieds) carpé-écarté (deux jambes au-dessus de l’horizontale) ou saut écart latéral (écart de jambes180°)",
   "criteres": [],
@@ -2421,7 +2438,8 @@
   "niveau": 2,
   "ordre": 242,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.207, valeur B) : Saut (appel 2 pieds) carpé-écarté ou saut écart latéral avec ½ tour (180°)",
   "criteres": [],
@@ -2438,7 +2456,8 @@
   "niveau": 2,
   "ordre": 243,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.207, valeur B) : Saut écart (appel 2 pieds) avec ½ tour",
   "criteres": [],
@@ -2455,7 +2474,8 @@
   "niveau": 1,
   "ordre": 244,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.108, valeur A) : Saut (appel 2 pieds) carpé-écarté (deux jambes au-dessus de l’horizontale) ou saut écart latéral, réception en appui couché facial aussi avec ½ tour (180°)",
   "criteres": [],
@@ -2472,7 +2492,8 @@
   "niveau": 1,
   "ordre": 245,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.108, valeur A) : Saut (appel 1 pied) avec 1/1 tour (360°) à la position écartée et réception à l’appui couché facial",
   "criteres": [],
@@ -2489,7 +2510,8 @@
   "niveau": 2,
   "ordre": 246,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.208, valeur B) : Saut (appel 2 pieds) carpé-écarté (deux jambes au-dessus de l’horizontale) ou saut écart latéral, avec 1/1tour (360°) réception en appui couché facial",
   "criteres": [],
@@ -2506,7 +2528,8 @@
   "niveau": 2,
   "ordre": 247,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.208, valeur B) : Saut (appel 1 pied) avec 1½ tour (540°) à l’horizontale, réception à l'appui couché facial",
   "criteres": [],
@@ -2523,7 +2546,8 @@
   "niveau": 1,
   "ordre": 248,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.109, valeur A) : Saut écart (appel 2 pieds) (écart de jambes 180°)",
   "criteres": [],
@@ -2540,7 +2564,8 @@
   "niveau": 1,
   "ordre": 249,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.109, valeur A) : Saut de biche (appel 2 pieds)",
   "criteres": [],
@@ -2557,7 +2582,8 @@
   "niveau": 1,
   "ordre": 250,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.109, valeur A) : Saut de biche (appel 2 pieds) avec ½ tour (180°)",
   "criteres": [],
@@ -2574,7 +2600,8 @@
   "niveau": 1,
   "ordre": 251,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.109, valeur A) : Sissonne (écart de jambes 180° en diagonal /45° du sol impulsion 2 pieds, réception 1 pied",
   "criteres": [],
@@ -2591,7 +2618,8 @@
   "niveau": 2,
   "ordre": 252,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.209, valeur B) : Saut pied tête (appel 2 pieds) (pied ar. à hauteur de la tête, corps cambré, tête en extension ar. écart de jambes 180°)",
   "criteres": [],
@@ -2608,7 +2636,8 @@
   "niveau": 2,
   "ordre": 253,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.209, valeur B) : Saut de biche pied tête (appel deux pieds) les deux jambes fléchies (pied ar. à hauteur de tête, corps et tête en extension ar.)",
   "criteres": [],
@@ -2625,7 +2654,8 @@
   "niveau": 2,
   "ordre": 254,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.209, valeur B) : Saut écart pied tête (appel 2 pieds) (écart de jambes 180°)",
   "criteres": [],
@@ -2642,7 +2672,8 @@
   "niveau": 2,
   "ordre": 255,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.209, valeur B) : Saut écart pied tête (appel 2 pieds) avec ½ tour (180°) (Vulcan)",
   "criteres": [],
@@ -2659,7 +2690,8 @@
   "niveau": 1,
   "ordre": 256,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.110, valeur A) : Saut vertical (appel 1 ou 2 pieds) avec 1/1 tour (360°)",
   "criteres": [],
@@ -2676,7 +2708,8 @@
   "niveau": 1,
   "ordre": 257,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.111, valeur A) : Saut avec changement alternatif des jambes (genoux au-dessus de l’horizontale) (Saut de chat)",
   "criteres": [],
@@ -2693,7 +2726,8 @@
   "niveau": 2,
   "ordre": 258,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.211, valeur B) : Saut de chat avec 1/1 tour (360°)",
   "criteres": [],
@@ -2710,7 +2744,8 @@
   "niveau": 1,
   "ordre": 259,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.112, valeur A) : Saut (appel 1 pied) avec ½ tour (180°) réception en arabesque avec jambe libre au - dessus de l’horizontal (saut fouetté)",
   "criteres": [],
@@ -2727,7 +2762,8 @@
   "niveau": 2,
   "ordre": 260,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.212, valeur B) : Saut (appel 1 pied) avec ½ tour (180°) en écartant la jambe libre au-dessus de l'horizontale pendant tout le tour",
   "criteres": [],
@@ -2744,7 +2780,8 @@
   "niveau": 2,
   "ordre": 261,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.213, valeur B) : Saut groupé (appel 1 ou 2 pieds) avec 1/1 tour (360º)",
   "criteres": [],
@@ -2761,7 +2798,8 @@
   "niveau": 1,
   "ordre": 262,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.114, valeur A) : Saut (appel 1 ou 2 pieds) une jambe fléchie – l’autre tendue en avant au-dessus de l’horizontale, avec les genoux serrés (saut cosaque appel 1 ou 2 pieds)",
   "criteres": [],
@@ -2778,7 +2816,8 @@
   "niveau": 2,
   "ordre": 263,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.214, valeur B) : Saut cosaque (appel 1ou 2 pieds) avec 1/1 tour (360°)",
   "criteres": [],
@@ -2795,7 +2834,8 @@
   "niveau": 2,
   "ordre": 264,
   "themes": [
-   "Sauts gymniques"
+   "Sauts gymniques",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 1.214, valeur B) : Saut cosaque (appel 1 ou 2 pieds) avec 1/1 tour (360°) – réception à l’appui couché facial",
   "criteres": [],
@@ -2812,7 +2852,8 @@
   "niveau": 1,
   "ordre": 265,
   "themes": [
-   "Pirouettes"
+   "Pirouettes",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 2.101, valeur A) : Pirouette 1/1 tour (360°) sur une jambe jambe libre à volonté au-dessous de l'horizontale",
   "criteres": [],
@@ -2829,7 +2870,8 @@
   "niveau": 2,
   "ordre": 266,
   "themes": [
-   "Pirouettes"
+   "Pirouettes",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 2.201, valeur B) : Pirouette 2/1 tours (720°) sur une jambe jambe libre à volonté au-dessous de l'horizontale",
   "criteres": [],
@@ -2846,7 +2888,8 @@
   "niveau": 2,
   "ordre": 267,
   "themes": [
-   "Pirouettes"
+   "Pirouettes",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 2.202, valeur B) : Pirouette 1/1 tour (360°) avec le talon de la jambe libre tendue en av. maintenu à l'horizontale pendant tout le tour, (jambe appui peut être tendue ou fléchies)",
   "criteres": [],
@@ -2863,7 +2906,8 @@
   "niveau": 2,
   "ordre": 268,
   "themes": [
-   "Pirouettes"
+   "Pirouettes",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 2.203, valeur B) : Pirouette 1/1 tour (360°) avec la jambe libre tenue en haut, écartée à 180°, pendant tout le tour",
   "criteres": [],
@@ -2880,7 +2924,8 @@
   "niveau": 2,
   "ordre": 269,
   "themes": [
-   "Pirouettes"
+   "Pirouettes",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 2.204, valeur B) : Pirouette 1/1 tour (360°) jambe ar. en attitude (genou de la jambe libre à l’horizontale pendant tout le tour)",
   "criteres": [],
@@ -2897,7 +2942,8 @@
   "niveau": 2,
   "ordre": 270,
   "themes": [
-   "Pirouettes"
+   "Pirouettes",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 2.205, valeur B) : Pirouette 1/1 tour (360°) en arabesque avec jambe ar. libre au-dessus de l’horizontale pendant tout le tour",
   "criteres": [],
@@ -2914,7 +2960,8 @@
   "niveau": 2,
   "ordre": 271,
   "themes": [
-   "Pirouettes"
+   "Pirouettes",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 2.206, valeur B) : Pirouette plongée 1/1 tour (360°) en position de grand écart sans toucher le sol avec les mains",
   "criteres": [],
@@ -2931,7 +2978,8 @@
   "niveau": 2,
   "ordre": 272,
   "themes": [
-   "Pirouettes"
+   "Pirouettes",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 2.207, valeur B) : Pirouette 1/1 tour (360°) à la station groupée sur une jambe jambe libre tendue pendant tout le tour",
   "criteres": [],
@@ -2948,7 +2996,8 @@
   "niveau": 2,
   "ordre": 273,
   "themes": [
-   "Pirouettes"
+   "Pirouettes",
+   "Éléments gymniques"
   ],
   "description": "Nom officiel FIG (élément 2.208, valeur B) : 2/1 tours ou plus (720°) sur le dos (angle tronc-jambes fermé)",
   "criteres": [],
@@ -2999,7 +3048,7 @@
   "niveau": 1,
   "ordre": 276,
   "themes": [
-   "Roulades"
+   "Acrobaties avant"
   ],
   "description": "Nom officiel FIG (élément 3.102, valeur A) : Saut de poisson, roulade avant",
   "criteres": [],
@@ -3050,7 +3099,7 @@
   "niveau": 1,
   "ordre": 279,
   "themes": [
-   "ATR et variantes"
+   "Acrobaties arrière"
   ],
   "description": "Nom officiel FIG (élément 3.104, valeur A) : Renversement ar. sans envol de la station ou du siège groupé, une jambe tendue en av. jusqu'à l'atr – 1/1 tour (360°) à l'atr – retour libre",
   "criteres": [],
