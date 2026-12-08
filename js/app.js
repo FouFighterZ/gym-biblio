@@ -126,9 +126,42 @@ function toast(msg, ms = 2800) {
   toastTimer = setTimeout(() => t.classList.remove('show'), ms);
 }
 
+// Ordre par défaut dans un agrès : les mouvements les plus courants d'abord (ceux qu'on
+// apprend et qu'on cherche le plus souvent), quel que soit leur niveau. Les autres suivent,
+// du plus facile au plus difficile (dont les fiches créées par l'entraîneur).
+const POPULARITE = {
+  sol: ['roulade-avant', 'roue', 'atr', 'roulade-arriere', 'pont', 'chandelle', 'rondade', 'fig-sol-3-106',
+    'equilibre-planche', 'fig-sol-1-101', 'fig-sol-3-107', 'fig-sol-2-101', 'fig-sol-1-109', 'fig-sol-1-106',
+    'fig-sol-1-110', 'fig-sol-1-111', 'fig-sol-3-105', 'fig-sol-3-104', 'fig-sol-4-104', 'fig-sol-5-101',
+    'fig-sol-4-101', 'fig-sol-1-109-2', 'fig-sol-4-103', 'fig-sol-1-107', 'fig-sol-1-114', 'fig-sol-3-101',
+    'fig-sol-1-202', 'fig-sol-1-201', 'fig-sol-4-105', 'fig-sol-1-206', 'fig-sol-4-202', 'fig-sol-5-104'],
+  barres: ['tour-appui-arriere', 'montee-renversement-arriere', 'suspension-balancee', 'appui-facial',
+    'fig-barres-1-101', 'descente-roulade-avant', 'sortie-elan-arriere', 'fig-barres-2-104', 'fig-barres-6-101',
+    'fig-barres-1-104', 'fig-barres-2-101', 'fig-barres-5-108', 'fig-barres-4-104', 'fig-barres-3-201',
+    'fig-barres-6-104', 'fig-barres-4-106', 'fig-barres-2-105'],
+  poutre: ['marche-demi-pointes', 'demi-tour-poutre', 'saut-extension-poutre', 'sortie-saut-extension',
+    'arabesque-poutre', 'fig-poutre-4-107', 'fig-poutre-4-103', 'saut-chat', 'poutre-saut-groupe',
+    'poutre-pas-chasses', 'poutre-passe', 'fig-poutre-2-101', 'poutre-chandelle', 'poutre-roue-basse',
+    'poutre-roulade-avant-basse', 'fig-poutre-4-105', 'fig-poutre-1-207', 'poutre-montee-cheval',
+    'poutre-montee-genou', 'poutre-v-assis', 'poutre-equilibre-genou', 'poutre-demi-tour-accroupi',
+    'poutre-sortie-groupe', 'poutre-sortie-demi-tour', 'poutre-marche-avant-arriere', 'poutre-genoux-hauts',
+    'poutre-saut-changement', 'poutre-demi-tour-passe', 'poutre-atr-fente', 'fig-poutre-3-101',
+    'fig-poutre-4-109', 'fig-poutre-4-108', 'fig-poutre-5-202', 'fig-poutre-6-104', 'fig-poutre-6-102',
+    'fig-poutre-2-202', 'fig-poutre-1-108'],
+  saut: ['saut-ecart-plinth', 'saut-groupe-plinth', 'saut-lune', 'saut-extension-tremplin', 'impulsion-tremplin',
+    'saut-accroupi-plinth', 'saut-renversement-plinth-atr', 'saut-renversement-tapis', 'saut-course-elan',
+    'saut-yurchenko-groupe', 'saut-tsukahara-groupe', 'saut-rondade-tremplin'],
+  trampo: ['trampo-chandelle', 'saut-extension', 'trampo-groupe', 'trampo-ecart', 'trampo-carpe',
+    'trampo-pirouette', 'trampo-chute-assise', 'trampo-demi-tour', 'trampo-chute-ventrale', 'saut-groupe',
+    'trampo-chute-dorsale', 'trampo-swivel-hips', 'trampo-freinage', 'trampo-quatre-pattes'],
+};
+const POP_RANG = new Map(Object.values(POPULARITE).flatMap((ids) => ids.map((id, i) => [id, i])));
+const rang = (el) => POP_RANG.get(el.id) ?? 1e6;
+
 function sortEls(list) {
   return list.sort((a, b) =>
     AGRES_ORDER.indexOf(a.agres) - AGRES_ORDER.indexOf(b.agres) ||
+    rang(a) - rang(b) ||
     a.niveau - b.niveau || (a.ordre || 0) - (b.ordre || 0) || a.nom.localeCompare(b.nom, 'fr'));
 }
 
@@ -136,7 +169,7 @@ function sortEls(list) {
 // Les résultats sont classés du plus proche au plus lointain :
 //   0 nom identique (« roue » -> Roue), 1 nom qui commence par la recherche (Roue aérienne),
 //   2 chaque mot tapé commence un mot du nom (Entrée en roue), 3 mot trouvé au milieu d'un mot (Pirouette).
-// À score égal : l'ordre habituel (agrès, du plus facile au plus difficile), puis le nom le plus court.
+// À score égal : l'ordre habituel (agrès, mouvements les plus courants d'abord), puis le nom le plus court.
 function searchEls(list, query) {
   const q = fold(query).replace(/[^a-z0-9½¼¾/ ]+/g, ' ').replace(/\s+/g, ' ').trim();
   if (!q) return list;
