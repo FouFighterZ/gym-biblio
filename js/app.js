@@ -130,7 +130,7 @@ function toast(msg, ms = 2800) {
 // apprend et qu'on cherche le plus souvent), quel que soit leur niveau. Les autres suivent,
 // du plus facile au plus difficile (dont les fiches créées par l'entraîneur).
 const POPULARITE = {
-  sol: ['roulade-avant', 'roue', 'atr', 'roulade-arriere', 'pont', 'chandelle', 'rondade', 'fig-sol-3-106',
+  sol: ['roulade-avant', 'roue', 'atr', 'roulade-arriere', 'pont', 'chandelle', 'rondade',
     'equilibre-planche', 'fig-sol-1-101', 'fig-sol-3-107', 'fig-sol-2-101', 'fig-sol-1-109', 'fig-sol-1-106',
     'fig-sol-1-110', 'fig-sol-1-111', 'fig-sol-3-105', 'fig-sol-3-104', 'fig-sol-4-104', 'fig-sol-5-101',
     'fig-sol-4-101', 'fig-sol-1-109-2', 'fig-sol-4-103', 'fig-sol-1-107', 'fig-sol-1-114', 'fig-sol-3-101',
@@ -227,6 +227,44 @@ async function fixDarkThumbs() {
   if (changed && !location.hash.startsWith('#/edit')) render();
 }
 
+// Deux fiches « Rondade » au sol (la fiche pédagogique et la fiche FIG 3.106) :
+// on les regroupe dans la fiche « rondade ». Rien n'est perdu : médias, liens, thèmes et textes
+// de la fiche FIG sont ajoutés à l'autre. Rappelé après une restauration (ancienne sauvegarde).
+async function mergeRondade(force = false) {
+  if (!force && await db.getSetting('migr-rondade-fusion')) return;
+  const keep = await db.get('elements', 'rondade');
+  const dup = await db.get('elements', 'fig-sol-3-106');
+  if (keep && dup) {
+    const union = (a = [], b = []) => [...a, ...b.filter((x) => !a.includes(x))];
+    const sameUrl = (a = [], b = []) => [...a, ...b.filter((x) => !a.some((y) => y.url === x.url))];
+    const merged = {
+      ...keep,
+      officiel: keep.officiel || dup.officiel || 'Rondade',
+      themes: union(keep.themes, dup.themes),
+      criteres: keep.criteres?.length ? keep.criteres : dup.criteres || [],
+      progression: keep.progression?.length ? keep.progression : dup.progression || [],
+      erreurs: keep.erreurs?.length ? keep.erreurs : dup.erreurs || [],
+      securite: keep.securite || dup.securite || '',
+      media: union(keep.media, dup.media),
+      updatedAt: Date.now(),
+    };
+    if (Array.isArray(keep.liensGymneo) || Array.isArray(dup.liensGymneo)) merged.liensGymneo = sameUrl(keep.liensGymneo, dup.liensGymneo);
+    // Une description écrite par l'entraîneur sur la fiche FIG est gardée à la suite.
+    if (dup.description && !/^Nom officiel FIG/.test(dup.description) && dup.description !== keep.description) {
+      merged.description = [keep.description, dup.description].filter(Boolean).join('\n\n');
+    }
+    await db.write(['elements', 'media'], (t) => {
+      for (const id of dup.media || []) {
+        const g = t.objectStore('media').get(id);
+        g.onsuccess = () => { if (g.result) t.objectStore('media').put({ ...g.result, elementId: 'rondade' }); };
+      }
+      t.objectStore('elements').put(merged);
+      t.objectStore('elements').delete('fig-sol-3-106');
+    });
+  }
+  await db.setSetting('migr-rondade-fusion', true);
+}
+
 const lines = (s) => s.split('\n').map((x) => x.trim()).filter(Boolean);
 
 // ---------- Démarrage -----------------------------------------------
@@ -249,6 +287,7 @@ async function init() {
   await addPack('data/echauffement.json', 'migr-echauffement-pack'); // exercices d'échauffement
   await migrateThemesGymneo();
   await addGymneoLinks();
+  await mergeRondade();
 
   // Demande à l'iPad de ne jamais effacer nos données (accordé surtout si l'app est installée).
   try { await navigator.storage?.persist?.(); } catch { /* pas grave */ }
@@ -1409,6 +1448,7 @@ async function restoreBackup(file, status) {
     await saveThemes();
     await migrateThemesGymneo(true); // une ancienne sauvegarde : on range comme sur Gymneo
     await addGymneoLinks(); // une ancienne sauvegarde n'a pas encore les liens Gymneo
+    await mergeRondade(true); // une ancienne sauvegarde a encore les deux fiches Rondade
     status.textContent = '';
     toast('Sauvegarde restaurée ✔', 4000);
     render();

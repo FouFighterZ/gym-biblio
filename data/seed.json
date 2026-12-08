@@ -46,7 +46,7 @@
 "criteres":["Course d'élan et sursaut","Mains posées l'une après l'autre sur la ligne","Jambes qui se rejoignent à la verticale","Réception pieds joints, dos à la direction de départ"],
 "progression":["Roue avec réception pieds joints","Roue avec jambes qui se rejoignent en haut","Rondade sur un plan incliné","Rondade avec course d'élan et sursaut"],
 "erreurs":["Jambes qui ne se rejoignent pas","Réception de côté au lieu de dos"],
-"securite":"Maîtriser la roue avant de commencer. Tapis de réception.","media":[]},
+"securite":"Maîtriser la roue avant de commencer. Tapis de réception.","media":[],"officiel":"Rondade"},
 {"id":"marche-demi-pointes","themes":["Préparation gymnique"],"nom":"Marche sur demi-pointes","agres":"poutre","niveau":1,"ordre":1,
 "description":"Je traverse la poutre sur la pointe des pieds, bien droit.",
 "criteres":["Je marche sur les demi-pointes","Tête droite, regard au bout de la poutre","Bras écartés et tendus","Je traverse sans tomber"],

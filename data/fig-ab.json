@@ -3144,23 +3144,6 @@
   "officiel": "Saut extension en ar. avec ½ vrille (180°) et renversement av. avec envol – réception libre"
  },
  {
-  "id": "fig-sol-3-106",
-  "nom": "Rondade",
-  "agres": "sol",
-  "niveau": 1,
-  "ordre": 282,
-  "themes": [
-   "Acrobaties avant"
-  ],
-  "description": "Nom officiel FIG (élément 3.106, valeur A) : Rondade",
-  "criteres": [],
-  "progression": [],
-  "erreurs": [],
-  "securite": "",
-  "media": [],
-  "officiel": "Rondade"
- },
- {
   "id": "fig-sol-3-107",
   "nom": "Flic-flac",
   "agres": "sol",
