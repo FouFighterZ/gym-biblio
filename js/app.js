@@ -36,9 +36,16 @@ const HOME_GROUPS = [
   { key: 'agres', title: 'Les agrès', items: ['sol', 'barres', 'poutre', 'saut', 'trampo'] },
   { key: 'autres', title: 'Se préparer', items: ['echauffement', 'prepa', 'souplesse'] },
 ];
-// Difficulté de 1 à 5, montrée par des étoiles : ★ (le plus facile) à ★★★★★.
-const NIVEAUX = { 1: 'Très facile', 2: 'Facile', 3: 'Moyen', 4: 'Difficile', 5: 'Très difficile' };
-const stars = (n) => '★'.repeat(Math.max(1, Math.min(5, Number(n) || 1)));
+// Difficulté montrée par 3 pastilles : verte (facile), orange (moyen), rouge (difficile).
+// Les fiches gardent leur ancien niveau de 1 à 5 : 1 = facile, 2 = moyen, 3 à 5 = difficile.
+const NIVEAUX = { 1: 'Facile', 2: 'Moyen', 3: 'Difficile' };
+const diff = (n) => Math.max(1, Math.min(3, Number(n) || 1));
+// Les 3 pastilles, allumées jusqu'au niveau (1 = verte seule, 3 = les trois).
+function dots(n, cls = 'dots') {
+  const d = diff(n);
+  return h('span', { class: `${cls} d${d}`, role: 'img', 'aria-label': 'Difficulté : ' + NIVEAUX[d] },
+    [1, 2, 3].map((i) => h('i', { class: i <= d ? 'on' : '' })));
+}
 
 // Thèmes proposés au départ (modifiables dans l'espace entraîneur).
 const DEFAULT_THEMES = {
@@ -656,7 +663,7 @@ function cardMaker(withTag = false) {
     const thumb = h('div', { class: 'thumb' },
       fig(el),
       withTag ? h('span', { class: 'tag' }, AGRES[el.agres]?.label) : null,
-      h('span', { class: 'stars', 'aria-label': 'Difficulté : ' + (NIVEAUX[el.niveau] || '') }, stars(el.niveau)),
+      dots(el.niveau, 'dots lvl'),
       el.liensGymneo?.length ? h('span', { class: 'gy' }, '▶ Gymneo') : null);
     const first = el.media?.[0];
     if (first) {
@@ -721,7 +728,7 @@ function fitTiles() {
 const fitLater = () => requestAnimationFrame(fitTiles);
 
 // ===================================================================
-// 1b. LISTE : un agrès (ou une recherche), filtres ★, thèmes, cartes
+// 1b. LISTE : un agrès (ou une recherche), filtres de difficulté, thèmes, cartes
 // ===================================================================
 
 async function viewList(agres, query) {
@@ -735,11 +742,11 @@ async function viewList(agres, query) {
   const card = cardMaker(!agres);
 
   // Boutons de difficulté : « Tous », puis seulement les niveaux présents dans cet agrès.
-  const levels = [0, ...[1, 2, 3, 4, 5].filter((n) => all.some((el) => el.niveau === n))];
+  const levels = [0, ...[1, 2, 3].filter((n) => all.some((el) => diff(el.niveau) === n))];
   if (!levels.includes(state.niveau)) state.niveau = 0;
   const chips = levels.map((n) => {
     const b = h('button', { class: 'chip', type: 'button', onclick: () => { state.niveau = n; update(); } },
-      n ? [h('span', null, stars(n)), h('small', null, NIVEAUX[n])] : 'Tous');
+      n ? [dots(n), h('small', null, NIVEAUX[n])] : 'Tous');
     b.dataset.n = n;
     return b;
   });
@@ -767,7 +774,7 @@ async function viewList(agres, query) {
     }
     // Recherche dans cet agrès (sans tenir compte des accents ni des majuscules).
     const found = searchEls(all, state.q || '');
-    const base = found.filter((el) => !state.niveau || el.niveau === state.niveau);
+    const base = found.filter((el) => !state.niveau || diff(el.niveau) === state.niveau);
     for (const b of themeBtns) {
       b.classList.toggle('on', b.dataset.key === state.theme);
       b.querySelector('.tcount').textContent = base.filter((el) => matchTheme(el, b.dataset.key)).length;
@@ -881,7 +888,7 @@ async function viewElement(id) {
     h('div', { class: 'shead' },
       h('a', { class: 'bigback', href: AGRES[el.agres] ? `#/a/${el.agres}` : '#/' }, '◀ Retour'),
       h('h2', null, el.nom),
-      h('span', { class: 'sstars', 'aria-label': 'Difficulté : ' + (NIVEAUX[el.niveau] || '') }, stars(el.niveau)),
+      h('span', { class: 'sdiff' }, dots(el.niveau), NIVEAUX[diff(el.niveau)]),
       state.coach
         ? h('a', { class: 'hbtn', href: `#/edit/${encodeURIComponent(el.id)}` }, '✏️ Modifier')
         : h('button', { class: 'hbtn', type: 'button', onclick: onCoachButton }, 'Entraîneur')),
@@ -1187,7 +1194,8 @@ async function viewEdit(id) {
     const fields = {
       nom: f.nom.value.trim(),
       agres: fd.get('agres'),
-      niveau: Number(fd.get('niveau')),
+      // Même pastille qu'avant : on garde l'ancien niveau (de 1 à 5).
+      niveau: diff(el.niveau) === Number(fd.get('niveau')) ? el.niveau : Number(fd.get('niveau')),
       themes: fd.getAll('theme'),
       description: f.description.value.trim(),
       criteres: lines(f.criteres.value),
@@ -1215,7 +1223,7 @@ async function viewEdit(id) {
     field('Nom', f.nom),
     h('div', { class: 'field' }, h('span', { class: 'flabel' }, 'Agrès'), radios('agres', AGRES_ORDER.map((k) => [k, AGRES[k].label]), el.agres)),
     h('div', { class: 'field' }, h('span', { class: 'flabel' }, 'Thèmes'), themeBox),
-    h('div', { class: 'field' }, h('span', { class: 'flabel' }, 'Difficulté'), radios('niveau', [1, 2, 3, 4, 5].map((n) => [n, [h('span', { class: 'st' }, stars(n)), NIVEAUX[n]]]), el.niveau)),
+    h('div', { class: 'field' }, h('span', { class: 'flabel' }, 'Difficulté'), radios('niveau', [1, 2, 3].map((n) => [n, [dots(n), NIVEAUX[n]]]), diff(el.niveau))),
     field('Description', f.description),
     field('Ce que je dois réussir (critères)', f.criteres, perLine),
     field('Mes étapes pour y arriver (progression)', f.progression, perLine),

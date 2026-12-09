@@ -105,7 +105,7 @@ Plus besoin d'aller sur GitHub : ce dossier est relié à ton dépôt `FouFighte
 - Échauffements : 10 exercices de départ (course, gammes, articulations, jeu du chat), rangés en 4 thèmes
   (Cardio, Articulations, Gammes, Jeux). Ajoutés une seule fois ; tu peux les modifier ou en créer d'autres.
 - Page d'un agrès : bouton « ◀ Agrès », une **barre de recherche** (seulement dans cet agrès, la liste se filtre
-  pendant qu'on tape), les filtres de difficulté en étoiles, puis une rangée de **thèmes** à faire défiler.
+  pendant qu'on tape), les filtres de difficulté (3 pastilles : verte facile, orange moyen, rouge difficile), puis une rangée de **thèmes** à faire défiler.
 - Thèmes : à gérer dans l'espace entraîneur (« 🏷️ Thèmes ») ; chaque fiche coche ses thèmes dans « ✏️ Modifier ».
   En mode entraîneur, « Sans thème » liste les exercices pas encore rangés.
 - Difficulté de chaque exercice : de ★ (très facile) à ★★★★★ (très difficile).
@@ -124,7 +124,7 @@ Coche au fur et à mesure et note ce qui ne va pas.
 **Installation et hors ligne**
 - [ ] Installer l'app (section 3), l'ouvrir une fois depuis l'icône avec le wifi.
 - [ ] Passer en **mode avion**. Fermer l'app (balayer vers le haut dans le sélecteur d'apps), la rouvrir : la bibliothèque s'affiche, « ✈️ Hors ligne » apparaît en bas de l'accueil.
-- [ ] En mode avion : filtres Sol / Poutre / Barres / Saut, filtres de difficulté (étoiles), recherche « equilibre » (sans accent) trouve « Planche (équilibre…) ».
+- [ ] En mode avion : filtres Sol / Poutre / Barres / Saut, filtres de difficulté (pastilles verte, orange, rouge), recherche « equilibre » (sans accent) trouve « Planche (équilibre…) ».
 
 **Vidéo**
 - [ ] Wifi ou non : « Entraîneur » > code > ouvrir « Roulade avant » > ✏️ Modifier > « Ajouter depuis Photos ou Fichiers » > choisir une vidéo de 30 s. La taille et la durée s'affichent, avec une miniature.
