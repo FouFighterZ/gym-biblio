@@ -686,7 +686,11 @@ function morphEnd(m) {
   const grow = ov.animate([box(m.r, m.rad), box(r2, m.to === 'hero' ? 0 : 30)],
     { duration: 420, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'forwards' });
   grow.finished
-    .then(() => { target.style.visibility = ''; return ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }).finished; })
+    .then(() => {
+      target.style.visibility = '';
+      // Arrivée sur l'agrès : la gymnaste du bandeau fait brièvement son mouvement.
+      if (m.to === 'hero') target.querySelector('.lill')?.classList.add('bouge');
+      return ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }).finished; })
     .catch(() => {})
     .finally(() => { target.style.visibility = ''; ov.remove(); });
 }
@@ -875,7 +879,7 @@ async function viewList(agres, query) {
     : h('h2', null, h('span', null, `Recherche : « ${query} »`));
   return h('section', { class: `list agres-${agres || 'tous'}` },
     h('div', { class: 'lbar' + (agres ? ' hero' : ''), 'data-agres': agres || null },
-      agres ? h('img', { class: 'lill', src: `img/agres/${agres}.png`, alt: '' }) : null,
+      agres ? h('span', { class: 'lill' }, h('img', { src: `img/agres/anim/${agres}-a.png`, alt: '' }), h('img', { class: 'g', src: `img/agres/anim/${agres}-g.png`, alt: '' })) : null,
       h('a', { class: 'bigback', href: '#/' }, '◀ Agrès'), title, search),
     h('div', { class: 'band', style: 'padding-top:4px' },
       h('div', { class: 'chips', role: 'group', 'aria-label': 'Difficulté', style: `--n:${chips.length}` }, chips),
