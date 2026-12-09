@@ -13,7 +13,7 @@ import * as db from './db.js';
 import { createPlayer } from './player.js';
 import { buildTar, readTar } from './tar.js';
 import { kindOf, typeOf, extOf, fmtBytes, analyze, newId, lumaOf, isDark } from './media.js';
-import { ICONS } from './icons.js';
+import { ICONS, UI } from './icons.js';
 import { figureSVG } from './figures.js';
 
 // ---------- Constantes ----------------------------------------------
@@ -704,10 +704,17 @@ async function needCoach(target) {
       render();
     } else location.hash = '#/';
   });
-  return h('p', { class: 'loading' }, '🔒');
+  return h('p', { class: 'loading' }, ui('lock'));
 }
 
 // Pictogramme d'un agrès (dessin fixe défini dans icons.js).
+// Petite icône de l'interface (à la place des émojis).
+function ui(k) {
+  const s = h('span', { class: 'ui' });
+  s.innerHTML = UI[k] || '';
+  return s;
+}
+
 function icon(k, cls = 'badge') {
   const s = h('span', { class: cls });
   s.innerHTML = ICONS[k] || '';
@@ -842,6 +849,14 @@ async function viewList(agres, query) {
   const grid = h('div', { class: 'grid' });
   const empty = h('div', { class: 'empty', hidden: true });
 
+  // Deux façons de voir : les cartes, ou le « parcours » du plus facile au plus difficile.
+  const vueBtns = agres ? [['cartes', 'Cartes'], ['parcours', 'Parcours']].map(([k, label]) => {
+    const b = h('button', { type: 'button', class: 'vue', onclick: () => { state.vue = k; localStorage.setItem('gm-vue', k); update(); } }, label);
+    b.dataset.k = k;
+    return b;
+  }) : [];
+  if (!state.vue) state.vue = localStorage.getItem('gm-vue') === 'parcours' ? 'parcours' : 'cartes';
+
   function update() {
     for (const b of chips) {
       const on = Number(b.dataset.n) === state.niveau;
@@ -856,7 +871,11 @@ async function viewList(agres, query) {
       b.querySelector('.tcount').textContent = base.filter((el) => matchTheme(el, b.dataset.key)).length;
     }
     const list = base.filter((el) => matchTheme(el, state.theme));
-    grid.replaceChildren(...list.map((el, i) => { const c = card(el); c.style.setProperty('--i', Math.min(i, 12)); return c; }));
+    const asPath = agres && state.vue === 'parcours';
+    for (const b of vueBtns) { const on = (b.dataset.k === 'parcours') === asPath; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }
+    grid.className = asPath ? 'pathwrap' : 'grid';
+    if (asPath) grid.replaceChildren(...(list.length ? [parcours(list)] : []));
+    else grid.replaceChildren(...list.map((el, i) => { const c = card(el); c.style.setProperty('--i', Math.min(i, 12)); return c; }));
     empty.hidden = list.length > 0;
     empty.textContent = !all.length
       ? (agres ? 'Pas encore de mouvement ici.' : 'Aucun mouvement trouvé. Touche « Agrès » pour revenir.')
@@ -884,7 +903,41 @@ async function viewList(agres, query) {
     h('div', { class: 'band', style: 'padding-top:4px' },
       h('div', { class: 'chips', role: 'group', 'aria-label': 'Difficulté', style: `--n:${chips.length}` }, chips),
       themeBtns.length ? h('div', { class: 'themes', role: 'group', 'aria-label': 'Thèmes' }, themeBtns) : null,
+      vueBtns.length ? h('div', { class: 'vues', role: 'group', 'aria-label': 'Affichage' }, vueBtns) : null,
       grid, empty));
+}
+
+// Parcours : les mouvements en pierres de couleur, du plus facile au plus difficile,
+// reliées par un chemin qui serpente. Un drapeau marque le début de chaque niveau.
+function parcours(list) {
+  const items = [...list].sort((a, b) => diff(a.niveau) - diff(b.niveau)); // tri stable : l'ordre habituel reste dans chaque niveau
+  const STEP = 172, FLAG = 80, R = 58;
+  const kids = [];
+  const pts = [];
+  let y = 10, lvl = 0;
+  items.forEach((el, i) => {
+    const d = diff(el.niveau);
+    if (d !== lvl) {
+      lvl = d;
+      kids.push(h('div', { class: `pflag n${d}`, style: `top:${y}px` }, dots(d), NIVEAUX[d]));
+      y += FLAG;
+    }
+    const x = 50 + 27 * Math.sin(i * 1.15);
+    pts.push([x, y + R]);
+    kids.push(h('a', { class: `stone n${d}`, href: `#/el/${encodeURIComponent(el.id)}`, style: `left:${x.toFixed(1)}%;top:${y}px;--i:${Math.min(i, 12)}` },
+      h('span', { class: 'disc' }, fig(el)), h('b', null, el.nom)));
+    y += STEP;
+  });
+  // Le chemin passe par le centre de chaque pierre (courbes douces).
+  let d = `M${pts[0][0]} ${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) {
+    const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+    const m = (y1 - y0) / 2;
+    d += `C${x0} ${y0 + m} ${x1} ${y1 - m} ${x1} ${y1}`;
+  }
+  const svg = h('span', { class: 'proad', 'aria-hidden': 'true' });
+  svg.innerHTML = `<svg viewBox="0 0 100 ${y}" preserveAspectRatio="none"><path d="${d}" class="pr1"/><path d="${d}" class="pr2"/></svg>`;
+  return h('div', { class: 'path', style: `height:${y}px` }, svg, ...kids);
 }
 
 // Petite pluie de confettis (1,5 s) quand tous les critères sont cochés.
@@ -937,7 +990,7 @@ async function viewElement(id) {
   let mediaBox;
   if (medias.length) {
     for (const [i, m] of medias.entries()) {
-      const b = h('button', { type: 'button', 'aria-label': `Média ${i + 1}`, onclick: () => show(i) }, m.kind === 'video' ? '🎬' : '🖼️');
+      const b = h('button', { type: 'button', 'aria-label': `Média ${i + 1}`, onclick: () => show(i) }, ui(m.kind === 'video' ? 'film' : 'image'));
       db.get('thumbs', m.id).then((t) => {
         if (t) b.replaceChildren(h('img', { src: objURL(t.blob), alt: '' }), m.kind === 'video' ? h('span', { class: 'play' }, '▶') : null);
       });
@@ -946,12 +999,14 @@ async function viewElement(id) {
     show(0);
     mediaBox = h('div', { class: 'media' }, viewer, medias.length > 1 ? strip : null);
   } else {
-    mediaBox = h('div', { class: 'media' }, h('div', { class: 'nomedia' }, h('div', null, fig(el),
-      h('p', null, 'La photo ou la vidéo de ce mouvement', h('br'), 'sera ajoutée par ton entraîneur.'))));
+    // Pas encore de vidéo : le dessin du mouvement en grand, sur une « scène » éclairée.
+    mediaBox = h('div', { class: 'media' }, h('div', { class: 'nomedia' },
+      h('div', { class: 'stage' }, fig(el)),
+      h('p', { class: 'soon' }, ui('film'), 'Vidéo bientôt ajoutée par ton entraîneur')));
   }
 
   // --- « Ce que je dois réussir » : l'élève coche lui-même (rien n'est enregistré)
-  const bravo = h('p', { class: 'bravo', hidden: true, role: 'status' }, '🎉 Bravo, tous les critères sont réussis !');
+  const bravo = h('p', { class: 'bravo', hidden: true, role: 'status' }, ui('star'), 'Bravo, tous les critères sont réussis !');
   const crit = h('ul', { class: 'crit' }, (el.criteres || []).map((c) => h('li', null,
     h('button', { type: 'button', 'aria-pressed': 'false', onclick: (e) => {
       const b = e.currentTarget;
@@ -971,11 +1026,11 @@ async function viewElement(id) {
   const gymneo = gl.length || state.coach ? h('section', { class: 'box bgym' },
     h('h3', null, h('span', { class: 'n' }, '▶'), 'Vidéos Gymneo'),
     navigator.onLine
-      ? h('p', { class: 'hint gwarn' }, '🌐 Ouvre la formation sur Gymneo : il faut internet et un compte Gymneo.')
-      : h('p', { class: 'hint gwarn off' }, '✈️ Pas d\'internet en ce moment : ces vidéos ne s\'ouvriront pas.'),
+      ? h('p', { class: 'hint gwarn' }, ui('globe'), 'Ouvre la formation sur Gymneo : il faut internet et un compte Gymneo.')
+      : h('p', { class: 'hint gwarn off' }, ui('offline'), 'Pas d\'internet en ce moment : ces vidéos ne s\'ouvriront pas.'),
     h('div', { class: 'glinks' }, gl.length
       ? gl.map((l) => h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.titre || 'Voir sur Gymneo'))
-      : h('p', { class: 'none' }, 'Pas encore de vidéo Gymneo. Ajoute un lien avec « ✏️ Modifier ».'))) : null;
+      : h('p', { class: 'none' }, 'Pas encore de vidéo Gymneo. Ajoute un lien avec « Modifier ».'))) : null;
 
   // Encadré avec sa pastille d'icône (couleur propre à chaque encadré).
   const box = (cls, n, title, ...content) => h('section', { class: 'box ' + cls }, h('h3', null, n ? h('span', { class: 'n' }, n) : null, title), ...content);
@@ -989,7 +1044,7 @@ async function viewElement(id) {
       h('div', { class: 'stop' },
         h('a', { class: 'bigback', href: ag ? `#/a/${el.agres}` : '#/' }, '◀ ' + (ag ? ag.label : 'Retour')),
         state.coach
-          ? h('a', { class: 'hbtn', href: `#/edit/${encodeURIComponent(el.id)}` }, '✏️ Modifier')
+          ? h('a', { class: 'hbtn', href: `#/edit/${encodeURIComponent(el.id)}` }, ui('pencil'), 'Modifier')
           : h('button', { class: 'hbtn', type: 'button', onclick: onCoachButton }, 'Entraîneur')),
       h('div', { class: 'stitle' },
         ag ? h('span', { class: 'sag' }, icon(el.agres, 'ico'), ag.long) : null,
@@ -1006,7 +1061,7 @@ async function viewElement(id) {
           h('ol', { class: 'prog' }, el.progression.map((p) => h('li', null, p)))) : null,
         el.erreurs?.length ? box('berr', '!', 'Attention aux erreurs',
           h('ul', { class: 'err' }, el.erreurs.map((p) => h('li', null, p)))) : null,
-        el.securite ? box('safe', '🛡', 'Sécurité', h('p', { style: 'margin:0' }, el.securite)) : null)));
+        el.securite ? box('safe', ui('shield'), 'Sécurité', h('p', { style: 'margin:0' }, el.securite)) : null)));
 }
 
 // Photo en plein écran ; on touche pour fermer.
@@ -1120,8 +1175,8 @@ async function viewCoach() {
       est ? h('p', null, `Utilisé : ${fmtBytes(est.usage)} — Disponible pour l'app : ${fmtBytes(est.quota - est.usage)}`) : h('p', null, 'Espace : information non disponible.'),
       est ? h('div', { class: 'meter' }, h('span', { style: `width:${pct.toFixed(1)}%` })) : null,
       h('p', null, persisted
-        ? '✅ Stockage permanent accordé : l\'iPad ne doit pas effacer les données de lui-même.'
-        : '⚠️ Stockage permanent pas encore accordé. Installe l\'app sur l\'écran d\'accueil, puis touche le bouton ci-dessous.'),
+        ? [ui('ok'), 'Stockage permanent accordé : l\'iPad ne doit pas effacer les données de lui-même.']
+        : [ui('warn'), 'Stockage permanent pas encore accordé. Installe l\'app sur l\'écran d\'accueil, puis touche le bouton ci-dessous.']),
       persisted ? null : h('button', { class: 'btn', type: 'button', onclick: async () => {
         const ok = await navigator.storage?.persist?.();
         toast(ok ? 'Stockage permanent accordé ✔' : 'Refusé pour l\'instant (normal dans Safari : installe l\'app d\'abord).');
@@ -1136,7 +1191,7 @@ async function viewCoach() {
   const url = h('input', { type: 'url', placeholder: 'https://…', 'aria-label': 'Adresse du lien', autocapitalize: 'off' });
   const linkList = h('ul', { class: 'links' }, links.length ? links.map((l) =>
     h('li', null,
-      h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, '🌐 ', l.titre),
+      h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, ui('globe'), l.titre),
       h('button', { class: 'btn small danger', type: 'button', onclick: async () => {
         if (!confirm(`Supprimer le lien « ${l.titre} » ?`)) return;
         await db.del('links', l.id);
@@ -1146,33 +1201,33 @@ async function viewCoach() {
   // --- Sauvegarde / restauration
   const backupStatus = h('p', { class: 'muted' });
   const saveBtn = h('button', { class: 'btn primary', type: 'button', hidden: !state.backupFile, onclick: () => shareBackup() },
-    state.backupFile ? `💾 Enregistrer le fichier (${fmtBytes(state.backupFile.size)})` : '');
+    state.backupFile ? [ui('save'), `Enregistrer le fichier (${fmtBytes(state.backupFile.size)})`] : '');
   const restoreInput = h('input', { type: 'file', class: 'hiddenfile', onchange: (e) => restoreBackup(e.target.files[0], backupStatus) });
 
   return h('div', { class: 'coach' },
     h('div', { class: 'el-head' },
       h('a', { class: 'btn back', href: '#/' }, '← Bibliothèque'),
       h('h1', null, 'Espace entraîneur'),
-      h('button', { class: 'btn', type: 'button', onclick: lockCoach }, '🔒 Quitter')),
+      h('button', { class: 'btn', type: 'button', onclick: lockCoach }, ui('lock'), 'Quitter')),
 
     h('section', { class: 'panel' },
       h('h2', null, 'Éléments'),
-      h('p', null, 'Pour modifier une fiche, ouvre-la depuis la bibliothèque et touche « ✏️ Modifier ».'),
+      h('p', null, 'Pour modifier une fiche, ouvre-la depuis la bibliothèque et touche « Modifier ».'),
       h('a', { class: 'btn primary', href: '#/edit/new' }, '＋ Nouvel élément')),
 
     h('section', { class: 'panel' },
-      h('h2', null, '💾 Sauvegarde'),
+      h('h2', null, ui('save'), 'Sauvegarde'),
       h('p', null, 'Fais une sauvegarde après chaque ajout de vidéos. Enregistre-la dans « Fichiers » (iCloud Drive ou « Sur mon iPad »). ',
         'Si l\'iPad est réinitialisé ou si les données sont effacées, c\'est la seule façon de tout récupérer.'),
       h('div', { class: 'row' },
         h('button', { class: 'btn', type: 'button', onclick: () => prepareBackup(backupStatus, saveBtn) }, '1. Préparer la sauvegarde'),
         saveBtn),
       h('div', { class: 'row' },
-        h('label', { class: 'btn' }, '♻️ Restaurer une sauvegarde…', restoreInput)),
+        h('label', { class: 'btn' }, ui('restore'), 'Restaurer une sauvegarde…', restoreInput)),
       backupStatus),
 
     h('section', { class: 'panel' },
-      h('h2', null, '🌐 Ressources entraîneur'),
+      h('h2', null, ui('globe'), 'Ressources entraîneur'),
       h('p', { class: 'warn' }, navigator.onLine
         ? 'Ces liens ouvrent des sites web : ils demandent une connexion internet.'
         : '✈️ Pas de connexion en ce moment : ces liens ne s\'ouvriront pas.'),
@@ -1188,11 +1243,11 @@ async function viewCoach() {
     themeManager(),
 
     h('section', { class: 'panel' },
-      h('h2', null, '📦 Stockage sur l\'iPad'),
+      h('h2', null, ui('box'), 'Stockage sur l\'iPad'),
       storageInfo),
 
     h('section', { class: 'panel' },
-      h('h2', null, '🔑 Code entraîneur'),
+      h('h2', null, ui('key'), 'Code entraîneur'),
       h('button', { class: 'btn', type: 'button', onclick: () => choosePin('Nouveau code (4 à 6 chiffres)') }, 'Changer le code')));
 }
 
@@ -1211,7 +1266,7 @@ function themeManager() {
       draw();
     };
     box.replaceChildren(
-      h('h2', null, '🏷️ Thèmes'),
+      h('h2', null, ui('tag'), 'Thèmes'),
       h('div', { class: 'seg' }, AGRES_ORDER.map((k) =>
         h('button', { class: `btn small ${k === themeAgresChoice ? 'primary' : ''}`, type: 'button', onclick: () => { themeAgresChoice = k; draw(); } }, AGRES[k].label))),
       h('ul', { class: 'links' }, list.length ? list.map((t, i) => h('li', null,
@@ -1226,7 +1281,7 @@ function themeManager() {
             const els = (await db.getAll('elements')).filter((el) => el.agres === themeAgresChoice && (el.themes || []).includes(t));
             for (const el of els) await db.updateElementFields(el.id, { themes: el.themes.filter((x) => x !== t) });
             draw();
-          } }, '🗑')))) : h('li', { class: 'muted' }, 'Aucun thème : tous les exercices de cet agrès s\'affichent ensemble.')),
+          } }, ui('trash'))))) : h('li', { class: 'muted' }, 'Aucun thème : tous les exercices de cet agrès s\'affichent ensemble.')),
       h('form', { class: 'row', onsubmit: async (e) => {
         e.preventDefault();
         const name = input.value.trim();
@@ -1235,7 +1290,7 @@ function themeManager() {
         await saveThemes();
         draw();
       } }, input, h('button', { class: 'btn', type: 'submit' }, 'Ajouter')),
-      h('p', { class: 'muted' }, 'Pour ranger un exercice dans un thème : ouvre sa fiche, « ✏️ Modifier », coche le ou les thèmes.'));
+      h('p', { class: 'muted' }, 'Pour ranger un exercice dans un thème : ouvre sa fiche, « Modifier », coche le ou les thèmes.'));
   }
   draw();
   return box;
@@ -1340,7 +1395,7 @@ async function viewEdit(id) {
         await db.deleteElement(await db.get('elements', el.id));
         toast('Élément supprimé');
         location.hash = '#/';
-      } }, '🗑 Supprimer l\'élément')));
+      } }, ui('trash'), 'Supprimer l\'élément')));
 
   return h('div', { class: 'edit' },
     h('div', { class: 'el-head' },
@@ -1349,7 +1404,7 @@ async function viewEdit(id) {
     h('div', { class: 'edit-layout' },
       h('section', { class: 'panel' }, form),
       isNew
-        ? h('section', { class: 'panel' }, h('h2', null, '🎬 Vidéos et photos'), h('p', { class: 'muted' }, 'Crée d\'abord la fiche, puis tu pourras ajouter des médias.'))
+        ? h('section', { class: 'panel' }, h('h2', null, ui('film'), 'Vidéos et photos'), h('p', { class: 'muted' }, 'Crée d\'abord la fiche, puis tu pourras ajouter des médias.'))
         : await mediaEditor(el.id)));
 }
 
@@ -1370,7 +1425,7 @@ async function mediaEditor(elementId) {
 
     const total = medias.reduce((s, m) => s + (m.size || 0), 0);
     const list = h('ul', { class: 'medialist' }, medias.map((m, i) => {
-      const th = h('div', { class: 'mthumb' }, m.kind === 'video' ? '🎬' : '🖼️');
+      const th = h('div', { class: 'mthumb' }, ui(m.kind === 'video' ? 'film' : 'image'));
       db.get('thumbs', m.id).then((t) => { if (t) th.replaceChildren(h('img', { src: objURL(t.blob), alt: '' })); });
       const move = async (dir) => {
         const ids = [...el.media];
@@ -1394,11 +1449,11 @@ async function mediaEditor(elementId) {
             if (!confirm('Supprimer ce média ?')) return;
             await db.removeMedia(el.id, m.id);
             draw();
-          } }, '🗑')));
+          } }, ui('trash'))));
     }));
 
     box.replaceChildren(
-      h('h2', null, '🎬 Vidéos et photos'),
+      h('h2', null, ui('film'), 'Vidéos et photos'),
       h('p', { class: 'muted' }, medias.length ? `${medias.length} média(s), ${fmtBytes(total)} au total. Le premier sert de miniature.` : 'Aucun média pour l\'instant.'),
       list,
       h('label', { class: 'btn primary' }, '＋ Ajouter depuis Photos ou Fichiers', input),
@@ -1471,7 +1526,7 @@ async function prepareBackup(status, saveBtn) {
   state.backupFile = new File([tar], `gym-masterclass-${date}.tar`, { type: 'application/x-tar' });
   status.textContent = `Sauvegarde prête : ${elements.length} éléments, ${media.length} médias, ${fmtBytes(state.backupFile.size)}. Touche « Enregistrer le fichier ».`;
   saveBtn.hidden = false;
-  saveBtn.textContent = `💾 2. Enregistrer le fichier (${fmtBytes(state.backupFile.size)})`;
+  saveBtn.replaceChildren(ui('save'), `2. Enregistrer le fichier (${fmtBytes(state.backupFile.size)})`);
 }
 
 // Étape 2 : ouvrir le menu "Partager" de l'iPad -> "Enregistrer dans Fichiers".
@@ -1568,7 +1623,7 @@ async function restoreBackup(file, status) {
     fixDarkThumbs();
   } catch (err) {
     console.error(err);
-    status.textContent = '❌ ' + (err?.name === 'QuotaExceededError' ? 'Plus assez de place sur l\'iPad.' : err.message);
+    status.textContent = 'Erreur : ' + (err?.name === 'QuotaExceededError' ? 'Plus assez de place sur l\'iPad.' : err.message);
   }
 }
 
