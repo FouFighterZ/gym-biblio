@@ -6,7 +6,7 @@
 // c'est ce qui dit à l'iPad de télécharger la nouvelle version.
 // =====================================================================
 
-const VERSION = '2026-12-09-1938';
+const VERSION = '2026-12-09-1950';
 const CACHE = 'gymbiblio-' + VERSION;
 
 // Liste complète des fichiers de l'app (chemins relatifs au dossier de l'app).
@@ -31,11 +31,20 @@ const FILES = [
   'data/poutre.json',
   'data/echauffement.json',
   'data/gymneo.json',
+  'data/niveaux.json',
   'fonts/Outfit.woff2',
   'fonts/Inter.woff2',
   'icons/icon-180.png',
   'icons/icon-192.png',
   'icons/icon-512.png',
+  'img/agres/sol.png',
+  'img/agres/barres.png',
+  'img/agres/poutre.png',
+  'img/agres/saut.png',
+  'img/agres/trampo.png',
+  'img/agres/echauffement.png',
+  'img/agres/prepa.png',
+  'img/agres/souplesse.png',
 ];
 
 // Installation : on télécharge et on range tous les fichiers, en allant les chercher

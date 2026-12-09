@@ -89,45 +89,72 @@ a { color: inherit; }
 }
 .badge svg { width: 76%; height: 76%; }
 
-/* ---------- Accueil : titre, recherche, grandes tuiles ---------- */
-.top { display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center; justify-content: space-between; padding-bottom: 12px; padding-top: max(clamp(16px, 3vw, 36px), env(safe-area-inset-top)); }
-.top h1 { font-size: clamp(30px, 5vw, 48px); font-weight: 800; }
-.search { flex: 0 1 300px; min-height: 48px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); padding: 0 18px; font-size: 16px; }
+/* ---------- Accueil : logo, titre, recherche, grandes tuiles ---------- */
+/* Dégradé d'une couleur d'agrès : plus clair en haut à gauche, plus foncé en bas à droite. */
+.tile, .lbar.hero, .thumb, .shead, .nomedia {
+  background: linear-gradient(145deg, color-mix(in srgb, var(--c) 78%, #fff) 0%, var(--c) 45%, color-mix(in srgb, var(--c) 72%, #140c3a) 100%);
+}
+.top { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; padding-bottom: 12px; padding-top: max(clamp(16px, 3vw, 36px), env(safe-area-inset-top)); }
+.top .logo { width: clamp(48px, 6vw, 62px); height: auto; aspect-ratio: 1; border-radius: 16px; box-shadow: 0 6px 16px rgba(30, 60, 140, .3); flex: none; }
+.top .ttl { display: flex; flex-direction: column; flex: 1 1 auto; }
+.top .ttl small { font-size: 14px; font-weight: 700; color: var(--soft); letter-spacing: .08em; text-transform: uppercase; }
+.top h1 { font-size: clamp(30px, 5vw, 44px); font-weight: 800; }
+.search { flex: 0 1 300px; min-height: 52px; border-radius: 999px; border: 2px solid var(--line); background: var(--card); padding: 0 20px; font-size: 16px; box-shadow: 0 4px 14px rgba(40, 20, 90, .06); }
 /* Les tuiles remplissent l'écran (hauteur réglée par app.js). */
 /* Deux groupes : « Les agrès » (5 tuiles) et « Se préparer » (3 tuiles).
    Paysage : une ligne par groupe. Portrait : 2 tuiles par ligne. */
 .tiles { --gap: clamp(10px, 1.6vw, 18px); display: flex; flex-direction: column; gap: clamp(10px, 2vh, 20px); min-height: 440px; padding-top: 0; }
 .tgroup { flex: 1 1 0; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
-.tg-agres { flex-grow: 1.15; }
-.tgtitle { font-size: clamp(17px, 2.4vh, 22px); font-weight: 800; color: var(--soft); text-transform: uppercase; letter-spacing: .06em; }
+.tg-agres { flex-grow: 1.4; }
+.tgtitle { font-size: clamp(15px, 2.2vh, 19px); font-weight: 800; color: var(--soft); text-transform: uppercase; letter-spacing: .08em; }
 .trow { flex: 1; display: flex; flex-wrap: wrap; justify-content: center; align-content: stretch; gap: var(--gap); min-height: 0; }
 .tile {
-  flex: 1 1 0;
-  border: 0; border-radius: 28px; background: var(--c); color: #fff; text-decoration: none; overflow: hidden;
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(6px, 1.5vh, 14px);
-  padding: 10px; text-align: center; box-shadow: 0 10px 24px rgba(40, 20, 90, .18); transition: transform .12s;
+  flex: 1 1 0; position: relative; isolation: isolate;
+  border-radius: 30px; color: #fff; text-decoration: none; overflow: hidden;
+  display: flex; flex-direction: column; padding: clamp(12px, 2vh, 20px) 16px 16px;
+  box-shadow: 0 14px 28px -8px rgba(40, 20, 90, .35); transition: transform .12s;
 }
+/* Deux ronds clairs en décor */
+.tile::before, .tile::after { content: ""; position: absolute; z-index: -1; border-radius: 50%; background: rgba(255, 255, 255, .16); }
+.tile::before { width: 75%; aspect-ratio: 1; right: -25%; top: -25%; }
+.tile::after { width: 40%; aspect-ratio: 1; left: -14%; bottom: -18%; background: rgba(255, 255, 255, .09); }
 .tile:active { transform: scale(.97); }
-.tile .badge { width: clamp(56px, min(10vh, 11vw), 140px); }
-.tile b { font-family: Outfit, system-ui, sans-serif; font-size: clamp(20px, min(3.8vh, 2.8vw), 38px); line-height: 1.05; }
-.tile small { font-size: clamp(15px, 2.2vh, 19px); opacity: .9; }
-/* Portrait : 2 par ligne, donc 5 lignes ; pictogrammes et textes un peu plus petits pour tenir. */
+/* La gymnaste et son agrès (dessin blanc transparent) */
+.tile .ill { position: absolute; z-index: -1; left: 7%; top: 9%; width: 86%; height: 56%; object-fit: contain; object-position: center bottom; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, .18)); pointer-events: none; }
+.tile .tt { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; margin-top: auto; }
+.tile b { font-family: Outfit, system-ui, sans-serif; font-size: clamp(22px, min(3.8vh, 2.8vw), 36px); line-height: 1.02; text-shadow: 0 2px 8px rgba(0, 0, 0, .18); }
+.tile small { font-size: 14px; font-weight: 700; background: rgba(255, 255, 255, .24); padding: 4px 11px; border-radius: 999px; }
+/* « Se préparer » : tuiles larges, le dessin à droite et le texte en bas à gauche. */
+.tg-autres .tile .ill { left: auto; right: 5%; top: 14%; width: 52%; height: 74%; object-position: right bottom; }
+.tg-autres .tile .tt { max-width: 50%; }
+/* Portrait : tuiles larges et basses, le dessin passe à droite pour toutes. */
 @media (orientation: portrait), (max-width: 700px) {
-  .tile { flex: 0 0 calc((100% - var(--gap)) / 2); min-height: 0; gap: clamp(4px, 1vh, 10px); }
+  .tile .ill, .tg-autres .tile .ill { left: auto; right: 4%; top: 8%; width: 58%; height: 84%; object-position: right bottom; }
+  .tile .tt { max-width: 46%; }
+}
+.tg-autres .tile b { font-size: clamp(19px, min(3.2vh, 2.3vw), 30px); }
+/* Portrait : 2 par ligne, donc 5 lignes ; textes un peu plus petits pour tenir. */
+@media (orientation: portrait), (max-width: 700px) {
+  .tile { flex: 0 0 calc((100% - var(--gap)) / 2); min-height: 0; }
   .tg-agres { flex-grow: 3; }
   .tg-autres { flex-grow: 2; }
-  .tile .badge { width: clamp(44px, min(6.5vh, 15vw), 130px); }
-  .tile b { font-size: clamp(18px, min(2.8vh, 5.5vw), 36px); }
-  .tile small { font-size: clamp(14px, 1.6vh, 17px); }
+  .tile b { font-size: clamp(20px, min(2.8vh, 5.5vw), 34px); }
 }
-@media (max-width: 600px) { .tile { min-height: 150px; } }
+@media (max-width: 600px) { .tile { min-height: 170px; } }
 
 /* ---------- Liste d'un agrès ---------- */
 .lbar {
   position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 14px;
   padding: max(12px, env(safe-area-inset-top)) max(4vw, 14px) 12px; background: var(--c); color: #fff;
 }
-.lbar h2 { font-size: clamp(26px, 4.5vw, 42px); flex: 1; display: flex; align-items: center; gap: 12px; }
+/* Page d'un agrès : grand bandeau en dégradé avec la gymnaste en filigrane ;
+   la barre des difficultés vient se poser sur son bord. */
+.lbar.hero { position: relative; z-index: 0; overflow: hidden; align-items: flex-start; padding-bottom: 64px; min-height: 210px; }
+.lbar.hero .lill { position: absolute; z-index: -1; right: max(30%, 300px); bottom: 0; height: 92%; max-width: 50%; object-fit: contain; object-position: bottom; opacity: .45; pointer-events: none; }
+.lbar.hero .ltitle { order: 4; flex: 1 1 100%; }
+.lbar.hero .lsearch { margin-left: auto; }
+.ltitle small { display: block; font-weight: 600; font-size: 16px; opacity: .9; margin: 2px 0 0 56px; }
+.lbar h2 { font-size: clamp(30px, 5vw, 52px); flex: 1; display: flex; align-items: center; gap: 12px; }
 .lbar h2 svg { width: 44px; height: 44px; flex: none; }
 /* Recherche dans la page d'un agrès (à droite du titre ; dessous sur un écran étroit) */
 .lbar { flex-wrap: wrap; }
@@ -141,9 +168,11 @@ a { color: inherit; }
 .bigback:active { transform: scale(.97); }
 
 /* Filtres de difficulté : étoiles + mot */
-.chips { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 10px; margin: 16px 0 4px; }
+/* Les difficultés : une barre blanche arrondie, posée sur le bas du bandeau de l'agrès. */
+.chips { display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 6px; margin: 16px 0 4px; padding: 6px; border-radius: 30px; background: var(--card); box-shadow: 0 10px 24px rgba(40, 20, 90, .14); }
+.lbar.hero + .band .chips { position: relative; z-index: 1; margin-top: -48px; }
 .chip {
-  min-height: 54px; padding: 4px 6px; border-radius: 16px; border: 2px solid var(--line); background: var(--card);
+  min-height: 54px; padding: 4px 6px; border-radius: 24px; border: 0; background: transparent;
   font-weight: 700; font-family: Outfit, system-ui, sans-serif; font-size: clamp(15px, 2vw, 19px); text-align: center; line-height: 1.1;
   display: flex; flex-direction: column; align-items: center; justify-content: center;
 }
@@ -169,24 +198,28 @@ a { color: inherit; }
   border-radius: 22px; overflow: hidden; box-shadow: var(--shadow); transition: transform .15s;
 }
 .card:active { transform: scale(.98); }
-.thumb { height: 140px; background: var(--c); position: relative; display: grid; place-items: center; overflow: hidden; }
+.thumb { height: 140px; position: relative; display: grid; place-items: center; overflow: hidden; }
 .thumb > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .thumb .badge { width: 104px; }
 /* Dessin du mouvement : remplit la vignette, en blanc sur la couleur de l'agrès. */
 .thumb .fig { position: absolute; inset: 22px 6px 4px; color: #fff; }
 .thumb .fig svg, .nomedia .fig svg { width: 100%; height: 100%; display: block; }
 .tag { position: absolute; left: 12px; top: 12px; background: rgba(255, 255, 255, .92); color: #1d1638; font-weight: 700; font-size: 13px; border-radius: 999px; padding: 3px 10px; }
-/* Difficulté : 3 pastilles verte, orange, rouge, allumées jusqu'au niveau. */
-:root { --vert: #2fb344; --orange: #f59f00; --rouge: #e03131; }
-.dots { display: inline-flex; gap: 4px; align-items: center; vertical-align: middle; }
-.dots i { width: 14px; height: 14px; border-radius: 50%; background: color-mix(in srgb, currentColor 22%, transparent); }
-.dots i.on:nth-child(1) { background: var(--vert); }
-.dots i.on:nth-child(2) { background: var(--orange); }
-.dots i.on:nth-child(3) { background: var(--rouge); }
+/* Difficulté : 5 pastilles, de la verte (très facile) à la rouge (très difficile),
+   allumées jusqu'au niveau. */
+:root { --n1: #2fb344; --n2: #94d82d; --n3: #fcc419; --n4: #fd7e14; --n5: #e03131; }
+.dots { display: inline-flex; gap: 3px; align-items: center; vertical-align: middle; }
+.dots i { width: 12px; height: 12px; border-radius: 50%; background: color-mix(in srgb, currentColor 20%, transparent); }
+.dots i.on:nth-child(1) { background: var(--n1); }
+.dots i.on:nth-child(2) { background: var(--n2); }
+.dots i.on:nth-child(3) { background: var(--n3); }
+.dots i.on:nth-child(4) { background: var(--n4); }
+.dots i.on:nth-child(5) { background: var(--n5); }
 /* Sur la vignette : petite pastille blanche autour, pour bien se voir sur la couleur de l'agrès. */
-.lvl { position: absolute; right: 10px; top: 10px; gap: 5px; padding: 5px 7px; border-radius: 999px; background: rgba(255, 255, 255, .92); color: #1d1638; box-shadow: 0 1px 4px rgba(0, 0, 0, .2); }
-.lvl i { width: 13px; height: 13px; }
+.lvl { position: absolute; right: 10px; top: 10px; gap: 3px; padding: 5px 7px; border-radius: 999px; background: rgba(255, 255, 255, .92); color: #1d1638; box-shadow: 0 1px 4px rgba(0, 0, 0, .2); }
+.lvl i { width: 11px; height: 11px; }
 .chip .dots { margin-bottom: 3px; }
+.chip .dots i { width: 10px; height: 10px; }
 .chip.on .dots i:not(.on) { background: rgba(255, 255, 255, .35); }
 .chip.on .dots i.on { box-shadow: 0 0 0 2px #fff; }
 .gy { position: absolute; left: 12px; bottom: 10px; background: #fff; color: #1d1638; font-weight: 800; font-size: 13px; border-radius: 999px; padding: 4px 10px; }
@@ -216,7 +249,7 @@ body.coach::before {
 /* ---------- Fiche d'un élément ---------- */
 .shead {
   position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 12px;
-  padding: max(12px, env(safe-area-inset-top)) max(4vw, 14px) 12px; background: var(--c); color: #fff;
+  padding: max(12px, env(safe-area-inset-top)) max(4vw, 14px) 12px; color: #fff;
 }
 .shead h2 { font-size: clamp(24px, 4vw, 36px); flex: 1; }
 .shead .sdiff { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 999px; background: #fff; color: #1d1638; font-weight: 700; font-size: 15px; white-space: nowrap; }
@@ -229,7 +262,7 @@ body.coach::before {
 .media { background: var(--card); border-radius: 22px; overflow: hidden; }
 .viewer { background: #000; }
 .viewer .photo { display: block; width: 100%; max-height: 70vh; object-fit: contain; cursor: zoom-in; }
-.nomedia { aspect-ratio: 4 / 3; background: var(--c); color: #fff; display: grid; place-items: center; text-align: center; padding: 24px; }
+.nomedia { aspect-ratio: 4 / 3; color: #fff; display: grid; place-items: center; text-align: center; padding: 24px; }
 .nomedia .badge { width: 150px; margin: 0 auto; }
 .nomedia .fig { display: block; width: min(100%, 520px); aspect-ratio: 200 / 125; margin: 0 auto; color: #fff; }
 .nomedia .fig + p { font-size: 14px; opacity: .8; }

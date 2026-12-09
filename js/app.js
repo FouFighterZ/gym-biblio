@@ -36,15 +36,14 @@ const HOME_GROUPS = [
   { key: 'agres', title: 'Les agrès', items: ['sol', 'barres', 'poutre', 'saut', 'trampo'] },
   { key: 'autres', title: 'Se préparer', items: ['echauffement', 'prepa', 'souplesse'] },
 ];
-// Difficulté montrée par 3 pastilles : verte (facile), orange (moyen), rouge (difficile).
-// Les fiches gardent leur ancien niveau de 1 à 5 : 1 = facile, 2 = moyen, 3 à 5 = difficile.
-const NIVEAUX = { 1: 'Facile', 2: 'Moyen', 3: 'Difficile' };
-const diff = (n) => Math.max(1, Math.min(3, Number(n) || 1));
-// Les 3 pastilles, allumées jusqu'au niveau (1 = verte seule, 3 = les trois).
+// Difficulté de 1 à 5, montrée par 5 pastilles de couleur, de la verte (très facile)
+// à la rouge (très difficile), allumées jusqu'au niveau.
+const NIVEAUX = { 1: 'Très facile', 2: 'Facile', 3: 'Moyen', 4: 'Difficile', 5: 'Très difficile' };
+const diff = (n) => Math.max(1, Math.min(5, Number(n) || 1));
 function dots(n, cls = 'dots') {
   const d = diff(n);
   return h('span', { class: `${cls} d${d}`, role: 'img', 'aria-label': 'Difficulté : ' + NIVEAUX[d] },
-    [1, 2, 3].map((i) => h('i', { class: i <= d ? 'on' : '' })));
+    [1, 2, 3, 4, 5].map((i) => h('i', { class: i <= d ? 'on' : '' })));
 }
 
 // Thèmes proposés au départ (modifiables dans l'espace entraîneur).
@@ -274,6 +273,24 @@ async function mergeRondade(force = false) {
 
 const lines = (s) => s.split('\n').map((x) => x.trim()).filter(Boolean);
 
+// Une seule fois : nouvelles difficultés (de 1 à 5) pour les mouvements de départ
+// (data/niveaux.json : id -> [ancien niveau, nouveau]). Une fiche dont l'entraîneur
+// a déjà changé le niveau n'est pas touchée.
+async function applyNiveaux(force = false) {
+  if (!force && await db.getSetting('migr-niveaux5')) return;
+  try {
+    const map = await (await fetch('data/niveaux.json')).json();
+    const all = await db.getAll('elements');
+    const changed = all.filter((el) => map[el.id] && el.niveau === map[el.id][0]);
+    if (changed.length) {
+      await db.write(['elements'], (t) => {
+        for (const el of changed) t.objectStore('elements').put({ ...el, niveau: map[el.id][1] });
+      });
+    }
+    await db.setSetting('migr-niveaux5', true);
+  } catch (err) { console.warn('niveaux', err); }
+}
+
 // ---------- Démarrage -----------------------------------------------
 
 async function init() {
@@ -295,6 +312,7 @@ async function init() {
   await migrateThemesGymneo();
   await addGymneoLinks();
   await mergeRondade();
+  await applyNiveaux();
 
   // Demande à l'iPad de ne jamais effacer nos données (accordé surtout si l'app est installée).
   try { await navigator.storage?.persist?.(); } catch { /* pas grave */ }
@@ -706,14 +724,20 @@ async function viewHome() {
     },
   });
   return h('div', { class: 'home' },
-    h('header', { class: 'band top' }, h('h1', null, 'Choisis ton agrès'), search),
+    h('header', { class: 'band top' },
+      h('img', { class: 'logo', src: 'icons/icon-192.png', alt: '' }),
+      h('div', { class: 'ttl' }, h('small', null, 'Gym Masterclass'), h('h1', null, 'Choisis ton agrès')),
+      search),
     h('nav', { class: 'band tiles', id: 'tiles', 'aria-label': 'Agrès' }, HOME_GROUPS.map((g) =>
       h('section', { class: `tgroup tg-${g.key}` },
         h('h2', { class: 'tgtitle' }, g.title),
         h('div', { class: 'trow' }, g.items.map((k) => {
           const n = count(k);
+          // Grande tuile en dégradé : la gymnaste sur son agrès (img/agres/), le nom et le nombre.
           return h('a', { class: `tile agres-${k}`, href: `#/a/${k}` },
-            icon(k), h('b', null, AGRES[k].label), h('small', null, `${n} ${g.key === 'agres' ? 'mouvement' : 'exercice'}${n > 1 ? 's' : ''}`));
+            h('img', { class: 'ill', src: `img/agres/${k}.png`, alt: '' }),
+            h('span', { class: 'tt' }, h('b', null, AGRES[k].label),
+              h('small', null, `${n} ${g.key === 'agres' ? 'mouvement' : 'exercice'}${n > 1 ? 's' : ''}`)));
         }))))));
 }
 
@@ -742,7 +766,7 @@ async function viewList(agres, query) {
   const card = cardMaker(!agres);
 
   // Boutons de difficulté : « Tous », puis seulement les niveaux présents dans cet agrès.
-  const levels = [0, ...[1, 2, 3].filter((n) => all.some((el) => diff(el.niveau) === n))];
+  const levels = [0, ...[1, 2, 3, 4, 5].filter((n) => all.some((el) => diff(el.niveau) === n))];
   if (!levels.includes(state.niveau)) state.niveau = 0;
   const chips = levels.map((n) => {
     const b = h('button', { class: 'chip', type: 'button', onclick: () => { state.niveau = n; update(); } },
@@ -798,10 +822,13 @@ async function viewList(agres, query) {
     onkeydown: (e) => { if (e.key === 'Enter') e.target.blur(); },
   }) : null;
   const title = agres
-    ? h('h2', null, icon(agres, 'ico'), h('span', null, AGRES[agres].long))
+    ? h('div', { class: 'ltitle' }, h('h2', null, icon(agres, 'ico'), h('span', null, AGRES[agres].long)),
+      h('small', null, `${all.length} ${HOME_GROUPS[0].items.includes(agres) ? 'mouvement' : 'exercice'}${all.length > 1 ? 's' : ''}`))
     : h('h2', null, h('span', null, `Recherche : « ${query} »`));
   return h('section', { class: `list agres-${agres || 'tous'}` },
-    h('div', { class: 'lbar' }, h('a', { class: 'bigback', href: '#/' }, '◀ Agrès'), title, search),
+    h('div', { class: 'lbar' + (agres ? ' hero' : '') },
+      agres ? h('img', { class: 'lill', src: `img/agres/${agres}.png`, alt: '' }) : null,
+      h('a', { class: 'bigback', href: '#/' }, '◀ Agrès'), title, search),
     h('div', { class: 'band', style: 'padding-top:4px' },
       h('div', { class: 'chips', role: 'group', 'aria-label': 'Difficulté', style: `--n:${chips.length}` }, chips),
       themeBtns.length ? h('div', { class: 'themes', role: 'group', 'aria-label': 'Thèmes' }, themeBtns) : null,
@@ -1194,8 +1221,7 @@ async function viewEdit(id) {
     const fields = {
       nom: f.nom.value.trim(),
       agres: fd.get('agres'),
-      // Même pastille qu'avant : on garde l'ancien niveau (de 1 à 5).
-      niveau: diff(el.niveau) === Number(fd.get('niveau')) ? el.niveau : Number(fd.get('niveau')),
+      niveau: Number(fd.get('niveau')),
       themes: fd.getAll('theme'),
       description: f.description.value.trim(),
       criteres: lines(f.criteres.value),
@@ -1223,7 +1249,7 @@ async function viewEdit(id) {
     field('Nom', f.nom),
     h('div', { class: 'field' }, h('span', { class: 'flabel' }, 'Agrès'), radios('agres', AGRES_ORDER.map((k) => [k, AGRES[k].label]), el.agres)),
     h('div', { class: 'field' }, h('span', { class: 'flabel' }, 'Thèmes'), themeBox),
-    h('div', { class: 'field' }, h('span', { class: 'flabel' }, 'Difficulté'), radios('niveau', [1, 2, 3].map((n) => [n, [dots(n), NIVEAUX[n]]]), diff(el.niveau))),
+    h('div', { class: 'field' }, h('span', { class: 'flabel' }, 'Difficulté'), radios('niveau', [1, 2, 3, 4, 5].map((n) => [n, [dots(n), NIVEAUX[n]]]), diff(el.niveau))),
     field('Description', f.description),
     field('Ce que je dois réussir (critères)', f.criteres, perLine),
     field('Mes étapes pour y arriver (progression)', f.progression, perLine),
@@ -1457,6 +1483,7 @@ async function restoreBackup(file, status) {
     await migrateThemesGymneo(true); // une ancienne sauvegarde : on range comme sur Gymneo
     await addGymneoLinks(); // une ancienne sauvegarde n'a pas encore les liens Gymneo
     await mergeRondade(true); // une ancienne sauvegarde a encore les deux fiches Rondade
+    await applyNiveaux(true); // et peut-être les anciennes difficultés
     status.textContent = '';
     toast('Sauvegarde restaurée ✔', 4000);
     render();
