@@ -637,14 +637,21 @@ async function render() {
   }
   if (token !== renderToken) return; // un autre écran a été demandé entre-temps
   const main = document.getElementById('main');
-  // Fiche, espace entraîneur et modification : sans le bas de page ; les écrans
-  // de l'entraîneur gardent une marge (la fiche, elle, va d'un bord à l'autre).
-  main.className = kind === 'page' && parts[0] !== 'el' ? 'page' : '';
-  document.body.classList.toggle('no-foot', kind === 'page');
-  main.replaceChildren(view);
+  const swap = () => {
+    // Fiche, espace entraîneur et modification : sans le bas de page ; les écrans
+    // de l'entraîneur gardent une marge (la fiche, elle, va d'un bord à l'autre).
+    main.className = kind === 'page' && parts[0] !== 'el' ? 'page' : '';
+    document.body.classList.toggle('no-foot', kind === 'page');
+    main.replaceChildren(view);
+    window.scrollTo(0, 0);
+    if (kind === 'home') fitTiles();
+  };
+  // Passage d'un écran à l'autre en fondu court ; la tuile touchée s'agrandit en bandeau
+  // de l'agrès (et l'inverse au retour). Sans animation si l'iPad demande moins de mouvements.
+  if (document.startViewTransition && main.firstElementChild && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    await document.startViewTransition(swap).updateCallbackDone.catch(() => {});
+  } else swap();
   oldUrls.forEach((u) => URL.revokeObjectURL(u));
-  window.scrollTo(0, 0);
-  if (kind === 'home') fitTiles();
 }
 
 // Écran protégé demandé sans être entraîneur : on demande le code.
@@ -723,7 +730,10 @@ async function viewHome() {
       location.hash = '#/r/' + encodeURIComponent(q);
     },
   });
-  return h('div', { class: 'home' },
+  // Les tuiles arrivent en petite vague, seulement à la première ouverture de l'app.
+  const intro = !state.introDone;
+  state.introDone = true;
+  return h('div', { class: 'home' + (intro ? ' intro' : '') },
     h('header', { class: 'band top' },
       h('img', { class: 'logo', src: 'icons/icon-192.png', alt: '' }),
       h('div', { class: 'ttl' }, h('small', null, 'Gym Masterclass'), h('h1', null, 'Choisis ton agrès')),
@@ -731,10 +741,17 @@ async function viewHome() {
     h('nav', { class: 'band tiles', id: 'tiles', 'aria-label': 'Agrès' }, HOME_GROUPS.map((g) =>
       h('section', { class: `tgroup tg-${g.key}` },
         h('h2', { class: 'tgtitle' }, g.title),
-        h('div', { class: 'trow' }, g.items.map((k) => {
+        h('div', { class: 'trow' }, g.items.map((k, j) => {
+          const i = (g.key === 'agres' ? 0 : 5) + j;
           const n = count(k);
           // Grande tuile en dégradé : la gymnaste sur son agrès (img/agres/), le nom et le nombre.
-          return h('a', { class: `tile agres-${k}`, href: `#/a/${k}` },
+          return h('a', {
+            class: `tile agres-${k}`, href: `#/a/${k}`, style: `--i:${i}` + (state.listKey === k ? ';view-transition-name:agres-hero' : ''),
+            onclick: (e) => {
+              document.querySelectorAll('.tile').forEach((t) => { t.style.viewTransitionName = ''; });
+              e.currentTarget.style.viewTransitionName = 'agres-hero';
+            },
+          },
             h('img', { class: 'ill', src: `img/agres/${k}.png`, alt: '' }),
             h('span', { class: 'tt' }, h('b', null, AGRES[k].label),
               h('small', null, `${n} ${g.key === 'agres' ? 'mouvement' : 'exercice'}${n > 1 ? 's' : ''}`)));
@@ -804,7 +821,7 @@ async function viewList(agres, query) {
       b.querySelector('.tcount').textContent = base.filter((el) => matchTheme(el, b.dataset.key)).length;
     }
     const list = base.filter((el) => matchTheme(el, state.theme));
-    grid.replaceChildren(...list.map(card));
+    grid.replaceChildren(...list.map((el, i) => { const c = card(el); c.style.setProperty('--i', Math.min(i, 12)); return c; }));
     empty.hidden = list.length > 0;
     empty.textContent = !all.length
       ? (agres ? 'Pas encore de mouvement ici.' : 'Aucun mouvement trouvé. Touche « Agrès » pour revenir.')
@@ -826,13 +843,29 @@ async function viewList(agres, query) {
       h('small', null, `${all.length} ${HOME_GROUPS[0].items.includes(agres) ? 'mouvement' : 'exercice'}${all.length > 1 ? 's' : ''}`))
     : h('h2', null, h('span', null, `Recherche : « ${query} »`));
   return h('section', { class: `list agres-${agres || 'tous'}` },
-    h('div', { class: 'lbar' + (agres ? ' hero' : '') },
+    h('div', { class: 'lbar' + (agres ? ' hero' : ''), style: agres ? 'view-transition-name:agres-hero' : null },
       agres ? h('img', { class: 'lill', src: `img/agres/${agres}.png`, alt: '' }) : null,
       h('a', { class: 'bigback', href: '#/' }, '◀ Agrès'), title, search),
     h('div', { class: 'band', style: 'padding-top:4px' },
       h('div', { class: 'chips', role: 'group', 'aria-label': 'Difficulté', style: `--n:${chips.length}` }, chips),
       themeBtns.length ? h('div', { class: 'themes', role: 'group', 'aria-label': 'Thèmes' }, themeBtns) : null,
       grid, empty));
+}
+
+// Petite pluie de confettis (1,5 s) quand tous les critères sont cochés.
+function confetti(from) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const r = from.getBoundingClientRect();
+  const cols = ['#2fb344', '#fcc419', '#fd7e14', '#e2467e', '#7c4dff', '#2f7bf0', '#0fa3a3'];
+  const box = h('div', { class: 'confetti', 'aria-hidden': 'true' });
+  for (let i = 0; i < 36; i++) {
+    const a = (Math.random() - .5) * Math.PI * 1.1 - Math.PI / 2; // vers le haut, en éventail
+    const v = 160 + Math.random() * 200;
+    box.append(h('i', { style: `left:${r.left + r.width * (.2 + Math.random() * .6)}px;top:${r.top + 10}px;background:${cols[i % cols.length]};`
+      + `--x:${Math.cos(a) * v}px;--y:${Math.sin(a) * v}px;--r:${Math.round(Math.random() * 720 - 360)}deg;animation-delay:${Math.random() * 80}ms` }));
+  }
+  document.body.append(box);
+  setTimeout(() => box.remove(), 1700);
 }
 
 // ===================================================================
@@ -894,7 +927,7 @@ async function viewElement(id) {
       const btns = [...crit.querySelectorAll('button')];
       const all = btns.every((x) => x.classList.contains('ok'));
       bravo.hidden = !all;
-      if (all) { bravo.classList.remove('pop'); void bravo.offsetWidth; bravo.classList.add('pop'); }
+      if (all) { bravo.classList.remove('pop'); void bravo.offsetWidth; bravo.classList.add('pop'); confetti(bravo); }
     } }, h('span', { class: 'tick' }), h('span', null, c)))));
 
   // --- Encadré « Vidéos Gymneo » (en haut à droite). Visible par tous s'il y a des liens ;
