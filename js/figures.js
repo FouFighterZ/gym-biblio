@@ -156,14 +156,38 @@ function moveJ(J, dx, dy) {
   return { hip: m(J.hip), neck: m(J.neck), head: m(J.head), aN: J.aN.map(m), aF: J.aF.map(m), lN: J.lN.map(m), lF: J.lF.map(m) };
 }
 
+// Silhouette pleine, dans le style du logo : membres qui s'affinent (cuisses -> chevilles
+// fines -> pieds pointés), taille marquée, tête avec une queue de cheval.
+const ang = (a, b) => Math.atan2(b[0] - a[0], -(b[1] - a[1])) * 180 / Math.PI;
+const P = (p) => `${f1(p[0])} ${f1(p[1])}`;
+// Segment effilé : largeur wa au départ, wb à l'arrivée, bouts arrondis.
+function taper(a, b, wa, wb) {
+  const g = ang(a, b);
+  const l = (p, w, s) => step(p, g + 90 * s, w / 2);
+  const dot = (p, w) => `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(w / 2)}"/>`;
+  return `<path d="M${P(l(a, wa, 1))}L${P(l(b, wb, 1))}L${P(l(b, wb, -1))}L${P(l(a, wa, -1))}Z"/>` + dot(a, wa) + dot(b, wb);
+}
 function drawFigure(J) {
-  const seg = (a, b, w) => `<line x1="${f1(a[0])}" y1="${f1(a[1])}" x2="${f1(b[0])}" y2="${f1(b[1])}" stroke-width="${w}"/>`;
-  const arm = (a) => seg(a[0], a[1], W.ua) + seg(a[1], a[2], W.fa);
-  const leg = (l) => seg(l[0], l[1], W.th) + seg(l[1], l[2], W.sh) + seg(l[2], l[3], W.ft);
-  return `<g stroke="currentColor" stroke-linecap="round" fill="none">`
-    + `<g opacity=".55">${arm(J.aF)}${leg(J.lF)}</g>`
-    + seg(J.hip, J.neck, W.t) + leg(J.lN) + arm(J.aN) + `</g>`
-    + `<circle cx="${f1(J.head[0])}" cy="${f1(J.head[1])}" r="${L.head}" fill="currentColor"/>`;
+  const arm = (a) => taper(a[0], a[1], 4.6, 3.3) + taper(a[1], a[2], 3.3, 2.3) + `<circle cx="${f1(a[2][0])}" cy="${f1(a[2][1])}" r="1.6"/>`;
+  const leg = (l) => taper(l[0], l[1], 9.5, 5.6) + taper(l[1], l[2], 5.6, 3.1) + taper(l[2], l[3], 3.1, 1.3);
+  // Buste : hanches larges, taille fine, poitrine, épaules.
+  const g = ang(J.hip, J.neck);
+  const at = (f, w, s) => step(step(J.hip, g, L.t * f), g + 90 * s, w / 2);
+  const front = [[0, 10], [0.42, 6.6], [0.74, 8.8], [1, 6.4]].map(([f, w]) => at(f, w, 1));
+  const back = [[1, 6.4], [0.7, 7.2], [0.42, 6.4], [0, 10]].map(([f, w]) => at(f, w, -1));
+  const torso = `<path d="M${P(front[0])}Q${P(front[1])} ${P(front[2])}T${P(front[3])}L${P(back[0])}Q${P(back[1])} ${P(back[2])}T${P(back[3])}Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>`;
+  const neck = taper(J.neck, step(J.neck, ang(J.neck, J.head), L.neck + 1.5), 3.4, 3);
+  // Tête et queue de cheval (vers l'arrière de la tête).
+  const hg = ang(J.neck, J.head);
+  const base = step(J.head, hg - 70, 4.4);
+  const c1 = step(base, hg - 130, 6.5);
+  const tip = step(base, hg - 168, 12.5);
+  const hair = `<path d="M${P(base)}Q${P(c1)} ${P(tip)}" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" fill="none"/>`
+    + `<path d="M${P(base)}Q${P(step(base, hg - 120, 3.5))} ${P(step(base, hg - 140, 5.5))}" stroke="currentColor" stroke-width="4.4" stroke-linecap="round" fill="none"/>`;
+  const head = `<ellipse cx="${f1(J.head[0])}" cy="${f1(J.head[1])}" rx="5.4" ry="6" transform="rotate(${f1(hg)} ${f1(J.head[0])} ${f1(J.head[1])})"/>`;
+  return `<g fill="currentColor">`
+    + `<g opacity=".5">${arm(J.aF)}${leg(J.lF)}</g>`
+    + leg(J.lN) + torso + neck + hair + head + arm(J.aN) + `</g>`;
 }
 
 // ---------- Flèches de rotation et badge de tour --------------------
