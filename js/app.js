@@ -646,12 +646,49 @@ async function render() {
     window.scrollTo(0, 0);
     if (kind === 'home') fitTiles();
   };
-  // Passage d'un écran à l'autre en fondu court ; la tuile touchée s'agrandit en bandeau
-  // de l'agrès (et l'inverse au retour). Sans animation si l'iPad demande moins de mouvements.
-  if (document.startViewTransition && main.firstElementChild && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    await document.startViewTransition(swap).updateCallbackDone.catch(() => {});
-  } else swap();
+  // La tuile touchée s'agrandit et devient le bandeau de l'agrès (et l'inverse au retour).
+  const m = morphStart(parts, kind);
+  swap();
+  if (m) morphEnd(m);
   oldUrls.forEach((u) => URL.revokeObjectURL(u));
+}
+
+// ---------- Transition « tuile -> bandeau » --------------------------
+// Avant de changer d'écran, on note où est la tuile (ou le bandeau) ; après, un bloc
+// de la couleur de l'agrès glisse et s'agrandit jusqu'à sa nouvelle place, puis s'efface.
+const calm = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+function morphStart(parts, kind) {
+  if (calm()) return null;
+  if (parts[0] === 'a' && AGRES[parts[1]]) {
+    const t = document.querySelector('.home .tile.agres-' + parts[1]);
+    return t ? { k: parts[1], r: t.getBoundingClientRect(), rad: 30, to: 'hero' } : null;
+  }
+  const hero = document.querySelector('.lbar.hero');
+  if (kind === 'home' && hero) {
+    const r = hero.getBoundingClientRect();
+    return r.bottom > 60 ? { k: hero.dataset.agres, r, rad: 0, to: 'tile' } : null;
+  }
+  return null;
+}
+function morphEnd(m) {
+  const target = m.to === 'hero' ? document.querySelector('.lbar.hero') : document.querySelector('.home .tile.agres-' + m.k);
+  if (!target) return;
+  const r2 = target.getBoundingClientRect();
+  const box = (r, rad) => ({ left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px', borderRadius: rad + 'px' });
+  // Le bloc porte aussi la gymnaste : elle grandit avec lui et s'éclaircit vers le filigrane du bandeau.
+  const pic = h('img', { src: `img/agres/${m.k}.png`, alt: '' });
+  const ov = h('div', { class: `morph agres-${m.k}`, 'aria-hidden': 'true' }, pic);
+  const op = m.to === 'hero' ? [1, .45] : [.45, 1];
+  pic.animate([{ opacity: op[0] }, { opacity: op[1] }], { duration: 420, fill: 'forwards' });
+  Object.assign(ov.style, box(m.r, m.rad));
+  document.body.append(ov);
+  target.style.visibility = 'hidden';
+  const grow = ov.animate([box(m.r, m.rad), box(r2, m.to === 'hero' ? 0 : 30)],
+    { duration: 420, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'forwards' });
+  grow.finished
+    .then(() => { target.style.visibility = ''; return ov.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }).finished; })
+    .catch(() => {})
+    .finally(() => { target.style.visibility = ''; ov.remove(); });
 }
 
 // Écran protégé demandé sans être entraîneur : on demande le code.
@@ -745,13 +782,7 @@ async function viewHome() {
           const i = (g.key === 'agres' ? 0 : 5) + j;
           const n = count(k);
           // Grande tuile en dégradé : la gymnaste sur son agrès (img/agres/), le nom et le nombre.
-          return h('a', {
-            class: `tile agres-${k}`, href: `#/a/${k}`, style: `--i:${i}` + (state.listKey === k ? ';view-transition-name:agres-hero' : ''),
-            onclick: (e) => {
-              document.querySelectorAll('.tile').forEach((t) => { t.style.viewTransitionName = ''; });
-              e.currentTarget.style.viewTransitionName = 'agres-hero';
-            },
-          },
+          return h('a', { class: `tile agres-${k}`, href: `#/a/${k}`, style: `--i:${i}` },
             h('img', { class: 'ill', src: `img/agres/${k}.png`, alt: '' }),
             h('span', { class: 'tt' }, h('b', null, AGRES[k].label),
               h('small', null, `${n} ${g.key === 'agres' ? 'mouvement' : 'exercice'}${n > 1 ? 's' : ''}`)));
@@ -843,7 +874,7 @@ async function viewList(agres, query) {
       h('small', null, `${all.length} ${HOME_GROUPS[0].items.includes(agres) ? 'mouvement' : 'exercice'}${all.length > 1 ? 's' : ''}`))
     : h('h2', null, h('span', null, `Recherche : « ${query} »`));
   return h('section', { class: `list agres-${agres || 'tous'}` },
-    h('div', { class: 'lbar' + (agres ? ' hero' : ''), style: agres ? 'view-transition-name:agres-hero' : null },
+    h('div', { class: 'lbar' + (agres ? ' hero' : ''), 'data-agres': agres || null },
       agres ? h('img', { class: 'lill', src: `img/agres/${agres}.png`, alt: '' }) : null,
       h('a', { class: 'bigback', href: '#/' }, '◀ Agrès'), title, search),
     h('div', { class: 'band', style: 'padding-top:4px' },

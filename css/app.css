@@ -78,10 +78,13 @@ a { color: inherit; }
 /* Toucher : la tuile ou la carte s'enfonce puis rebondit. */
 .tile, .card { transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); }
 .tile:active, .card:active { transform: scale(.96); transition-duration: .08s; }
-/* Changement d'écran : fondu court ; la tuile devient le bandeau de l'agrès. */
-::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
-::view-transition-group(agres-hero) { animation-duration: .4s; animation-timing-function: cubic-bezier(.2, .8, .2, 1); }
-::view-transition-old(agres-hero), ::view-transition-new(agres-hero) { animation-duration: .3s; height: 100%; object-fit: cover; }
+/* Changement d'écran : le nouvel écran apparaît en fondu court. */
+@keyframes fadein { from { opacity: 0; } }
+#main > * { animation: fadein .22s ease both; }
+/* Bloc de couleur qui fait le passage tuile <-> bandeau (posé par app.js). */
+.morph { position: fixed; z-index: 60; pointer-events: none; box-shadow: 0 14px 28px -8px rgba(40, 20, 90, .35); }
+.morph { overflow: hidden; }
+.morph img { position: absolute; left: 8%; top: 9%; width: 84%; height: 56%; object-fit: contain; object-position: center bottom; }
 /* Confettis du « Bravo » */
 .confetti { position: fixed; inset: 0; pointer-events: none; z-index: 70; overflow: hidden; }
 .confetti i { position: absolute; width: 9px; height: 14px; border-radius: 2px; animation: conf 1.5s cubic-bezier(.15, .6, .35, 1) both; }
@@ -112,7 +115,7 @@ a { color: inherit; }
 
 /* ---------- Accueil : logo, titre, recherche, grandes tuiles ---------- */
 /* Dégradé d'une couleur d'agrès : plus clair en haut à gauche, plus foncé en bas à droite. */
-.tile, .lbar.hero, .thumb, .shead, .nomedia {
+.tile, .lbar.hero, .thumb, .shead, .nomedia, .morph {
   background: linear-gradient(145deg, color-mix(in srgb, var(--c) 78%, #fff) 0%, var(--c) 45%, color-mix(in srgb, var(--c) 72%, #140c3a) 100%);
 }
 .top { display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; padding-bottom: 12px; padding-top: max(clamp(16px, 3vw, 36px), env(safe-area-inset-top)); }
