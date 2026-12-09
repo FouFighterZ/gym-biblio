@@ -964,7 +964,7 @@ async function viewElement(id) {
   // --- Encadré « Vidéos Gymneo » (en haut à droite). Visible par tous s'il y a des liens ;
   // l'entraîneur le voit aussi vide, pour penser à en ajouter.
   const gl = (el.liensGymneo || []).filter((l) => /^https:\/\//.test(l.url || ''));
-  const gymneo = gl.length || state.coach ? h('section', { class: 'box' },
+  const gymneo = gl.length || state.coach ? h('section', { class: 'box bgym' },
     h('h3', null, h('span', { class: 'n' }, '▶'), 'Vidéos Gymneo'),
     navigator.onLine
       ? h('p', { class: 'hint gwarn' }, '🌐 Ouvre la formation sur Gymneo : il faut internet et un compte Gymneo.')
@@ -973,28 +973,36 @@ async function viewElement(id) {
       ? gl.map((l) => h('a', { href: l.url, target: '_blank', rel: 'noopener noreferrer' }, l.titre || 'Voir sur Gymneo'))
       : h('p', { class: 'none' }, 'Pas encore de vidéo Gymneo. Ajoute un lien avec « ✏️ Modifier ».'))) : null;
 
+  // Encadré avec sa pastille d'icône (couleur propre à chaque encadré).
   const box = (cls, n, title, ...content) => h('section', { class: 'box ' + cls }, h('h3', null, n ? h('span', { class: 'n' }, n) : null, title), ...content);
 
+  // En-tête : grand bandeau en dégradé de l'agrès, la gymnaste en filigrane ;
+  // la vidéo et les encadrés viennent se poser sur son bord.
+  const ag = AGRES[el.agres];
   return h('div', { class: `element agres-${el.agres}` },
-    h('div', { class: 'shead' },
-      h('a', { class: 'bigback', href: AGRES[el.agres] ? `#/a/${el.agres}` : '#/' }, '◀ Retour'),
-      h('h2', null, el.nom),
-      h('span', { class: 'sdiff' }, dots(el.niveau), NIVEAUX[diff(el.niveau)]),
-      state.coach
-        ? h('a', { class: 'hbtn', href: `#/edit/${encodeURIComponent(el.id)}` }, '✏️ Modifier')
-        : h('button', { class: 'hbtn', type: 'button', onclick: onCoachButton }, 'Entraîneur')),
+    h('header', { class: 'shead' },
+      ag ? h('img', { class: 'sill', src: `img/agres/${el.agres}.png`, alt: '' }) : null,
+      h('div', { class: 'stop' },
+        h('a', { class: 'bigback', href: ag ? `#/a/${el.agres}` : '#/' }, '◀ ' + (ag ? ag.label : 'Retour')),
+        state.coach
+          ? h('a', { class: 'hbtn', href: `#/edit/${encodeURIComponent(el.id)}` }, '✏️ Modifier')
+          : h('button', { class: 'hbtn', type: 'button', onclick: onCoachButton }, 'Entraîneur')),
+      h('div', { class: 'stitle' },
+        ag ? h('span', { class: 'sag' }, icon(el.agres, 'ico'), ag.long) : null,
+        h('h2', null, el.nom),
+        h('span', { class: 'sdiff' }, dots(el.niveau), NIVEAUX[diff(el.niveau)]))),
     h('div', { class: 'sgrid' },
       h('div', null,
         mediaBox,
-        el.description ? h('p', { class: 'desc' }, el.description) : null),
+        el.description ? h('section', { class: 'box sdesc' }, h('p', { class: 'desc' }, el.description)) : null),
       h('div', null,
         gymneo,
-        el.criteres?.length ? box('', '✓', 'Ce que je dois réussir', crit, bravo) : null,
-        el.progression?.length ? box('', '↗', 'Mes étapes pour y arriver',
+        el.criteres?.length ? box('bcrit', '✓', 'Ce que je dois réussir', crit, bravo) : null,
+        el.progression?.length ? box('bprog', '↗', 'Mes étapes pour y arriver',
           h('ol', { class: 'prog' }, el.progression.map((p) => h('li', null, p)))) : null,
-        el.erreurs?.length ? box('', '!', 'Attention aux erreurs',
+        el.erreurs?.length ? box('berr', '!', 'Attention aux erreurs',
           h('ul', { class: 'err' }, el.erreurs.map((p) => h('li', null, p)))) : null,
-        el.securite ? box('safe', null, 'Sécurité', h('p', { style: 'margin:0' }, el.securite)) : null)));
+        el.securite ? box('safe', '🛡', 'Sécurité', h('p', { style: 'margin:0' }, el.securite)) : null)));
 }
 
 // Photo en plein écran ; on touche pour fermer.
