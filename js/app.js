@@ -291,6 +291,30 @@ async function applyNiveaux(force = false) {
   } catch (err) { console.warn('niveaux', err); }
 }
 
+// Complète les sections vides des fiches (data/sections.json : critères, étapes,
+// erreurs, sécurité, description simple). Ne remplit QUE ce qui est vide : ce que
+// l'entraîneur a écrit n'est jamais écrasé. La description « Nom officiel FIG… »
+// est remplacée par une phrase simple (le nom officiel reste affiché en petit).
+async function completeSections(force = false) {
+  if (!force && await db.getSetting('migr-sections')) return;
+  try {
+    const map = await (await fetch('data/sections.json')).json();
+    const all = await db.getAll('elements');
+    const changed = [];
+    for (const el of all) {
+      const s = map[el.id];
+      if (!s) continue;
+      const n = { ...el };
+      for (const k of ['criteres', 'progression', 'erreurs']) if (s[k] && !(el[k] || []).length) n[k] = s[k];
+      if (s.securite && !el.securite) n.securite = s.securite;
+      if (s.description && (!el.description || /^Nom officiel FIG/.test(el.description))) n.description = s.description;
+      if (JSON.stringify(n) !== JSON.stringify(el)) changed.push(n);
+    }
+    if (changed.length) await db.write(['elements'], (t) => { for (const el of changed) t.objectStore('elements').put(el); });
+    await db.setSetting('migr-sections', true);
+  } catch (err) { console.warn('sections', err); }
+}
+
 // ---------- Démarrage -----------------------------------------------
 
 async function init() {
@@ -313,6 +337,7 @@ async function init() {
   await addGymneoLinks();
   await mergeRondade();
   await applyNiveaux();
+  await completeSections();
 
   // Demande à l'iPad de ne jamais effacer nos données (accordé surtout si l'app est installée).
   try { await navigator.storage?.persist?.(); } catch { /* pas grave */ }
@@ -1054,7 +1079,8 @@ async function viewElement(id) {
     h('div', { class: 'sgrid' },
       h('div', null,
         mediaBox,
-        el.description ? h('section', { class: 'box sdesc' }, h('p', { class: 'desc' }, el.description)) : null,
+        el.description ? h('section', { class: 'box sdesc' }, h('p', { class: 'desc' }, el.description),
+          el.officiel && !/^Nom officiel FIG/.test(el.description) ? h('p', { class: 'offi' }, 'Nom officiel FIG : ' + el.officiel) : null) : null,
         proches.length ? box('bsim', ui('link'), 'Mouvements proches',
           h('div', { class: 'sims' }, proches.map((o) => h('a', { class: `sim agres-${o.agres}`, href: `#/el/${encodeURIComponent(o.id)}` },
             h('span', { class: 'sfig' }, fig(o)),
@@ -1112,7 +1138,9 @@ function mouvementsProches(el, tous, max = 8) {
   // Pas deux fois le même nom (ni celui de la fiche ouverte) au même agrès.
   const vus = new Set([el.agres + '|' + el.nom.toLowerCase()]);
   return res.filter(({ o }) => { const k = o.agres + '|' + o.nom.toLowerCase(); if (vus.has(k)) return false; vus.add(k); return true; })
-    .slice(0, max).map((r) => r.o);
+    .slice(0, max).map((r) => r.o)
+    // Affichage : les plus courants d'abord, puis du plus facile au plus difficile.
+    .sort((x, y) => Math.min(rang(x), 999) - Math.min(rang(y), 999) || diff(x.niveau) - diff(y.niveau) || x.nom.localeCompare(y.nom, 'fr'));
 }
 
 // Photo en plein écran ; on touche pour fermer.
@@ -1663,6 +1691,7 @@ async function restoreBackup(file, status) {
     }
     await saveThemes();
     await migrateThemesGymneo(true); // une ancienne sauvegarde : on range comme sur Gymneo
+    await completeSections(true); // une ancienne sauvegarde : on complète les sections vides
     await addGymneoLinks(); // une ancienne sauvegarde n'a pas encore les liens Gymneo
     await mergeRondade(true); // une ancienne sauvegarde a encore les deux fiches Rondade
     await applyNiveaux(true); // et peut-être les anciennes difficultés

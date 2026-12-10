@@ -553,3 +553,4 @@ body.fsopen { overflow: hidden; }
 .smeta .dots i { width: 8px; height: 8px; }
 .sag2 { font-size: 13px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: var(--card); color: var(--soft); }
 .sgo { flex: none; font-size: 26px; color: var(--soft); line-height: 1; }
+.sdesc .offi { margin: 10px 0 0; font-size: 14px; color: var(--soft); font-style: italic; }
