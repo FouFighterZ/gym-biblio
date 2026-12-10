@@ -965,6 +965,7 @@ async function viewElement(id) {
   if (!el) return h('div', { class: 'band' }, h('div', { class: 'empty' }, 'Cet élément n\'existe plus.'), h('p', null, h('a', { class: 'btn', href: '#/' }, '◀ Agrès')));
 
   const medias = (await Promise.all((el.media || []).map((m) => db.get('media', m)))).filter(Boolean);
+  const proches = mouvementsProches(el, await db.getAll('elements'));
 
   // --- Galerie : grande zone + bande de miniatures
   const viewer = h('div', { class: 'viewer' });
@@ -1053,7 +1054,14 @@ async function viewElement(id) {
     h('div', { class: 'sgrid' },
       h('div', null,
         mediaBox,
-        el.description ? h('section', { class: 'box sdesc' }, h('p', { class: 'desc' }, el.description)) : null),
+        el.description ? h('section', { class: 'box sdesc' }, h('p', { class: 'desc' }, el.description)) : null,
+        proches.length ? box('bsim', ui('link'), 'Mouvements proches',
+          h('div', { class: 'sims' }, proches.map((o) => h('a', { class: `sim agres-${o.agres}`, href: `#/el/${encodeURIComponent(o.id)}` },
+            h('span', { class: 'sfig' }, fig(o)),
+            h('span', { class: 'stxt' },
+              h('b', null, o.nom),
+              h('span', { class: 'smeta' }, dots(o.niveau), o.agres !== el.agres ? h('span', { class: 'sag2' }, AGRES[o.agres]?.label) : null)),
+            h('span', { class: 'sgo', 'aria-hidden': 'true' }, '›'))))) : null),
       h('div', null,
         gymneo,
         el.criteres?.length ? box('bcrit', '✓', 'Ce que je dois réussir', crit, bravo) : null,
@@ -1062,6 +1070,49 @@ async function viewElement(id) {
         el.erreurs?.length ? box('berr', '!', 'Attention aux erreurs',
           h('ul', { class: 'err' }, el.erreurs.map((p) => h('li', null, p)))) : null,
         el.securite ? box('safe', ui('shield'), 'Sécurité', h('p', { style: 'margin:0' }, el.securite)) : null)));
+}
+
+// ===================================================================
+// Mouvements proches : variantes d'un même mouvement, repérées d'après
+// le début du nom (« Roulade avant », « Roulade avant sur l'épaule »…).
+// Calculé à chaque ouverture : suit les noms modifiés par l'entraîneur.
+// ===================================================================
+const MOTS_VIDES = new Set(['de', 'du', 'des', 'la', 'le', 'les', 'l', 'a', 'au', 'aux', 'et', 'ou', 'en', 'sur', 'un', 'une', 'avec', 'd']);
+// Mots trop généraux pour suffire seuls (« Saut … », « Sortie … »).
+const MOTS_GENERAUX = new Set(['saut', 'sauts', 'sortie', 'entree', 'tour', 'tours', 'elan', 'chute', 'grand', 'marche', 'marches',
+  'montee', 'montees', 'position', 'equilibre', 'etirement', 'demi', 'jeu', 'course']);
+function motsCles(nom) {
+  const m = (nom || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+    .replace(/\([^)]*\)/g, ' ').replace(/[’']/g, ' ').replace(/[–—,.:;!?]/g, ' ').split(/\s+/).filter(Boolean);
+  const out = [];
+  for (let i = 0; i < m.length; i++) {
+    const w = m[i];
+    // « ½ tour », « 1/1 vrille » : les rotations ne font pas le mouvement.
+    if (/^[\d½¼¾/]+$/.test(w) || /^\d/.test(w)) { if (/^(tour|tours|vrille|vrilles)$/.test(m[i + 1] || '')) i++; continue; }
+    if (!MOTS_VIDES.has(w)) out.push(w);
+  }
+  return out;
+}
+function mouvementsProches(el, tous, max = 8) {
+  const a = motsCles(el.nom);
+  if (!a.length) return [];
+  const res = [];
+  for (const o of tous) {
+    if (o.id === el.id) continue;
+    const b = motsCles(o.nom);
+    let n = 0;
+    while (n < a.length && n < b.length && a[n] === b[n]) n++;
+    const meme = o.agres === el.agres;
+    // Autre agrès : seulement si le nom est vraiment le même mouvement.
+    const ok = meme ? n >= 2 || (n === 1 && !MOTS_GENERAUX.has(a[0]))
+      : n >= 2 || (n === a.length && n === b.length && !MOTS_GENERAUX.has(a[0]));
+    if (ok) res.push({ o, n, meme });
+  }
+  res.sort((x, y) => y.n - x.n || (y.meme - x.meme) || diff(x.o.niveau) - diff(y.o.niveau) || x.o.nom.localeCompare(y.o.nom, 'fr'));
+  // Pas deux fois le même nom (ni celui de la fiche ouverte) au même agrès.
+  const vus = new Set([el.agres + '|' + el.nom.toLowerCase()]);
+  return res.filter(({ o }) => { const k = o.agres + '|' + o.nom.toLowerCase(); if (vus.has(k)) return false; vus.add(k); return true; })
+    .slice(0, max).map((r) => r.o);
 }
 
 // Photo en plein écran ; on touche pour fermer.
