@@ -291,27 +291,30 @@ async function applyNiveaux(force = false) {
   } catch (err) { console.warn('niveaux', err); }
 }
 
-// Complète les sections vides des fiches (data/sections.json : critères, étapes,
-// erreurs, sécurité, description simple). Ne remplit QUE ce qui est vide : ce que
-// l'entraîneur a écrit n'est jamais écrasé. La description « Nom officiel FIG… »
-// est remplacée par une phrase simple (le nom officiel reste affiché en petit).
+// Complète les fiches (data/sections.json : critères, étapes, erreurs, sécurité,
+// description simple). Une section n'est remplacée que si elle est vide, ou encore
+// identique au premier texte fourni par l'app (data/sections-v1.json) : ce que
+// l'entraîneur a écrit n'est jamais écrasé.
 async function completeSections(force = false) {
-  if (!force && await db.getSetting('migr-sections')) return;
+  if (!force && await db.getSetting('migr-sections2')) return;
   try {
-    const map = await (await fetch('data/sections.json')).json();
-    const all = await db.getAll('elements');
+    const [map, v1] = await Promise.all(['data/sections.json', 'data/sections-v1.json'].map(async (f) => (await fetch(f)).json()));
     const changed = [];
-    for (const el of all) {
+    for (const el of await db.getAll('elements')) {
       const s = map[el.id];
       if (!s) continue;
+      const old = v1[el.id] || {};
       const n = { ...el };
-      for (const k of ['criteres', 'progression', 'erreurs']) if (s[k] && !(el[k] || []).length) n[k] = s[k];
-      if (s.securite && !el.securite) n.securite = s.securite;
-      if (s.description && (!el.description || /^Nom officiel FIG/.test(el.description))) n.description = s.description;
+      for (const k of ['description', 'criteres', 'progression', 'erreurs', 'securite']) {
+        if (!s[k]) continue;
+        const cur = el[k];
+        if (!cur?.length || JSON.stringify(cur) === JSON.stringify(old[k])
+          || (k === 'description' && /^Nom officiel FIG/.test(cur))) n[k] = s[k];
+      }
       if (JSON.stringify(n) !== JSON.stringify(el)) changed.push(n);
     }
     if (changed.length) await db.write(['elements'], (t) => { for (const el of changed) t.objectStore('elements').put(el); });
-    await db.setSetting('migr-sections', true);
+    await db.setSetting('migr-sections2', true);
   } catch (err) { console.warn('sections', err); }
 }
 

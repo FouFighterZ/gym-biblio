@@ -1,0 +1,4103 @@
+{
+"fig-barres-1-101": {
+"description": "Je me balance en avant sous la barre basse et je remonte à l'appui au-dessus de la barre, bras tendus.",
+"criteres": [
+"Je me balance jambes tendues et serrées",
+"Je ramène mes chevilles vers la barre au bon moment",
+"Je tire les bras tendus vers les cuisses",
+"Je finis à l'appui, corps gainé, bras tendus"
+],
+"progression": [
+"Pieds sur la barre, je ramène les chevilles à la barre",
+"Bascule avec un plan incliné ou un tapis sous les pieds",
+"Bascule avec l'aide d'un pareur aux hanches",
+"Bascule seule depuis l'élan en avant"
+],
+"erreurs": [
+"Plier les bras pour tirer",
+"Ramener les pieds trop tard",
+"Plier les genoux"
+],
+"securite": "Tapis sous la barre. Le pareur aide au niveau des hanches et du dos."
+},
+"fig-barres-1-102": {
+"description": "Dos à la barre basse, je saute avec un demi-tour pour la saisir, puis je fais une bascule jusqu'à l'appui.",
+"criteres": [
+"Je saute et je tourne d'un demi-tour avant de saisir la barre",
+"Je saisis la barre avec les deux mains en même temps",
+"Je pars en élan jambes tendues",
+"Je finis la bascule à l'appui, bras tendus"
+],
+"progression": [
+"Bascule à la barre basse depuis l'élan",
+"Saut avec demi-tour au sol, bras en haut",
+"Saut demi-tour pour saisir la barre, sans bascule",
+"L'élément complet avec un pareur"
+],
+"erreurs": [
+"Tourner trop tard et saisir la barre de travers",
+"Lâcher une main",
+"Plier les jambes pendant l'élan"
+],
+"securite": "Tapis sous la barre et devant. Le pareur se place près de la barre pour aider la saisie."
+},
+"fig-barres-1-102-2": {
+"description": "Je saute avec un demi-tour pour saisir la barre basse, je passe les jambes entre mes bras et je remonte assise dos à la barre (bascule dorsale).",
+"criteres": [
+"Je saisis la barre avec les deux mains après le demi-tour",
+"Je passe les jambes serrées entre mes bras sans toucher la barre",
+"Je tire les jambes vers le haut",
+"Je finis à l'appui dorsal, dos droit"
+],
+"progression": [
+"Passer les jambes entre les bras en suspension, pieds au sol",
+"Bascule dorsale avec un pareur",
+"Saut demi-tour pour saisir la barre",
+"L'élément complet"
+],
+"erreurs": [
+"Toucher la barre avec les pieds",
+"Jambes écartées en passant",
+"Rester assise sans bras tendus"
+],
+"securite": "Tapis sous la barre. Le pareur aide au niveau du dos et des hanches."
+},
+"fig-barres-1-202": {
+"description": "Dos à la barre basse, je saute avec un tour complet, je saisis la barre et je fais une bascule jusqu'à l'appui.",
+"criteres": [
+"Je fais un tour complet bien droite pendant le saut",
+"Je saisis la barre avec les deux mains en même temps",
+"Je pars en élan jambes tendues",
+"Je finis la bascule à l'appui, bras tendus"
+],
+"progression": [
+"Saut demi-tour et bascule à la barre basse",
+"Saut avec un tour complet au sol, bras en haut",
+"Saut tour complet pour saisir la barre, avec un pareur",
+"L'élément complet"
+],
+"erreurs": [
+"Tour pas fini au moment de saisir la barre",
+"Bras pliés pendant la bascule",
+"Corps qui se casse pendant le tour"
+],
+"securite": "Tapis sous la barre. Le pareur se place à côté pour aider la saisie."
+},
+"fig-barres-1-103": {
+"description": "Je me balance en avant, je passe les jambes entre mes bras et soit je remonte assise dos à la barre, soit je repasse une jambe et l'autre pour revenir en suspension.",
+"criteres": [
+"Je me balance jambes tendues",
+"Je passe les jambes serrées entre mes bras sans toucher la barre",
+"Je garde les bras tendus",
+"Je finis bien contrôlée, dos à la barre"
+],
+"progression": [
+"Passer les jambes entre les bras, pieds au sol",
+"Passage des jambes en suspension avec un pareur",
+"Bascule dorsale depuis l'élan avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Pieds qui touchent la barre",
+"Genoux pliés",
+"Bras pliés"
+],
+"securite": "Tapis sous la barre. Le pareur tient le dos et les hanches."
+},
+"fig-barres-1-203": {
+"description": "Je fais une bascule dorsale, je passe en arrière la tête en bas, puis je reprends de l'élan pour faire un tour en arrière et finir assise sur la barre.",
+"criteres": [
+"Je passe les jambes entre les bras sans toucher la barre",
+"Je garde les bras tendus pendant tout le mouvement",
+"Je fais le tour en arrière bien groupée",
+"Je finis assise dos droit"
+],
+"progression": [
+"Bascule dorsale seule",
+"Suspension tête en bas, jambes entre les bras",
+"Tour en arrière au siège avec un pareur",
+"L'élément complet"
+],
+"erreurs": [
+"Bras pliés",
+"Toucher la barre avec les pieds",
+"Perdre l'élan avant le tour"
+],
+"securite": "Tapis sous la barre. Le pareur aide au dos pendant le tour."
+},
+"fig-barres-1-104": {
+"description": "Je saute pour saisir la barre haute, je me balance et je remonte à l'appui au-dessus de la barre.",
+"criteres": [
+"Je saisis la barre avec les deux mains, largeur d'épaules",
+"Je ramène les chevilles vers la barre",
+"Je tire les bras tendus",
+"Je finis à l'appui, corps gainé"
+],
+"progression": [
+"Bascule à la barre basse",
+"Bascule à la barre haute avec un plan incliné",
+"Bascule à la barre haute avec un pareur",
+"Bascule seule à la barre haute"
+],
+"erreurs": [
+"Plier les bras",
+"Ramener les pieds trop tard",
+"Jambes écartées"
+],
+"securite": "Tapis épais sous la barre haute. Le pareur aide aux hanches."
+},
+"fig-barres-1-204": {
+"description": "Face à la barre haute, je saute avec un demi-tour pour la saisir, puis je fais une bascule jusqu'à l'appui.",
+"criteres": [
+"Je fais le demi-tour pendant le saut",
+"Je saisis la barre avec les deux mains en même temps",
+"Je pars en élan jambes tendues",
+"Je finis la bascule à l'appui, bras tendus"
+],
+"progression": [
+"Bascule à la barre haute",
+"Saut demi-tour pour saisir la barre basse",
+"Saut demi-tour à la barre haute avec un pareur",
+"L'élément complet"
+],
+"erreurs": [
+"Saisir la barre de travers",
+"Bras pliés",
+"Perdre l'élan"
+],
+"securite": "Tapis épais sous la barre haute. Le pareur se place à côté pour aider la saisie."
+},
+"fig-barres-1-204-2": {
+"description": "Je saute par-dessus la barre basse en faisant un demi-tour, et je saisis la barre haute.",
+"criteres": [
+"Je saute haut et loin",
+"Je fais le demi-tour au-dessus de la barre basse",
+"Je saisis la barre haute avec les deux mains",
+"Je ne touche pas la barre basse"
+],
+"progression": [
+"Saut demi-tour au sol",
+"Saut demi-tour vers la barre haute depuis un plinth",
+"Saut par-dessus la barre basse avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Toucher la barre basse avec les pieds",
+"Tourner trop tard",
+"Saisir avec une seule main"
+],
+"securite": "Tapis épais sous les deux barres. Le pareur reste près de la barre haute."
+},
+"fig-barres-1-105": {
+"description": "Face à la barre haute, je saute en faisant un tour complet et je la saisis pour me retrouver en suspension.",
+"criteres": [
+"Je saute bien droite, bras en haut",
+"Je fais un tour complet",
+"Je saisis la barre avec les deux mains en même temps",
+"Je reste en suspension sans me balancer de travers"
+],
+"progression": [
+"Saut avec un tour complet au sol",
+"Saut demi-tour pour saisir la barre",
+"Tour complet avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Tour pas fini",
+"Saisir avec une main d'abord",
+"Corps cassé pendant le tour"
+],
+"securite": "Tapis épais sous la barre. Le pareur se place à côté."
+},
+"fig-barres-1-106": {
+"description": "Je saute jambes écartées par-dessus la barre basse en poussant avec les mains, et je saisis la barre haute.",
+"criteres": [
+"Je pousse fort avec les mains sur la barre basse",
+"J'écarte bien les jambes tendues",
+"Je ne touche pas la barre avec les pieds",
+"Je saisis la barre haute avec les deux mains"
+],
+"progression": [
+"Saut écart par-dessus un plinth en poussant avec les mains",
+"Saut écart sur la barre basse avec un pareur",
+"Saut écart par-dessus la barre basse sans saisir la barre haute",
+"L'élément complet"
+],
+"erreurs": [
+"Pousser trop tard avec les mains",
+"Jambes pliées",
+"Pieds qui touchent la barre"
+],
+"securite": "Tapis épais sous les barres. Le pareur se place devant, côté barre haute."
+},
+"fig-barres-1-206": {
+"description": "Je saute jambes écartées par-dessus la barre basse sans poser les mains, et je saisis la barre haute.",
+"criteres": [
+"Je saute haut en poussant avec les jambes",
+"J'écarte les jambes tendues au-dessus de la barre",
+"Je ne touche pas la barre basse",
+"Je saisis la barre haute avec les deux mains"
+],
+"progression": [
+"Saut écart par-dessus la barre basse avec les mains",
+"Saut écart libre par-dessus un plinth bas",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Saut pas assez haut",
+"Jambes pliées",
+"Toucher la barre basse"
+],
+"securite": "Tapis épais sous les barres. Le pareur se place devant, côté barre haute."
+},
+"fig-barres-1-206-2": {
+"description": "Je plonge jambes serrées par-dessus la barre basse en poussant avec les mains, et je saisis la barre haute.",
+"criteres": [
+"Je pousse fort avec les mains",
+"Je garde les jambes serrées et tendues",
+"Mon corps passe à plat au-dessus de la barre",
+"Je saisis la barre haute avec les deux mains"
+],
+"progression": [
+"Saut poisson sur un plinth vers un tapis",
+"Saut écart par-dessus la barre basse",
+"Saut poisson avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Jambes pliées",
+"Pieds qui touchent la barre",
+"Pousser trop tard"
+],
+"securite": "Tapis épais sous les barres. Le pareur reste près de la barre haute."
+},
+"fig-barres-1-207": {
+"description": "Je fais un salto avant par-dessus la barre basse et je la reprends avec les mains.",
+"criteres": [
+"Je saute haut avant de tourner",
+"Je reste bien groupée (ou carpée) pendant le salto",
+"Je regarde la barre pour la reprendre",
+"Je saisis la barre avec les deux mains"
+],
+"progression": [
+"Salto avant au sol vers un tapis épais",
+"Salto avant depuis un plinth",
+"Salto par-dessus la barre avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Tourner avant de sauter",
+"Ouvrir le groupé trop tôt",
+"Ne pas regarder la barre"
+],
+"securite": "Tapis épais. Toujours un pareur tant que l'élément n'est pas maîtrisé."
+},
+"fig-barres-1-208": {
+"description": "Je fais une rondade devant la barre basse et je saute en arrière pour arriver à l'appui sur la barre, jambes écartées.",
+"criteres": [
+"Ma rondade est rapide et bien droite",
+"Je saute en arrière vers la barre",
+"Je saisis la barre avec les deux mains",
+"Je finis à l'appui, jambes écartées, bras tendus"
+],
+"progression": [
+"Rondade au sol",
+"Rondade et saut en arrière sur un tapis",
+"Rondade vers la barre avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Rondade trop loin de la barre",
+"Bras pliés à l'arrivée",
+"Arriver de travers"
+],
+"securite": "Tapis épais sous la barre. Le pareur se place près de la barre."
+},
+"fig-barres-1-210": {
+"description": "Je saute à l'appui renversé sur la barre basse, d'abord carpée puis le corps tendu.",
+"criteres": [
+"Je saute en poussant fort",
+"Je monte les hanches au-dessus des épaules",
+"Je tends le corps à l'ATR, bras tendus",
+"Je redescends en contrôlant"
+],
+"progression": [
+"ATR au sol contre le mur",
+"Saut à l'ATR sur un plinth",
+"Saut à l'ATR sur la barre avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Bras pliés",
+"Dos creusé",
+"Hanches qui ne montent pas"
+],
+"securite": "Tapis sous la barre. Le pareur tient les jambes et les hanches."
+},
+"fig-barres-2-101": {
+"description": "Je me balance en arrière depuis l'appui et je monte à l'appui renversé, jambes écartées ou corps carpé.",
+"criteres": [
+"Je garde les bras tendus",
+"Je monte les hanches au-dessus de la barre",
+"J'écarte les jambes (ou je reste carpée) en montant",
+"Je tiens l'ATR un instant"
+],
+"progression": [
+"Élan arrière à l'appui jambes serrées",
+"Élan arrière de plus en plus haut",
+"Élan à l'ATR avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Bras pliés",
+"Épaules trop en arrière",
+"Hanches qui ne montent pas"
+],
+"securite": "Tapis sous la barre. Le pareur tient les jambes."
+},
+"fig-barres-2-201": {
+"description": "Je me balance en arrière depuis l'appui et je monte à l'appui renversé, jambes serrées et corps tendu.",
+"criteres": [
+"Je garde les bras tendus",
+"Je garde le corps tendu et gainé",
+"Mes jambes restent serrées",
+"Je tiens l'ATR un instant"
+],
+"progression": [
+"Élan arrière à l'ATR jambes écartées",
+"ATR au sol, corps gainé",
+"Élan à l'ATR tendu avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Dos creusé",
+"Jambes écartées",
+"Bras pliés"
+],
+"securite": "Tapis sous la barre. Le pareur tient les jambes."
+},
+"fig-barres-2-202": {
+"description": "À l'appui sur la barre haute, je passe les jambes par-dessus la barre et je reprends la barre après un demi-tour.",
+"criteres": [
+"Je pousse fort sur la barre",
+"Mes jambes passent sans toucher la barre",
+"Je fais le demi-tour en l'air",
+"Je reprends la barre avec les deux mains"
+],
+"progression": [
+"Franchissement carpé sur la barre basse",
+"Lâcher et reprise de barre avec un pareur",
+"Franchissement sur la barre haute avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Toucher la barre avec les pieds",
+"Lâcher trop tard",
+"Ne pas regarder la barre"
+],
+"securite": "Tapis épais. Toujours un pareur tant que l'élément n'est pas maîtrisé."
+},
+"fig-barres-2-104": {
+"description": "À l'appui sur la barre, je bascule vers l'avant et je fais un tour complet autour de la barre, les hanches contre elle.",
+"criteres": [
+"Je me tiens grande à l'appui, bras tendus",
+"Je pars vers l'avant poitrine en premier",
+"Je garde les hanches contre la barre",
+"Je reviens à l'appui"
+],
+"progression": [
+"Roulade avant à la barre (descente)",
+"Tour d'appui avant avec un pareur",
+"Tour d'appui avant avec une sangle ou un manchon",
+"L'élément seule"
+],
+"erreurs": [
+"Plier le buste trop tôt",
+"Hanches qui quittent la barre",
+"Ne pas rattraper la barre en remontant"
+],
+"securite": "Tapis sous la barre. Le pareur aide au dos et aux jambes."
+},
+"fig-barres-2-105": {
+"description": "À l'appui sur la barre, je bascule vers l'arrière et je fais un tour complet autour de la barre, le bassin contre elle.",
+"criteres": [
+"Je fais un petit élan des jambes",
+"Je garde le bassin contre la barre",
+"Je reste gainée pendant le tour",
+"Je reviens à l'appui, bras tendus"
+],
+"progression": [
+"Montée en renversement arrière",
+"Tour d'appui arrière avec un pareur",
+"Tour d'appui arrière avec une sangle",
+"L'élément seule"
+],
+"erreurs": [
+"Bassin qui s'éloigne de la barre",
+"Corps qui se plie trop",
+"Bras pliés à la fin"
+],
+"securite": "Tapis sous la barre. Le pareur aide aux jambes et au dos."
+},
+"fig-barres-2-105-2": {
+"description": "Je fais un tour d'appui arrière en éloignant mon bassin de la barre (sans la toucher), puis je reprends la barre.",
+"criteres": [
+"Je fais un grand élan arrière",
+"Mon bassin ne touche pas la barre pendant le tour",
+"Je garde les bras tendus",
+"Je finis à l'appui"
+],
+"progression": [
+"Tour d'appui arrière",
+"Tour d'appui arrière en éloignant un peu les hanches",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Corps qui se plie",
+"Bras pliés",
+"Perdre l'élan"
+],
+"securite": "Tapis sous la barre. Le pareur aide aux jambes."
+},
+"fig-barres-2-206": {
+"description": "Depuis la barre basse, je passe sous la barre en me balançant, puis je m'envole pour saisir la barre haute.",
+"criteres": [
+"Je passe sous la barre en me balançant jambes tendues",
+"Je pousse les pieds vers le haut puis je redresse",
+"Je lâche la barre basse au bon moment",
+"Je saisis la barre haute avec les deux mains"
+],
+"progression": [
+"Élan sous la barre basse vers un tapis",
+"Saut vers la barre haute depuis un plinth",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Lâcher trop tôt",
+"Ne pas regarder la barre haute",
+"Jambes pliées"
+],
+"securite": "Tapis épais sous les barres. Le pareur se place près de la barre haute."
+},
+"fig-barres-3-201": {
+"description": "Je fais un grand tour complet en arrière autour de la barre haute, le corps tendu, mains en prise dorsale.",
+"criteres": [
+"Je pars de l'ATR",
+"Je garde le corps tendu tout autour de la barre",
+"Je tire les jambes en remontant",
+"Je reviens à l'ATR"
+],
+"progression": [
+"Élan arrière à l'ATR",
+"Grands balancés à la barre haute",
+"Grand tour avec une sangle et un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Bras pliés",
+"Corps cassé en descendant",
+"Mains qui glissent"
+],
+"securite": "Maniques conseillées. Tapis épais. Toujours un pareur au début."
+},
+"fig-barres-3-206": {
+"description": "Je fais un grand tour complet en avant autour de la barre haute, le corps tendu.",
+"criteres": [
+"Je pars de l'ATR",
+"Je descends le corps tendu",
+"Je garde les bras tendus",
+"Je remonte jusqu'à l'ATR"
+],
+"progression": [
+"Élan arrière à l'ATR",
+"Tour d'appui avant",
+"Grand tour avant avec une sangle et un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Corps qui se casse",
+"Bras pliés",
+"Pas assez d'élan pour remonter"
+],
+"securite": "Maniques conseillées. Tapis épais. Toujours un pareur au début."
+},
+"fig-barres-4-101": {
+"description": "À l'appui, je fais un tour en avant autour de la barre en passant les jambes écartées, sans les poser sur la barre, et je reviens à l'appui.",
+"criteres": [
+"J'écarte bien les jambes tendues",
+"Mes pieds ne touchent pas la barre",
+"Je garde les bras tendus",
+"Je reviens à l'appui"
+],
+"progression": [
+"Tour d'appui avant",
+"Écart jambes tendues en appui sur la barre",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Pieds qui touchent la barre",
+"Genoux pliés",
+"Bras pliés"
+],
+"securite": "Tapis sous la barre. Le pareur aide au dos."
+},
+"fig-barres-4-201": {
+"description": "Je fais une bascule à la barre haute, je passe les jambes écartées et je monte à l'ATR avec un demi-tour.",
+"criteres": [
+"Je fais la bascule bras tendus",
+"Je passe les jambes écartées sans toucher la barre",
+"Je monte à l'ATR",
+"Je fais le demi-tour en haut"
+],
+"progression": [
+"Bascule à la barre haute",
+"Élan arrière à l'ATR",
+"Demi-tour à l'ATR au sol",
+"L'élément avec un pareur"
+],
+"erreurs": [
+"Toucher la barre avec les pieds",
+"Bras pliés",
+"Tourner avant d'être à l'ATR"
+],
+"securite": "Tapis épais. Toujours un pareur au début."
+},
+"fig-barres-4-103": {
+"description": "Comme l'élan circulaire écart avant, mais avec les mains retournées (prises cubitales).",
+"criteres": [
+"Je place bien mes mains retournées",
+"J'écarte les jambes tendues",
+"Mes pieds ne touchent pas la barre",
+"Je reviens à l'appui"
+],
+"progression": [
+"Élan circulaire écart avant normal",
+"Suspension en prise cubitale",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Prise mal placée",
+"Pieds qui touchent la barre",
+"Bras pliés"
+],
+"securite": "Tapis sous la barre. Le pareur aide au dos."
+},
+"fig-barres-4-104": {
+"description": "À l'appui, je fais un tour en arrière autour de la barre en passant les jambes écartées, sans les poser sur la barre.",
+"criteres": [
+"J'écarte bien les jambes tendues",
+"Mes pieds ne touchent pas la barre",
+"Je garde les bras tendus",
+"Je reviens à l'appui"
+],
+"progression": [
+"Tour d'appui arrière",
+"Élan circulaire écart avant",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Pieds qui touchent la barre",
+"Genoux pliés",
+"Bras pliés"
+],
+"securite": "Tapis sous la barre. Le pareur aide au dos."
+},
+"fig-barres-4-205": {
+"description": "Je fais un tour en arrière jambes écartées autour de la barre basse (Stalder), puis je m'envole pour saisir la barre haute.",
+"criteres": [
+"J'écarte bien les jambes tendues pendant le tour",
+"Mes pieds ne touchent pas la barre",
+"Je m'ouvre vers la barre haute",
+"Je saisis la barre haute avec les deux mains"
+],
+"progression": [
+"Élan circulaire écart arrière",
+"Stalder avec un pareur",
+"Envol vers la barre haute avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Pieds qui touchent la barre",
+"Lâcher trop tôt",
+"Ne pas regarder la barre haute"
+],
+"securite": "Tapis épais. Toujours un pareur au début."
+},
+"fig-barres-4-106": {
+"description": "Assise dos à la barre, mains sur la barre, je fais un tour complet en avant en restant carpée.",
+"criteres": [
+"Je reste carpée, jambes tendues",
+"Mes mains tiennent bien la barre",
+"Je reste près de la barre",
+"Je reviens assise dos à la barre"
+],
+"progression": [
+"Appui dorsal (assise dos à la barre)",
+"Tour avec un pareur",
+"Tour avec plus de vitesse",
+"L'élément seule"
+],
+"erreurs": [
+"Jambes pliées",
+"S'éloigner de la barre",
+"Perdre la prise"
+],
+"securite": "Tapis sous la barre. Le pareur aide au dos."
+},
+"fig-barres-4-107": {
+"description": "Assise dos à la barre, je fais un tour complet en arrière en restant carpée.",
+"criteres": [
+"Je reste carpée, jambes tendues",
+"Mes mains tiennent bien la barre",
+"Je reste près de la barre",
+"Je reviens assise dos à la barre"
+],
+"progression": [
+"Appui dorsal",
+"Tour dorsal avant",
+"Tour dorsal arrière avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Jambes pliées",
+"S'éloigner de la barre",
+"Perdre la prise"
+],
+"securite": "Tapis sous la barre. Le pareur aide au dos."
+},
+"fig-barres-4-208": {
+"description": "Je fais un tour carpé en arrière autour de la barre basse, puis je m'envole pour saisir la barre haute.",
+"criteres": [
+"Je reste carpée, jambes tendues",
+"Mes pieds ne touchent pas la barre",
+"Je m'ouvre vers la barre haute",
+"Je saisis la barre haute avec les deux mains"
+],
+"progression": [
+"Élan circulaire arrière",
+"Envol de la barre basse vers la barre haute",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Lâcher trop tôt",
+"Pieds qui touchent la barre",
+"Ne pas regarder la barre haute"
+],
+"securite": "Tapis épais. Toujours un pareur au début."
+},
+"fig-barres-5-101": {
+"description": "Assise dos à la barre, je fais un tour en avant, puis je repasse les jambes écartées pour me retrouver en suspension.",
+"criteres": [
+"Je reste carpée pendant le tour",
+"J'écarte les jambes tendues",
+"Je lâche les jambes de la barre au bon moment",
+"Je finis en suspension"
+],
+"progression": [
+"Tour dorsal avant",
+"Coupé écart en suspension",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Toucher la barre avec les pieds",
+"Jambes pliées",
+"Lâcher la barre"
+],
+"securite": "Tapis sous la barre. Le pareur aide au dos."
+},
+"fig-barres-5-202": {
+"description": "Assise dos à la barre haute, je fais un tour en arrière et je saute pour saisir la barre basse.",
+"criteres": [
+"Je reste carpée pendant le tour",
+"Je lâche la barre haute au bon moment",
+"Je saisis la barre basse avec les deux mains",
+"J'arrive contrôlée"
+],
+"progression": [
+"Tour dorsal arrière à la barre basse",
+"Passage de la barre haute à la barre basse",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Lâcher trop tôt",
+"Ne pas regarder la barre basse",
+"Jambes pliées"
+],
+"securite": "Tapis épais. Toujours un pareur au début."
+},
+"fig-barres-5-104": {
+"description": "Je me balance en arrière sous la barre basse, et je m'envole pour saisir la barre haute.",
+"criteres": [
+"Je me balance jambes tendues",
+"Je pousse fort avec les épaules",
+"Je lâche la barre au bon moment",
+"Je saisis la barre haute avec les deux mains"
+],
+"progression": [
+"Grands balancés à la barre basse",
+"Envol vers un tapis",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Lâcher trop tôt",
+"Corps cassé",
+"Ne pas regarder la barre haute"
+],
+"securite": "Tapis épais. Toujours un pareur au début."
+},
+"fig-barres-5-105": {
+"description": "Je fais un tour complet en avant autour de la barre, carpée ou jambes écartées, sans poser les pieds.",
+"criteres": [
+"Je garde les jambes tendues",
+"Mes pieds ne touchent pas la barre",
+"Je garde les bras tendus",
+"Je reviens à l'appui"
+],
+"progression": [
+"Tour d'appui avant",
+"Élan circulaire écart avant",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Pieds qui touchent la barre",
+"Genoux pliés",
+"Bras pliés"
+],
+"securite": "Tapis sous la barre. Le pareur aide au dos."
+},
+"fig-barres-5-106": {
+"description": "Comme l'élan circulaire avant, mais avec les mains retournées (prises cubitales).",
+"criteres": [
+"Je place bien mes mains retournées",
+"Je garde les jambes tendues",
+"Mes pieds ne touchent pas la barre",
+"Je reviens à l'appui"
+],
+"progression": [
+"Élan circulaire avant normal",
+"Suspension en prise cubitale",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Prise mal placée",
+"Pieds qui touchent la barre",
+"Bras pliés"
+],
+"securite": "Tapis sous la barre. Le pareur aide au dos."
+},
+"fig-barres-5-207": {
+"description": "Les pieds posés sur la barre basse, je passe dessous en me balançant, puis je m'envole pour saisir la barre haute.",
+"criteres": [
+"Mes pieds restent sur la barre pendant le balancé",
+"Je pousse avec les jambes vers le haut",
+"Je lâche la barre basse au bon moment",
+"Je saisis la barre haute avec les deux mains"
+],
+"progression": [
+"Pieds sur la barre, balancés sous la barre",
+"Envol vers un tapis",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Pieds qui glissent",
+"Lâcher trop tôt",
+"Ne pas regarder la barre haute"
+],
+"securite": "Tapis épais. Toujours un pareur au début."
+},
+"fig-barres-5-108": {
+"description": "Je fais un tour complet en arrière autour de la barre, carpée ou jambes écartées, sans poser les pieds.",
+"criteres": [
+"Je garde les jambes tendues",
+"Mes pieds ne touchent pas la barre",
+"Je garde les bras tendus",
+"Je reviens à l'appui"
+],
+"progression": [
+"Tour d'appui arrière",
+"Élan circulaire écart arrière",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Pieds qui touchent la barre",
+"Genoux pliés",
+"Bras pliés"
+],
+"securite": "Tapis sous la barre. Le pareur aide au dos."
+},
+"fig-barres-6-101": {
+"description": "Depuis la barre haute, je passe sous la barre en me balançant, je lâche et je fais un demi-tour ou un tour pour atterrir debout.",
+"criteres": [
+"Je passe sous la barre jambes tendues",
+"Je lâche la barre au bon moment",
+"Je fais le tour bien droite",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Sortie filée sans tour depuis la barre basse",
+"Sortie filée sans tour depuis la barre haute",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Lâcher trop tôt",
+"Tourner avant de lâcher",
+"Réception jambes tendues"
+],
+"securite": "Tapis épais de réception. Le pareur se place à côté."
+},
+"fig-barres-6-201": {
+"description": "Depuis la barre haute, je passe sous la barre en me balançant, je lâche et je fais un salto avant pour atterrir debout.",
+"criteres": [
+"Je passe sous la barre jambes tendues",
+"Je lâche la barre au bon moment",
+"Je reste groupée pendant le salto",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Sortie filée sans salto",
+"Salto avant au sol vers un tapis",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Lâcher trop tôt",
+"Ouvrir le groupé trop tôt",
+"Réception jambes tendues"
+],
+"securite": "Tapis épais de réception. Toujours un pareur au début."
+},
+"fig-barres-6-102": {
+"description": "Comme la sortie filée avec tour, mais sans que les jambes touchent la barre.",
+"criteres": [
+"Je passe sous la barre jambes tendues",
+"Mes jambes ne touchent pas la barre",
+"Je fais le tour bien droite",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Sortie filée avec tour",
+"Sortie filée libre sans tour",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Jambes qui touchent la barre",
+"Tourner avant de lâcher",
+"Réception jambes tendues"
+],
+"securite": "Tapis épais de réception. Le pareur se place à côté."
+},
+"fig-barres-6-104": {
+"description": "Je me balance en avant sous la barre haute, je lâche et je fais un salto arrière pour atterrir debout (Flyaway).",
+"criteres": [
+"Je fais de grands balancés",
+"Je lâche la barre au bon moment",
+"Je reste groupée (ou carpée, ou tendue) pendant le salto",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Balancés et lâcher en suspension",
+"Salto arrière vers un tapis épais",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Lâcher trop tôt ou trop tard",
+"Ouvrir le groupé trop tôt",
+"Réception jambes tendues"
+],
+"securite": "Tapis épais de réception. Toujours un pareur au début."
+},
+"fig-barres-6-204": {
+"description": "Comme le Flyaway, mais avec une demi-vrille ou une vrille complète pendant le salto.",
+"criteres": [
+"Je fais un Flyaway bien maîtrisé",
+"Je vrille au bon moment",
+"Je garde le corps gainé",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Flyaway tendu",
+"Vrille au trampoline",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Vriller trop tôt",
+"Corps cassé",
+"Réception de travers"
+],
+"securite": "Tapis épais de réception. Toujours un pareur au début."
+},
+"fig-barres-6-205": {
+"description": "Je me balance en avant sous la barre haute, je lâche et je fais deux saltos arrière groupés pour atterrir debout.",
+"criteres": [
+"Je fais de grands balancés",
+"Je lâche la barre au bon moment",
+"Je reste bien groupée pendant les deux saltos",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Flyaway groupé bien haut",
+"Double salto au trampoline",
+"L'élément avec un pareur et un tapis épais",
+"L'élément seule"
+],
+"erreurs": [
+"Lâcher trop tôt",
+"Groupé trop lâche",
+"Réception jambes tendues"
+],
+"securite": "Tapis épais de réception. Toujours un pareur. Élément avancé."
+},
+"fig-barres-6-108": {
+"description": "Je fais un élan arrière, je lâche la barre et je fais un salto avant pour atterrir debout.",
+"criteres": [
+"Je fais un grand élan arrière",
+"Je lâche la barre au bon moment",
+"Je reste groupée (ou carpée, ou tendue) pendant le salto",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Élan arrière et lâcher vers un tapis",
+"Salto avant au sol vers un tapis",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Lâcher trop tôt",
+"Ouvrir le groupé trop tôt",
+"Réception jambes tendues"
+],
+"securite": "Tapis épais de réception. Toujours un pareur au début."
+},
+"fig-barres-6-208": {
+"description": "Comme la sortie salto avant par l'élan arrière, mais avec une demi-vrille ou une vrille complète.",
+"criteres": [
+"Je fais un salto avant bien maîtrisé",
+"Je vrille au bon moment",
+"Je garde le corps gainé",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Sortie salto avant par l'élan arrière",
+"Vrille au trampoline",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Vriller trop tôt",
+"Corps cassé",
+"Réception de travers"
+],
+"securite": "Tapis épais de réception. Toujours un pareur au début."
+},
+"fig-barres-6-209": {
+"description": "Je fais un tour d'appui arrière et je m'envole en avant, le corps tendu, pour atterrir debout (sortie poisson).",
+"criteres": [
+"Je fais le tour d'appui arrière bien gainée",
+"Je pousse sur la barre pour m'envoler",
+"Mon corps est tendu en l'air",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Tour d'appui arrière",
+"Sortie en élan arrière",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Corps cassé",
+"Pousser trop tard",
+"Réception jambes tendues"
+],
+"securite": "Tapis épais de réception. Le pareur se place à côté."
+},
+"fig-barres-6-210": {
+"description": "Depuis la barre haute, je fais un salto avant groupé pour atterrir debout.",
+"criteres": [
+"Je pars d'une position stable",
+"Je reste bien groupée pendant le salto",
+"Je lâche la barre au bon moment",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Salto avant au sol vers un tapis",
+"Salto avant de la barre basse avec un pareur",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Ouvrir le groupé trop tôt",
+"Lâcher trop tôt",
+"Réception jambes tendues"
+],
+"securite": "Tapis épais de réception. Toujours un pareur au début."
+},
+"fig-poutre-1-101": {
+"description": "Je cours, je saute sur un pied depuis le tremplin et j'arrive sur la poutre en arabesque, la jambe arrière bien haute.",
+"criteres": [
+"Je prends mon appel sur un pied",
+"J'arrive sur un pied, bien en équilibre",
+"Ma jambe arrière est au moins à l'horizontale",
+"Je tiens la position sans bouger"
+],
+"progression": [
+"Arabesque au sol",
+"Arabesque sur la poutre basse",
+"Saut en arabesque depuis un tremplin vers la poutre basse",
+"L'élément sur la poutre haute"
+],
+"erreurs": [
+"Jambe arrière trop basse",
+"Buste qui tombe en avant",
+"Perdre l'équilibre à l'arrivée"
+],
+"securite": "Tapis autour de la poutre. Un pareur à côté au début."
+},
+"fig-poutre-1-201": {
+"description": "Je saute sur un pied depuis le tremplin et j'arrive sur la poutre au grand écart.",
+"criteres": [
+"Je prends mon appel sur un pied",
+"J'arrive directement au grand écart",
+"Mes jambes sont tendues",
+"Je garde le buste droit"
+],
+"progression": [
+"Grand écart au sol",
+"Grand écart sur la poutre basse",
+"Saut au grand écart vers la poutre basse",
+"L'élément sur la poutre haute"
+],
+"erreurs": [
+"Écart incomplet",
+"Jambes pliées",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre. Bien échauffer les jambes avant."
+},
+"fig-poutre-1-102": {
+"description": "J'arrive en courant de côté et je passe les jambes l'une après l'autre par-dessus la poutre pour finir assise ou en appui.",
+"criteres": [
+"Je prends mon appel sur un pied",
+"Je lance les jambes tendues l'une après l'autre",
+"Je ne touche pas la poutre avec les jambes en passant",
+"Je finis bien contrôlée"
+],
+"progression": [
+"Ciseaux au sol par-dessus un élastique",
+"Saut de voleur sur un banc",
+"L'élément sur la poutre basse",
+"L'élément sur la poutre haute"
+],
+"erreurs": [
+"Jambes pliées",
+"Toucher la poutre en passant",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre."
+},
+"fig-poutre-1-103": {
+"description": "Face à la poutre, je saute à l'appui et je passe les deux jambes groupées par-dessus pour finir assise dos à la poutre.",
+"criteres": [
+"Je pousse fort sur les mains",
+"Je passe les jambes sans toucher la poutre",
+"Je garde les bras tendus",
+"Je finis en appui dos à la poutre"
+],
+"progression": [
+"Sur un banc",
+"Sur la poutre basse",
+"Avec un tremplin",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Pieds qui touchent la poutre",
+"Bras pliés",
+"Tomber en arrière"
+],
+"securite": "Tapis autour de la poutre. Un pareur à côté."
+},
+"fig-poutre-1-103-2": {
+"description": "Je saute en appui sur les mains et je fais trois quarts de tour pour m'asseoir en travers de la poutre.",
+"criteres": [
+"Je pose les mains à plat sur la poutre",
+"Je fais les trois quarts de tour en appui",
+"Je m'assieds bien au milieu de la poutre",
+"Je garde le dos droit"
+],
+"progression": [
+"Sur un banc",
+"Sur la poutre basse",
+"Avec un tremplin",
+"Sur la poutre haute"
+],
+"erreurs": [
+"S'asseoir de travers",
+"Bras pliés",
+"Tourner trop peu"
+],
+"securite": "Tapis autour de la poutre."
+},
+"fig-poutre-1-204": {
+"description": "Je saute avec un demi-tour pour arriver en appui sur les mains, jambes écartées au-dessus de la poutre.",
+"criteres": [
+"Je pousse fort avec les jambes",
+"Je fais le demi-tour en l'air",
+"J'arrive en appui bras tendus",
+"Mes jambes sont écartées et tendues"
+],
+"progression": [
+"Appui jambes écartées sur la poutre basse",
+"Saut demi-tour au sol",
+"L'élément sur la poutre basse",
+"L'élément sur la poutre haute"
+],
+"erreurs": [
+"Bras pliés",
+"Jambes pliées",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre. Un pareur à côté."
+},
+"fig-poutre-1-105": {
+"description": "Je saute pieds joints en posant les mains et j'arrive au grand écart de côté sur la poutre.",
+"criteres": [
+"Je saute pieds joints",
+"Je pose les mains puis je les retire",
+"Je montre un grand écart de côté",
+"Je garde le buste droit"
+],
+"progression": [
+"Grand écart de côté au sol",
+"Sur la poutre basse",
+"Avec un tremplin",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Écart incomplet",
+"Garder les mains sur la poutre",
+"Jambes pliées"
+],
+"securite": "Tapis autour de la poutre. Bien échauffer les jambes avant."
+},
+"fig-poutre-1-105-2": {
+"description": "J'arrive de biais, je saute et j'arrive au grand écart sur la poutre, mains posées.",
+"criteres": [
+"J'arrive de biais par rapport à la poutre",
+"Je pose les mains sur la poutre",
+"J'arrive au grand écart",
+"Mes jambes sont tendues"
+],
+"progression": [
+"Grand écart au sol",
+"Sur la poutre basse",
+"Avec un tremplin",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Écart incomplet",
+"Jambes pliées",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre. Bien échauffer les jambes avant."
+},
+"fig-poutre-1-106": {
+"description": "Face à la poutre, je saute à l'appui et je passe les jambes groupées ou carpées entre mes bras pour finir dos à la poutre.",
+"criteres": [
+"Je pousse fort sur les mains",
+"Je monte les hanches",
+"Mes jambes passent entre mes bras sans toucher",
+"Je finis en appui dos à la poutre"
+],
+"progression": [
+"Sur un banc",
+"Sur la poutre basse",
+"Avec un tremplin",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Pieds qui touchent la poutre",
+"Hanches trop basses",
+"Bras pliés"
+],
+"securite": "Tapis autour de la poutre. Un pareur à côté."
+},
+"fig-poutre-1-207": {
+"description": "Je saute à l'appui et je fais une roulade avant sur la poutre, au bout ou au milieu.",
+"criteres": [
+"Je pose les mains de chaque côté de la poutre",
+"Je rentre le menton",
+"Je roule bien droite sur la poutre",
+"Je finis assise ou accroupie, contrôlée"
+],
+"progression": [
+"Roulade avant sur la poutre basse",
+"Roulade sur une poutre au sol",
+"L'élément sur la poutre basse",
+"L'élément sur la poutre haute"
+],
+"erreurs": [
+"Rouler de travers",
+"Tête qui touche la poutre",
+"Ne pas rentrer le menton"
+],
+"securite": "Tapis autour de la poutre. Mousses sur la poutre au début. Toujours un pareur."
+},
+"fig-poutre-1-207-2": {
+"description": "Je saute en appui au bout de la poutre jambes écartées, je fais un élan en arrière puis une roulade avant.",
+"criteres": [
+"Je pose les mains au bout de la poutre",
+"Je fais un élan arrière",
+"Je rentre le menton pour la roulade",
+"Je roule bien droite"
+],
+"progression": [
+"Roulade avant sur la poutre basse",
+"Entrée roulade avant",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Rouler de travers",
+"Tête qui touche la poutre",
+"Élan trop faible"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur au début."
+},
+"fig-poutre-1-108": {
+"description": "Je fais une roue pour arriver sur la poutre, posée sur la poitrine, les bras pliés, jambes en l'air.",
+"criteres": [
+"Je pose les mains sur la poutre",
+"Je plie les bras pour descendre la poitrine",
+"Mes jambes restent en l'air",
+"Je contrôle la position"
+],
+"progression": [
+"Position sur la poitrine sur un banc",
+"Sur la poutre basse",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Tomber sur le côté",
+"Jambes qui tombent",
+"Arriver trop vite"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur."
+},
+"fig-poutre-1-108-2": {
+"description": "Face à la poutre, je saute et j'arrive posée sur la poitrine, bras pliés, jambes en l'air.",
+"criteres": [
+"Je pose les mains sur la poutre",
+"Je plie les bras pour descendre la poitrine",
+"Mes jambes restent en l'air",
+"Je contrôle la position"
+],
+"progression": [
+"Position sur la poitrine sur un banc",
+"Sur la poutre basse",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Tomber sur le côté",
+"Jambes qui tombent",
+"Arriver trop vite"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur."
+},
+"fig-poutre-1-208": {
+"description": "Je saute avec un demi-tour et j'arrive tête en bas sur la nuque, puis je tourne sur les épaules (Silivas).",
+"criteres": [
+"Je fais le demi-tour pendant le saut",
+"J'arrive sur la nuque, pas sur la tête",
+"Je tourne sur les épaules",
+"Je contrôle chaque position"
+],
+"progression": [
+"Chandelle sur la poutre",
+"Tour sur les épaules sur la poutre basse",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Arriver sur la tête",
+"Tomber sur le côté",
+"Aller trop vite"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur. Élément avancé."
+},
+"fig-poutre-1-210": {
+"description": "Je saute et je monte à l'ATR sur la poutre, je le tiens 2 secondes puis je redescends.",
+"criteres": [
+"Je monte à l'ATR bras tendus",
+"Je tiens l'ATR 2 secondes",
+"Mon corps est gainé et droit",
+"Je redescends en contrôlant"
+],
+"progression": [
+"ATR au sol",
+"ATR sur la poutre basse",
+"Saut à l'ATR avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Dos creusé",
+"Bras pliés",
+"Redescendre trop vite"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur."
+},
+"fig-poutre-1-111": {
+"description": "Je tiens en appui sur les bras pliés, le corps à l'horizontale au-dessus de la poutre, pendant 2 secondes.",
+"criteres": [
+"Je plie les bras",
+"Mon corps est à l'horizontale",
+"Je tiens 2 secondes",
+"Je redescends en contrôlant"
+],
+"progression": [
+"Gainage au sol",
+"Planche sur la poutre basse avec un pareur",
+"L'élément sur la poutre basse",
+"L'élément sur la poutre haute"
+],
+"erreurs": [
+"Jambes qui tombent",
+"Dos creusé",
+"Ne pas tenir 2 secondes"
+],
+"securite": "Tapis autour de la poutre. Un pareur à côté."
+},
+"fig-poutre-1-211": {
+"description": "Je saute carpée pour arriver en appui libre, le corps au-dessus de la poutre (planche), et je tiens 2 secondes.",
+"criteres": [
+"Je saute carpée",
+"J'arrive en appui, bras tendus",
+"Mon corps reste au-dessus de la poutre",
+"Je tiens 2 secondes"
+],
+"progression": [
+"Planche bras fléchis",
+"Appui carpé libre",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Bras pliés",
+"Jambes qui tombent",
+"Ne pas tenir 2 secondes"
+],
+"securite": "Tapis autour de la poutre. Un pareur à côté."
+},
+"fig-poutre-1-213": {
+"description": "Je monte à l'ATR de côté, je plie et tends les jambes pour sauter d'un quart de tour, puis je redescends.",
+"criteres": [
+"Je monte à l'ATR de côté",
+"Je plie et tends les jambes",
+"Je fais le quart de tour à l'ATR",
+"Je redescends en contrôlant"
+],
+"progression": [
+"ATR sur la poutre",
+"Quart de tour à l'ATR au sol",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Bras pliés",
+"Tourner de travers",
+"Tomber de l'ATR"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur."
+},
+"fig-poutre-1-114": {
+"description": "Je saute à l'ATR sur la poutre, jambes pliées ou tendues, puis je redescends.",
+"criteres": [
+"Je saute en poussant fort",
+"Je monte à l'ATR bras tendus",
+"Mon corps est gainé",
+"Je redescends en contrôlant"
+],
+"progression": [
+"ATR au sol",
+"Saut à l'ATR sur un plinth",
+"Sur la poutre basse avec un pareur",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Dos creusé",
+"Bras pliés",
+"Redescendre trop vite"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur."
+},
+"fig-poutre-1-214": {
+"description": "Je fais une roue pour monter sur la poutre, en posant une ou deux mains.",
+"criteres": [
+"Je pose les mains sur la poutre",
+"Mes jambes passent bien tendues",
+"Mes pieds arrivent sur la poutre",
+"Je finis en équilibre"
+],
+"progression": [
+"Roue au sol sur une ligne",
+"Roue sur la poutre basse",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Jambes pliées",
+"Pieds qui ratent la poutre",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur."
+},
+"fig-poutre-1-215": {
+"description": "Je pose les mains sur le tremplin, je fais un renversement avant et j'arrive sur la poutre.",
+"criteres": [
+"Je pose les mains sur le tremplin",
+"Je passe les jambes tendues",
+"J'arrive en appui dos à la poutre (ou assise)",
+"Je garde le contrôle"
+],
+"progression": [
+"Renversement avant au sol",
+"Sur un tapis épais",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Bras pliés",
+"Jambes pliées",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur."
+},
+"fig-poutre-1-215-2": {
+"description": "Je fais une roue en saisissant la poutre et j'arrive en appui face à la poutre.",
+"criteres": [
+"Je saisis la poutre avec les mains",
+"Mes jambes passent bien tendues",
+"J'arrive en appui, bras tendus",
+"Je garde le contrôle"
+],
+"progression": [
+"Roue au sol",
+"Roue sur un banc",
+"L'élément avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Bras pliés",
+"Jambes pliées",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur."
+},
+"fig-poutre-2-101": {
+"description": "Je saute en écartant les jambes en grand écart, une devant, une derrière.",
+"criteres": [
+"Je prends mon appel sur un pied",
+"J'écarte les jambes à 180°",
+"Mes jambes sont tendues",
+"J'arrive sur un pied, en équilibre"
+],
+"progression": [
+"Grand jeté au sol",
+"Grand jeté sur une ligne",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Écart incomplet",
+"Jambes pliées",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre. Bien échauffer les jambes avant."
+},
+"fig-poutre-2-202": {
+"description": "En travers de la poutre, je saute pieds joints et j'écarte les jambes en grand écart.",
+"criteres": [
+"Je saute pieds joints",
+"J'écarte les jambes à 180°",
+"Mes jambes sont tendues",
+"J'arrive pieds joints sur la poutre"
+],
+"progression": [
+"Saut écart au sol",
+"Sur une ligne",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Écart incomplet",
+"Jambes pliées",
+"Arriver à côté de la poutre"
+],
+"securite": "Tapis autour de la poutre. Bien échauffer les jambes avant."
+},
+"fig-poutre-2-203": {
+"description": "En travers de la poutre, je saute pieds joints et j'écarte les jambes tendues devant moi (carpé écarté).",
+"criteres": [
+"Je saute pieds joints",
+"J'écarte les jambes devant moi",
+"Mes jambes sont au-dessus de l'horizontale",
+"J'arrive pieds joints sur la poutre"
+],
+"progression": [
+"Saut carpé écarté au sol",
+"Sur une ligne",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Jambes trop basses",
+"Jambes pliées",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre."
+},
+"fig-poutre-2-204": {
+"description": "Je lance une jambe devant, je saute et je fais un demi-tour pour arriver en arabesque.",
+"criteres": [
+"Je lance la jambe tendue devant",
+"Je fais le demi-tour en l'air",
+"J'arrive en arabesque",
+"Ma jambe arrière est au-dessus de l'horizontale"
+],
+"progression": [
+"Saut fouetté au sol",
+"Sur une ligne",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Jambe arrière trop basse",
+"Arriver de travers",
+"Buste qui tombe"
+],
+"securite": "Tapis autour de la poutre."
+},
+"fig-poutre-2-105": {
+"description": "Je saute sur un pied en changeant de jambe et j'arrive en position cosaque (une jambe pliée, l'autre tendue devant).",
+"criteres": [
+"Je lance une jambe",
+"Je change de jambe en l'air",
+"Je montre la position cosaque",
+"J'arrive en équilibre"
+],
+"progression": [
+"Saut cosaque au sol",
+"Changement de jambe au sol",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Jambe tendue trop basse",
+"Pas de changement de jambe visible",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre."
+},
+"fig-poutre-2-206": {
+"description": "Je fais un grand jeté et je tourne d'un quart de tour pour finir carpée jambes écartées.",
+"criteres": [
+"Je prends mon appel sur un pied",
+"Je tourne d'un quart de tour",
+"Mes deux jambes sont au-dessus de l'horizontale",
+"J'arrive en équilibre"
+],
+"progression": [
+"Saut carpé écarté",
+"Grand jeté",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Jambes trop basses",
+"Quart de tour pas fini",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre."
+},
+"fig-poutre-2-107": {
+"description": "En travers de la poutre, je saute pieds joints et je lève les jambes serrées devant moi (carpé).",
+"criteres": [
+"Je saute pieds joints",
+"Je lève les jambes serrées devant",
+"Mes jambes sont tendues",
+"J'arrive pieds joints sur la poutre"
+],
+"progression": [
+"Saut carpé au sol",
+"Sur une ligne",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Jambes pliées",
+"Jambes trop basses",
+"Arriver à côté de la poutre"
+],
+"securite": "Tapis autour de la poutre."
+},
+"fig-poutre-2-207": {
+"description": "Je fais un saut carpé avec un demi-tour.",
+"criteres": [
+"Je saute pieds joints",
+"Je lève les jambes serrées devant",
+"Je fais le demi-tour",
+"J'arrive pieds joints sur la poutre"
+],
+"progression": [
+"Saut carpé sur la poutre",
+"Saut demi-tour sur la poutre",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Jambes pliées",
+"Demi-tour pas fini",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre."
+},
+"fig-poutre-2-108": {
+"description": "Je saute pieds joints, j'écarte les jambes en grand écart en l'air et j'arrive sur un pied.",
+"criteres": [
+"Je saute pieds joints",
+"J'écarte les jambes à 180°",
+"J'arrive sur un pied",
+"Je tiens l'équilibre"
+],
+"progression": [
+"Sissonne au sol",
+"Sur une ligne",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Écart incomplet",
+"Jambes pliées",
+"Perdre l'équilibre à l'arrivée"
+],
+"securite": "Tapis autour de la poutre."
+},
+"fig-poutre-2-208": {
+"description": "Je saute en grand écart et je monte le pied arrière jusqu'à la tête, dos cambré.",
+"criteres": [
+"Je saute pieds joints",
+"Mon pied arrière monte jusqu'à la tête",
+"Je cambre le dos et je lève la tête",
+"J'arrive en équilibre"
+],
+"progression": [
+"Saut écart au sol",
+"Pied-tête au sol",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Pied trop bas",
+"Écart incomplet",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre. Bien échauffer le dos et les jambes."
+},
+"fig-poutre-2-209": {
+"description": "Je saute sur un pied avec un demi-tour, la jambe libre tendue au-dessus de l'horizontale pendant tout le tour.",
+"criteres": [
+"Je prends mon appel sur un pied",
+"Ma jambe libre est tendue et haute",
+"Je fais le demi-tour",
+"J'arrive en équilibre"
+],
+"progression": [
+"Au sol",
+"Sur une ligne",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Jambe libre trop basse",
+"Demi-tour pas fini",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre."
+},
+"fig-poutre-2-209-2": {
+"description": "En travers de la poutre, je saute bien droite et je fais un tour complet.",
+"criteres": [
+"Je saute bien droite, bras serrés",
+"Je fais un tour complet",
+"Mon corps reste gainé",
+"J'arrive pieds joints sur la poutre"
+],
+"progression": [
+"Saut tour complet au sol",
+"Sur une ligne",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Tour pas fini",
+"Corps qui se penche",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre."
+},
+"fig-poutre-2-110": {
+"description": "Je saute en montant un genou puis l'autre, comme un chat.",
+"criteres": [
+"Je monte un genou puis l'autre",
+"Mes genoux sont au-dessus de l'horizontale",
+"Je garde le dos droit",
+"J'arrive en équilibre"
+],
+"progression": [
+"Au sol",
+"Sur une ligne",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Genoux trop bas",
+"Dos penché",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre."
+},
+"fig-poutre-2-110-2": {
+"description": "Je saute en lançant une jambe tendue puis l'autre, comme des ciseaux.",
+"criteres": [
+"Je lance une jambe tendue puis l'autre",
+"Mes jambes sont au-dessus de l'horizontale",
+"Je garde le dos droit",
+"J'arrive en équilibre"
+],
+"progression": [
+"Au sol",
+"Sur une ligne",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Jambes pliées",
+"Jambes trop basses",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre."
+},
+"fig-poutre-2-210": {
+"description": "Je fais un saut de chat avec un demi-tour.",
+"criteres": [
+"Je monte un genou puis l'autre",
+"Je fais le demi-tour",
+"Mes genoux sont hauts",
+"J'arrive en équilibre"
+],
+"progression": [
+"Saut de chat sur la poutre",
+"Au sol avec demi-tour",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Genoux trop bas",
+"Demi-tour pas fini",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre."
+},
+"fig-poutre-2-211": {
+"description": "Je saute groupée en faisant un demi-tour.",
+"criteres": [
+"Je saute haut",
+"Je monte les genoux à la poitrine",
+"Je fais le demi-tour",
+"J'arrive pieds joints sur la poutre"
+],
+"progression": [
+"Saut groupé sur la poutre",
+"Au sol avec demi-tour",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Genoux trop bas",
+"Demi-tour pas fini",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre."
+},
+"fig-poutre-2-112": {
+"description": "Je saute avec une jambe pliée et l'autre tendue devant, genoux serrés.",
+"criteres": [
+"Je saute haut",
+"Une jambe pliée, l'autre tendue devant",
+"Mes genoux sont serrés",
+"J'arrive en équilibre"
+],
+"progression": [
+"Au sol",
+"Sur une ligne",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Jambe tendue trop basse",
+"Genoux écartés",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre."
+},
+"fig-poutre-2-212": {
+"description": "Je fais un saut cosaque avec un demi-tour.",
+"criteres": [
+"Je saute haut",
+"Je montre la position cosaque",
+"Je fais le demi-tour",
+"J'arrive en équilibre"
+],
+"progression": [
+"Saut cosaque sur la poutre",
+"Au sol avec demi-tour",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Jambe tendue trop basse",
+"Demi-tour pas fini",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre."
+},
+"fig-poutre-3-101": {
+"description": "Sur une jambe, sur la pointe du pied, je fais un tour complet.",
+"criteres": [
+"Je monte sur la demi-pointe",
+"Je garde le corps droit et gainé",
+"Je fais un tour complet",
+"Je finis en équilibre"
+],
+"progression": [
+"Demi-tour sur la poutre",
+"Pirouette au sol",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Talon qui retombe",
+"Corps penché",
+"Tour pas fini"
+],
+"securite": "Tapis autour de la poutre."
+},
+"fig-poutre-3-201": {
+"description": "Sur une jambe, sur la pointe du pied, je fais un tour et demi.",
+"criteres": [
+"Je monte sur la demi-pointe",
+"Je garde le corps droit et gainé",
+"Je fais un tour et demi",
+"Je finis en équilibre"
+],
+"progression": [
+"Pirouette 1/1 tour sur la poutre",
+"Pirouette 1½ tour au sol",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Talon qui retombe",
+"Corps penché",
+"Tour pas fini"
+],
+"securite": "Tapis autour de la poutre."
+},
+"fig-poutre-3-206": {
+"description": "En grand écart debout, buste en bas, je fais un demi-tour sur un pied.",
+"criteres": [
+"Je montre un grand écart debout",
+"Ma jambe d'appui reste tendue",
+"Je fais le demi-tour",
+"Je peux toucher la poutre avec une main"
+],
+"progression": [
+"Grand écart debout au sol",
+"Pirouette plongée au sol",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Écart incomplet",
+"Perdre l'équilibre",
+"Demi-tour pas fini"
+],
+"securite": "Tapis autour de la poutre."
+},
+"fig-poutre-3-207": {
+"description": "Accroupie sur une jambe, l'autre tendue devant, je fais un tour complet.",
+"criteres": [
+"Je m'accroupis sur une jambe",
+"L'autre jambe reste tendue",
+"Je fais un tour complet",
+"Je finis en équilibre"
+],
+"progression": [
+"Demi-tour accroupi",
+"Au sol",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Jambe libre pliée",
+"Perdre l'équilibre",
+"Tour pas fini"
+],
+"securite": "Tapis autour de la poutre."
+},
+"fig-poutre-3-208": {
+"description": "Allongée sur le ventre sur la poutre, je fais un tour ou un tour et demi.",
+"criteres": [
+"Je suis allongée sur le ventre",
+"Je pousse avec les mains",
+"Je fais le tour",
+"Je reste sur la poutre"
+],
+"progression": [
+"Au sol",
+"Sur un banc",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Tomber sur le côté",
+"Tour pas fini",
+"Jambes qui touchent la poutre"
+],
+"securite": "Tapis autour de la poutre."
+},
+"fig-poutre-4-101": {
+"description": "À genoux assise, je me redresse en faisant une vague avec le corps, jusqu'à la pointe des pieds.",
+"criteres": [
+"Je pars à genoux assise",
+"Je fais la vague des genoux jusqu'à la tête",
+"Je monte sur la pointe des pieds",
+"Je finis en équilibre"
+],
+"progression": [
+"Onde du corps debout au sol",
+"À genoux au sol",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Mouvement saccadé",
+"Perdre l'équilibre",
+"Rester sur les talons"
+],
+"securite": "Tapis autour de la poutre."
+},
+"fig-poutre-4-202": {
+"description": "Assise sur la poutre, je pousse sur les mains pour soulever le corps carpé, et je tiens 2 secondes.",
+"criteres": [
+"Je pose les mains à côté des hanches",
+"Je soulève le corps",
+"Mes jambes sont tendues devant",
+"Je tiens 2 secondes"
+],
+"progression": [
+"Au sol entre deux blocs",
+"Sur un banc",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Jambes pliées",
+"Fesses qui touchent",
+"Ne pas tenir 2 secondes"
+],
+"securite": "Tapis autour de la poutre."
+},
+"fig-poutre-4-103": {
+"description": "Je monte à l'ATR sur la poutre, je le tiens 2 secondes, puis je redescends.",
+"criteres": [
+"Je monte à l'ATR bras tendus",
+"Je tiens 2 secondes",
+"Mon corps est gainé et droit",
+"Je redescends en contrôlant"
+],
+"progression": [
+"ATR au sol contre le mur",
+"ATR sur une ligne",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Dos creusé",
+"Bras pliés",
+"Redescendre trop vite"
+],
+"securite": "Tapis autour de la poutre. Un pareur à côté."
+},
+"fig-poutre-4-203": {
+"description": "Je monte à l'ATR sur la poutre et je fais une roulade avant.",
+"criteres": [
+"Je monte à l'ATR bras tendus",
+"Je rentre le menton",
+"Je roule bien droite",
+"Je finis assise ou accroupie"
+],
+"progression": [
+"ATR sur la poutre",
+"Roulade avant sur la poutre",
+"Sur la poutre basse avec un pareur",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Tête qui touche la poutre",
+"Rouler de travers",
+"Tomber de l'ATR"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur."
+},
+"fig-poutre-4-204": {
+"description": "Je fais une roulade avant sur la poutre sans poser les mains.",
+"criteres": [
+"Je rentre le menton",
+"Je roule bien droite",
+"Je ne pose pas les mains",
+"Je finis assise ou accroupie"
+],
+"progression": [
+"Roulade avant avec les mains",
+"Sur la poutre basse",
+"Avec un pareur",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Tête qui touche la poutre",
+"Rouler de travers",
+"Poser les mains"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur."
+},
+"fig-poutre-4-204-2": {
+"description": "Assise sur la poutre, je fais un élan en arrière et je roule en avant sur l'épaule, corps tendu.",
+"criteres": [
+"Je pars assise",
+"Je fais un élan en arrière",
+"Je roule sur l'épaule",
+"Je finis assise ou accroupie"
+],
+"progression": [
+"Au sol",
+"Sur la poutre basse",
+"Avec un pareur",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Rouler de travers",
+"Tête qui touche la poutre",
+"Corps plié"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur."
+},
+"fig-poutre-4-105": {
+"description": "Je fais une roulade arrière sur la poutre, mains posées, et j'arrive sur un ou deux pieds.",
+"criteres": [
+"Je pose les mains sur la poutre",
+"Je roule bien droite",
+"Je pousse avec les mains",
+"J'arrive sur les pieds"
+],
+"progression": [
+"Roulade arrière au sol",
+"Sur une poutre au sol",
+"Sur la poutre basse avec un pareur",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Rouler de travers",
+"Tête qui touche",
+"Ne pas pousser avec les mains"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur."
+},
+"fig-poutre-4-206": {
+"description": "Je roule sur le côté sur la poutre, corps groupé ou tendu.",
+"criteres": [
+"Je reste sur la poutre",
+"Je roule sur le côté",
+"Mon corps reste groupé (ou tendu)",
+"Je finis contrôlée"
+],
+"progression": [
+"Au sol",
+"Sur un banc",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Tomber sur le côté",
+"Rouler trop vite",
+"Corps mou"
+],
+"securite": "Tapis autour de la poutre. Un pareur à côté."
+},
+"fig-poutre-4-107": {
+"description": "Je fais une roue sur la poutre, avec une ou deux mains.",
+"criteres": [
+"Je pose les mains sur la poutre l'une après l'autre",
+"Mes jambes passent bien tendues",
+"Je passe bien à la verticale",
+"J'arrive sur la poutre en équilibre"
+],
+"progression": [
+"Roue sur une ligne au sol",
+"Roue sur une poutre au sol",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Jambes pliées",
+"Pieds qui ratent la poutre",
+"Roue de travers"
+],
+"securite": "Tapis autour de la poutre. Un pareur à côté au début."
+},
+"fig-poutre-4-108": {
+"description": "Je fais un renversement avant sur la poutre, sans envol.",
+"criteres": [
+"Je pose les mains sur la poutre",
+"Je passe par l'ATR",
+"Je cambre le dos",
+"J'arrive debout en équilibre"
+],
+"progression": [
+"Renversement avant au sol",
+"Sur une poutre au sol",
+"Sur la poutre basse avec un pareur",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Bras pliés",
+"Jambes pliées",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur au début."
+},
+"fig-poutre-4-108-2": {
+"description": "Je fais un renversement avant puis tout de suite un renversement arrière (tic-tac).",
+"criteres": [
+"Je fais le renversement avant",
+"Je repars en renversement arrière",
+"Je passe par l'ATR",
+"J'arrive en équilibre"
+],
+"progression": [
+"Renversement avant et arrière au sol",
+"Sur une poutre au sol",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Bras pliés",
+"Perdre l'équilibre au milieu",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur au début."
+},
+"fig-poutre-4-208": {
+"description": "Je fais un renversement avant sur la poutre en posant une seule main.",
+"criteres": [
+"Je pose une main sur la poutre",
+"Je passe par l'ATR",
+"Mes jambes sont tendues",
+"J'arrive debout en équilibre"
+],
+"progression": [
+"Renversement avant à deux mains",
+"Au sol à une main",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Bras plié",
+"Jambes pliées",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur au début."
+},
+"fig-poutre-4-109": {
+"description": "Je fais un renversement arrière sur la poutre, sans envol.",
+"criteres": [
+"Je pars debout, bras en haut",
+"Je cambre le dos et je pose les mains",
+"Je passe par l'ATR",
+"J'arrive debout en équilibre"
+],
+"progression": [
+"Pont au sol",
+"Renversement arrière au sol",
+"Sur la poutre basse avec un pareur",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Bras pliés",
+"Jambes pliées",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur au début."
+},
+"fig-poutre-4-209": {
+"description": "Je fais un renversement arrière sur la poutre en posant une seule main.",
+"criteres": [
+"Je cambre le dos",
+"Je pose une main sur la poutre",
+"Je passe par l'ATR",
+"J'arrive debout en équilibre"
+],
+"progression": [
+"Renversement arrière à deux mains",
+"Au sol à une main",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Bras plié",
+"Jambes pliées",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur au début."
+},
+"fig-poutre-4-210": {
+"description": "Assise une jambe tendue devant, je fais un renversement arrière (Valdez).",
+"criteres": [
+"Je pars assise, une jambe tendue",
+"Je lance la jambe et je pousse",
+"Je passe par l'ATR",
+"J'arrive debout"
+],
+"progression": [
+"Valdez au sol",
+"Sur une poutre au sol",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Bras pliés",
+"Ne pas passer par l'ATR",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur au début."
+},
+"fig-poutre-5-201": {
+"description": "Je fais un renversement avant avec un petit envol, et j'arrive sur un ou deux pieds.",
+"criteres": [
+"Je pousse fort avec les mains",
+"J'ai un petit moment en l'air",
+"Mes jambes sont tendues",
+"J'arrive en équilibre"
+],
+"progression": [
+"Renversement avant sans envol",
+"Au sol avec envol",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Bras pliés",
+"Arriver de travers",
+"Jambes pliées"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur au début."
+},
+"fig-poutre-5-202": {
+"description": "Je fais un flic-flac sur la poutre et j'arrive pieds joints.",
+"criteres": [
+"Je saute en arrière, bras en haut",
+"Je pose les mains sur la poutre",
+"Je pousse fort avec les épaules",
+"J'arrive pieds joints sur la poutre"
+],
+"progression": [
+"Flic-flac au sol",
+"Sur une ligne",
+"Sur la poutre basse avec un pareur",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Mains à côté de la poutre",
+"Bras pliés",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur au début."
+},
+"fig-poutre-5-204": {
+"description": "Je fais un flic-flac en arrivant un pied après l'autre.",
+"criteres": [
+"Je saute en arrière",
+"Je pose les mains sur la poutre",
+"J'arrive un pied après l'autre",
+"Je garde l'équilibre"
+],
+"progression": [
+"Flic-flac jambes décalées au sol",
+"Sur une ligne",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Mains à côté de la poutre",
+"Bras pliés",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur au début."
+},
+"fig-poutre-5-206": {
+"description": "Je fais un flic-flac en partant vers l'avant (Auerbach).",
+"criteres": [
+"Je lance une jambe vers l'avant",
+"Je pars en arrière",
+"Je pose les mains sur la poutre",
+"J'arrive en équilibre"
+],
+"progression": [
+"Au sol",
+"Sur une ligne",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Mains à côté de la poutre",
+"Bras pliés",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur au début."
+},
+"fig-poutre-5-207": {
+"description": "Je fais un flic-flac avec un grand envol et je finis assise à cheval sur la poutre.",
+"criteres": [
+"Je fais un grand envol",
+"Je pose les mains sur la poutre",
+"Je finis assise à cheval",
+"Je garde le contrôle"
+],
+"progression": [
+"Flic-flac sur la poutre",
+"Au sol vers un tapis",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Arriver de travers",
+"Bras pliés",
+"Tomber sur le côté"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur."
+},
+"fig-poutre-5-208": {
+"description": "Je fais une rondade sur la poutre.",
+"criteres": [
+"Je pose les mains sur la poutre",
+"Je ramène les jambes ensemble",
+"Je pousse avec les mains",
+"J'arrive pieds joints"
+],
+"progression": [
+"Rondade au sol",
+"Sur une ligne",
+"Sur la poutre basse",
+"Sur la poutre haute"
+],
+"erreurs": [
+"Mains à côté de la poutre",
+"Jambes écartées à l'arrivée",
+"Arriver de travers"
+],
+"securite": "Tapis autour de la poutre. Toujours un pareur au début."
+},
+"fig-poutre-6-101": {
+"description": "Je fais un renversement avant sans les mains pour sortir de la poutre, avec un demi-tour.",
+"criteres": [
+"Je pousse fort",
+"Je fais le demi-tour en l'air",
+"Mon corps est gainé",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Renversement avant aérien au sol",
+"Sortie depuis la poutre basse",
+"Avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Tourner trop tôt",
+"Corps cassé",
+"Réception jambes tendues"
+],
+"securite": "Tapis épais de réception. Toujours un pareur au début."
+},
+"fig-poutre-6-201": {
+"description": "Je fais un renversement avant sans les mains pour sortir de la poutre, avec un tour complet.",
+"criteres": [
+"Je pousse fort",
+"Je fais le tour complet en l'air",
+"Mon corps est gainé",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Sortie renversement avant ½ vrille",
+"Vrille au trampoline",
+"Avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Tourner trop tôt",
+"Corps cassé",
+"Réception jambes tendues"
+],
+"securite": "Tapis épais de réception. Toujours un pareur au début."
+},
+"fig-poutre-6-201-2": {
+"description": "Je fais une roue sans les mains pour sortir de la poutre, avec un demi-tour.",
+"criteres": [
+"Je pousse fort",
+"Je fais une roue sans les mains",
+"Je fais le demi-tour",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Roue aérienne au sol",
+"Sortie depuis la poutre basse",
+"Avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Tourner trop tôt",
+"Jambes pliées",
+"Réception jambes tendues"
+],
+"securite": "Tapis épais de réception. Toujours un pareur au début."
+},
+"fig-poutre-6-102": {
+"description": "Je fais un salto avant groupé (ou carpé) pour sortir de la poutre.",
+"criteres": [
+"Je saute haut",
+"Je reste groupée pendant le salto",
+"J'ouvre le corps avant d'atterrir",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Salto avant au sol vers un tapis",
+"Sortie depuis la poutre basse",
+"Avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Tourner avant de sauter",
+"Ouvrir trop tôt",
+"Réception jambes tendues"
+],
+"securite": "Tapis épais de réception. Toujours un pareur au début."
+},
+"fig-poutre-6-202": {
+"description": "Je fais un salto avant, le corps tendu, pour sortir de la poutre.",
+"criteres": [
+"Je saute haut",
+"Je garde le corps tendu",
+"Je tourne en entier",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Sortie salto avant groupé",
+"Salto avant tendu au trampoline",
+"Avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Corps cassé",
+"Tourner trop peu",
+"Réception jambes tendues"
+],
+"securite": "Tapis épais de réception. Toujours un pareur au début."
+},
+"fig-poutre-6-202-2": {
+"description": "Je fais un salto avant groupé avec un tour complet (vrille) pour sortir de la poutre.",
+"criteres": [
+"Je saute haut",
+"Je reste groupée",
+"Je fais la vrille complète",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Sortie salto avant groupé",
+"Vrille au trampoline",
+"Avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Vriller trop tôt",
+"Ouvrir trop tôt",
+"Réception de travers"
+],
+"securite": "Tapis épais de réception. Toujours un pareur au début."
+},
+"fig-poutre-6-203": {
+"description": "Je saute en arrière en faisant un demi-tour, puis un salto avant (twist) pour sortir de la poutre.",
+"criteres": [
+"Je saute en arrière",
+"Je fais le demi-tour",
+"J'enchaîne le salto avant groupé",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Twist au sol",
+"Sortie depuis la poutre basse",
+"Avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Demi-tour pas fini",
+"Ouvrir trop tôt",
+"Réception jambes tendues"
+],
+"securite": "Tapis épais de réception. Toujours un pareur au début."
+},
+"fig-poutre-6-104": {
+"description": "Je fais un salto arrière (groupé, carpé ou tendu) pour sortir de la poutre.",
+"criteres": [
+"Je saute haut, bras en haut",
+"Je reste groupée pendant le salto",
+"J'ouvre le corps avant d'atterrir",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Salto arrière au sol",
+"Sortie depuis la poutre basse",
+"Avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Tourner avant de sauter",
+"Ouvrir trop tôt",
+"Réception jambes tendues"
+],
+"securite": "Tapis épais de réception. Toujours un pareur au début."
+},
+"fig-poutre-6-204": {
+"description": "Je fais un salto arrière avec un tour complet (vrille) pour sortir de la poutre.",
+"criteres": [
+"Je saute haut",
+"Je fais la vrille complète",
+"Mon corps est gainé",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Sortie salto arrière",
+"Vrille au trampoline",
+"Avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Vriller trop tôt",
+"Corps cassé",
+"Réception de travers"
+],
+"securite": "Tapis épais de réception. Toujours un pareur au début."
+},
+"fig-poutre-6-106": {
+"description": "Je lance une jambe devant et je fais un salto arrière (Auerbach) sur le côté de la poutre.",
+"criteres": [
+"Je lance une jambe vers l'avant",
+"Je tourne en arrière",
+"Je reste groupée (ou carpée, ou tendue)",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Salto Auerbach au sol",
+"Sortie depuis la poutre basse",
+"Avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Tourner trop peu",
+"Ouvrir trop tôt",
+"Réception jambes tendues"
+],
+"securite": "Tapis épais de réception. Toujours un pareur au début."
+},
+"fig-poutre-6-206": {
+"description": "Je fais un salto Auerbach avec un tour complet (vrille) sur le côté de la poutre.",
+"criteres": [
+"Je lance une jambe vers l'avant",
+"Je tourne en arrière",
+"Je fais la vrille complète",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Sortie salto Auerbach",
+"Vrille au trampoline",
+"Avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Vriller trop tôt",
+"Corps cassé",
+"Réception de travers"
+],
+"securite": "Tapis épais de réception. Toujours un pareur au début."
+},
+"fig-poutre-6-207": {
+"description": "Je fais un salto Auerbach au bout de la poutre.",
+"criteres": [
+"Je lance une jambe vers l'avant",
+"Je tourne en arrière en m'éloignant de la poutre",
+"Je reste groupée (ou carpée)",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Sortie salto Auerbach sur le côté",
+"Au sol vers un tapis",
+"Avec un pareur",
+"L'élément seule"
+],
+"erreurs": [
+"Trop près de la poutre",
+"Ouvrir trop tôt",
+"Réception jambes tendues"
+],
+"securite": "Tapis épais de réception. Toujours un pareur au début."
+},
+"fig-sol-1-101": {
+"description": "Je saute en écartant les jambes en grand écart, une devant, une derrière.",
+"criteres": [
+"Je prends mon appel sur un pied",
+"J'écarte les jambes à 180°",
+"Mes jambes sont tendues, pieds pointés",
+"J'arrive sur un pied, en équilibre"
+],
+"progression": [
+"Grand écart au sol",
+"Petits jetés en courant",
+"Grand jeté par-dessus un petit obstacle",
+"Grand jeté complet"
+],
+"erreurs": [
+"Écart incomplet",
+"Jambe avant pliée",
+"Buste penché en avant"
+],
+"securite": "Bien échauffer les jambes avant. Sol souple."
+},
+"fig-sol-1-201": {
+"description": "Je fais un grand jeté avec un demi-tour.",
+"criteres": [
+"Je prends mon appel sur un pied",
+"Je fais le demi-tour",
+"J'écarte les jambes à 180°",
+"J'arrive en équilibre"
+],
+"progression": [
+"Grand jeté",
+"Saut avec demi-tour",
+"Grand jeté demi-tour lent",
+"Grand jeté demi-tour complet"
+],
+"erreurs": [
+"Écart incomplet",
+"Demi-tour pas fini",
+"Arriver de travers"
+],
+"securite": "Bien échauffer les jambes avant."
+},
+"fig-sol-1-202": {
+"description": "Je lance une jambe, je change de jambe en l'air et je montre un grand écart en tournant (tour jeté).",
+"criteres": [
+"Je lance la jambe tendue",
+"Je change de jambe en l'air",
+"Je montre un grand écart",
+"J'arrive en équilibre"
+],
+"progression": [
+"Grand jeté",
+"Saut fouetté",
+"Tour jeté lent avec un pas",
+"Tour jeté complet"
+],
+"erreurs": [
+"Écart incomplet",
+"Jambes pliées",
+"Arriver de travers"
+],
+"securite": "Bien échauffer les jambes avant."
+},
+"fig-sol-1-103": {
+"description": "Je saute pieds joints, je me groupe puis j'écarte les jambes en grand écart en l'air.",
+"criteres": [
+"Je saute pieds joints",
+"Je me groupe",
+"J'écarte les jambes à 180°",
+"J'arrive pieds joints"
+],
+"progression": [
+"Saut groupé",
+"Grand écart au sol",
+"Saut écart",
+"Élément complet"
+],
+"erreurs": [
+"Écart incomplet",
+"Saut trop bas",
+"Réception jambes tendues"
+],
+"securite": "Bien échauffer les jambes avant."
+},
+"fig-sol-1-203": {
+"description": "Je tourne en sautant, le buste à plat, les jambes écartées en l'air au-dessus des hanches (butterfly).",
+"criteres": [
+"Je tourne le buste parallèle au sol",
+"Je lance les jambes l'une après l'autre",
+"Mes pieds montent au-dessus des hanches",
+"J'arrive en équilibre"
+],
+"progression": [
+"Lancer de jambes en tournant",
+"Butterfly lent avec un pareur",
+"Butterfly en série",
+"Élément complet"
+],
+"erreurs": [
+"Buste qui se redresse",
+"Jambes trop basses",
+"Arriver de travers"
+],
+"securite": "Sol souple. Bien échauffer le dos et les jambes."
+},
+"fig-sol-1-203-2": {
+"description": "Comme le butterfly avant, mais en tournant vers l'arrière.",
+"criteres": [
+"Je tourne le buste parallèle au sol",
+"Je lance les jambes l'une après l'autre",
+"Mes pieds sont à hauteur des hanches",
+"J'arrive en équilibre"
+],
+"progression": [
+"Butterfly avant",
+"Lancer de jambes en arrière",
+"Butterfly arrière lent",
+"Élément complet"
+],
+"erreurs": [
+"Buste qui se redresse",
+"Jambes trop basses",
+"Arriver de travers"
+],
+"securite": "Sol souple. Bien échauffer le dos et les jambes."
+},
+"fig-sol-1-104": {
+"description": "Je fais un grand jeté et je tourne d'un quart de tour pour finir carpée jambes écartées.",
+"criteres": [
+"Je prends mon appel sur un pied",
+"Je tourne d'un quart de tour",
+"Mes deux jambes sont au-dessus de l'horizontale",
+"J'arrive sur un ou deux pieds"
+],
+"progression": [
+"Saut carpé écarté",
+"Grand jeté",
+"Élément lent",
+"Élément complet"
+],
+"erreurs": [
+"Jambes trop basses",
+"Quart de tour pas fini",
+"Arriver de travers"
+],
+"securite": "Bien échauffer les jambes avant."
+},
+"fig-sol-1-204": {
+"description": "Je fais un grand jeté en changeant de jambe, puis un quart de tour pour finir en grand écart de côté (Johnson).",
+"criteres": [
+"Je change de jambe en l'air",
+"Je fais le quart de tour",
+"Je montre un grand écart",
+"J'arrive en équilibre"
+],
+"progression": [
+"Grand jeté changement de jambe",
+"Grand jeté ¼ tour carpé écarté",
+"Élément lent",
+"Élément complet"
+],
+"erreurs": [
+"Écart incomplet",
+"Pas de changement de jambe visible",
+"Arriver de travers"
+],
+"securite": "Bien échauffer les jambes avant."
+},
+"fig-sol-1-105": {
+"description": "Je fais un grand jeté en changeant de jambe et je finis en position cosaque.",
+"criteres": [
+"Je lance une jambe",
+"Je change de jambe en l'air",
+"Je montre la position cosaque",
+"J'arrive en équilibre"
+],
+"progression": [
+"Saut cosaque",
+"Changement de jambe en sautant",
+"Élément lent",
+"Élément complet"
+],
+"erreurs": [
+"Pas de changement de jambe visible",
+"Jambe tendue trop basse",
+"Arriver de travers"
+],
+"securite": "Bien échauffer les jambes avant."
+},
+"fig-sol-1-205": {
+"description": "Je lance une jambe, je change de jambe en l'air et je montre un grand écart.",
+"criteres": [
+"Je lance la jambe à 45°",
+"Je change de jambe en l'air",
+"Je montre un grand écart à 180°",
+"J'arrive en équilibre"
+],
+"progression": [
+"Grand jeté",
+"Changement de jambe en sautant",
+"Élément lent",
+"Élément complet"
+],
+"erreurs": [
+"Écart incomplet",
+"Jambes pliées",
+"Arriver de travers"
+],
+"securite": "Bien échauffer les jambes avant."
+},
+"fig-sol-1-106": {
+"description": "Je saute pieds joints et je lève les jambes serrées devant moi (carpé).",
+"criteres": [
+"Je saute pieds joints",
+"Je lève les jambes serrées devant",
+"Mes jambes sont tendues",
+"J'arrive pieds joints"
+],
+"progression": [
+"Carpé assis au sol",
+"Saut carpé avec un mini-trampoline",
+"Saut carpé au sol",
+"Saut carpé haut"
+],
+"erreurs": [
+"Jambes pliées",
+"Jambes trop basses",
+"Buste penché"
+],
+"securite": "Sol souple."
+},
+"fig-sol-1-206": {
+"description": "Je saute pieds joints en cambrant le dos, la tête en arrière, les pieds qui touchent presque la tête (saut de mouton).",
+"criteres": [
+"Je saute pieds joints",
+"Je cambre le haut du dos",
+"Mes pieds montent vers la tête",
+"J'arrive en équilibre"
+],
+"progression": [
+"Pont au sol",
+"Saut cambré",
+"Élément lent",
+"Élément complet"
+],
+"erreurs": [
+"Pieds trop loin de la tête",
+"Saut trop bas",
+"Arriver de travers"
+],
+"securite": "Bien échauffer le dos avant."
+},
+"fig-sol-1-107": {
+"description": "Je saute pieds joints et j'écarte les jambes tendues devant moi (carpé écarté).",
+"criteres": [
+"Je saute pieds joints",
+"J'écarte les jambes devant moi",
+"Mes jambes sont au-dessus de l'horizontale",
+"J'arrive pieds joints"
+],
+"progression": [
+"Carpé écarté assis au sol",
+"Saut avec un mini-trampoline",
+"Saut carpé écarté au sol",
+"Élément haut"
+],
+"erreurs": [
+"Jambes trop basses",
+"Jambes pliées",
+"Buste penché"
+],
+"securite": "Bien échauffer les jambes avant."
+},
+"fig-sol-1-207": {
+"description": "Je fais un saut carpé écarté avec un demi-tour.",
+"criteres": [
+"Je saute pieds joints",
+"Je fais le demi-tour",
+"J'écarte les jambes devant",
+"J'arrive pieds joints"
+],
+"progression": [
+"Saut carpé écarté",
+"Saut demi-tour",
+"Élément lent",
+"Élément complet"
+],
+"erreurs": [
+"Jambes trop basses",
+"Demi-tour pas fini",
+"Arriver de travers"
+],
+"securite": "Bien échauffer les jambes avant."
+},
+"fig-sol-1-207-2": {
+"description": "Je fais un saut écart avec un demi-tour.",
+"criteres": [
+"Je saute pieds joints",
+"Je fais le demi-tour",
+"J'écarte les jambes à 180°",
+"J'arrive pieds joints"
+],
+"progression": [
+"Saut écart",
+"Saut demi-tour",
+"Élément lent",
+"Élément complet"
+],
+"erreurs": [
+"Écart incomplet",
+"Demi-tour pas fini",
+"Arriver de travers"
+],
+"securite": "Bien échauffer les jambes avant."
+},
+"fig-sol-1-108": {
+"description": "Je fais un saut carpé écarté et j'arrive à plat ventre, en appui sur les mains.",
+"criteres": [
+"Je saute pieds joints",
+"J'écarte les jambes devant",
+"Je pose les mains en premier",
+"J'arrive en appui, corps gainé"
+],
+"progression": [
+"Saut carpé écarté",
+"Chute à plat ventre sur un tapis épais",
+"Élément sur un tapis épais",
+"Élément au sol"
+],
+"erreurs": [
+"Arriver sans les mains",
+"Bras pliés à l'arrivée",
+"Dos creusé"
+],
+"securite": "Tapis souple au début. Bras tendus pour amortir."
+},
+"fig-sol-1-108-2": {
+"description": "Je saute sur un pied avec un tour complet, jambes écartées, et j'arrive à plat ventre en appui.",
+"criteres": [
+"Je prends mon appel sur un pied",
+"Je fais un tour complet",
+"Je pose les mains en premier",
+"J'arrive en appui, corps gainé"
+],
+"progression": [
+"Saut tour complet",
+"Chute à plat ventre sur un tapis épais",
+"Élément sur un tapis épais",
+"Élément au sol"
+],
+"erreurs": [
+"Arriver sans les mains",
+"Tour pas fini",
+"Dos creusé"
+],
+"securite": "Tapis souple au début. Bras tendus pour amortir."
+},
+"fig-sol-1-208": {
+"description": "Je fais un saut carpé écarté avec un tour complet et j'arrive à plat ventre en appui.",
+"criteres": [
+"Je saute pieds joints",
+"Je fais le tour complet",
+"Je pose les mains en premier",
+"J'arrive en appui, corps gainé"
+],
+"progression": [
+"Saut carpé écarté à plat ventre",
+"Saut tour complet",
+"Élément sur un tapis épais",
+"Élément au sol"
+],
+"erreurs": [
+"Arriver sans les mains",
+"Tour pas fini",
+"Dos creusé"
+],
+"securite": "Tapis souple au début. Bras tendus pour amortir."
+},
+"fig-sol-1-208-2": {
+"description": "Je saute sur un pied avec un tour et demi à l'horizontale et j'arrive à plat ventre en appui.",
+"criteres": [
+"Je prends mon appel sur un pied",
+"Je tourne à l'horizontale",
+"Je pose les mains en premier",
+"J'arrive en appui, corps gainé"
+],
+"progression": [
+"Saut 1/1 tour à plat ventre",
+"Élément sur un tapis épais",
+"Élément lent",
+"Élément au sol"
+],
+"erreurs": [
+"Arriver sans les mains",
+"Tour pas fini",
+"Dos creusé"
+],
+"securite": "Tapis souple au début. Bras tendus pour amortir."
+},
+"fig-sol-1-109": {
+"description": "Je saute pieds joints et j'écarte les jambes en grand écart en l'air.",
+"criteres": [
+"Je saute pieds joints",
+"J'écarte les jambes à 180°",
+"Mes jambes sont tendues",
+"J'arrive pieds joints"
+],
+"progression": [
+"Grand écart au sol",
+"Saut avec un mini-trampoline",
+"Saut écart au sol",
+"Élément haut"
+],
+"erreurs": [
+"Écart incomplet",
+"Jambes pliées",
+"Réception jambes tendues"
+],
+"securite": "Bien échauffer les jambes avant."
+},
+"fig-sol-1-109-2": {
+"description": "Je saute pieds joints, la jambe avant pliée et la jambe arrière tendue, comme une biche.",
+"criteres": [
+"Je saute pieds joints",
+"Ma jambe avant est pliée",
+"Ma jambe arrière est tendue",
+"J'arrive pieds joints"
+],
+"progression": [
+"Position de biche au sol",
+"Saut avec un mini-trampoline",
+"Saut de biche au sol",
+"Élément haut"
+],
+"erreurs": [
+"Jambe arrière pliée",
+"Saut trop bas",
+"Réception jambes tendues"
+],
+"securite": "Bien échauffer les jambes avant."
+},
+"fig-sol-1-109-3": {
+"description": "Je fais un saut de biche avec un demi-tour.",
+"criteres": [
+"Je saute pieds joints",
+"Je fais le demi-tour",
+"Je montre la position de biche",
+"J'arrive pieds joints"
+],
+"progression": [
+"Saut de biche",
+"Saut demi-tour",
+"Élément lent",
+"Élément complet"
+],
+"erreurs": [
+"Jambe arrière pliée",
+"Demi-tour pas fini",
+"Arriver de travers"
+],
+"securite": "Bien échauffer les jambes avant."
+},
+"fig-sol-1-109-4": {
+"description": "Je saute pieds joints, j'écarte les jambes en grand écart en l'air et j'arrive sur un pied.",
+"criteres": [
+"Je saute pieds joints",
+"J'écarte les jambes à 180°",
+"J'arrive sur un pied",
+"Je tiens l'équilibre"
+],
+"progression": [
+"Grand écart au sol",
+"Sissonne lente",
+"Sissonne en série",
+"Élément complet"
+],
+"erreurs": [
+"Écart incomplet",
+"Jambes pliées",
+"Perdre l'équilibre à l'arrivée"
+],
+"securite": "Bien échauffer les jambes avant."
+},
+"fig-sol-1-209": {
+"description": "Je saute en grand écart et je monte le pied arrière jusqu'à la tête, dos cambré.",
+"criteres": [
+"Je saute pieds joints",
+"Mon pied arrière monte jusqu'à la tête",
+"Je cambre le dos et je lève la tête",
+"J'arrive en équilibre"
+],
+"progression": [
+"Saut écart",
+"Pied-tête au sol",
+"Élément lent",
+"Élément complet"
+],
+"erreurs": [
+"Pied trop bas",
+"Écart incomplet",
+"Arriver de travers"
+],
+"securite": "Bien échauffer le dos et les jambes."
+},
+"fig-sol-1-209-2": {
+"description": "Je fais un saut de biche en montant le pied arrière jusqu'à la tête, les deux jambes pliées.",
+"criteres": [
+"Je saute pieds joints",
+"Mes deux jambes sont pliées",
+"Mon pied arrière monte jusqu'à la tête",
+"J'arrive en équilibre"
+],
+"progression": [
+"Saut de biche",
+"Pied-tête au sol",
+"Élément lent",
+"Élément complet"
+],
+"erreurs": [
+"Pied trop bas",
+"Dos pas cambré",
+"Arriver de travers"
+],
+"securite": "Bien échauffer le dos et les jambes."
+},
+"fig-sol-1-209-3": {
+"description": "Je fais un saut écart en montant le pied arrière jusqu'à la tête.",
+"criteres": [
+"Je saute pieds joints",
+"J'écarte les jambes à 180°",
+"Mon pied arrière monte jusqu'à la tête",
+"J'arrive en équilibre"
+],
+"progression": [
+"Saut écart",
+"Saut pied-tête",
+"Élément lent",
+"Élément complet"
+],
+"erreurs": [
+"Pied trop bas",
+"Écart incomplet",
+"Arriver de travers"
+],
+"securite": "Bien échauffer le dos et les jambes."
+},
+"fig-sol-1-209-4": {
+"description": "Je fais un saut écart pied-tête avec un demi-tour (Vulcan).",
+"criteres": [
+"Je saute pieds joints",
+"Je fais le demi-tour",
+"Mon pied arrière monte jusqu'à la tête",
+"J'arrive en équilibre"
+],
+"progression": [
+"Saut écart pied-tête",
+"Saut écart demi-tour",
+"Élément lent",
+"Élément complet"
+],
+"erreurs": [
+"Pied trop bas",
+"Demi-tour pas fini",
+"Arriver de travers"
+],
+"securite": "Bien échauffer le dos et les jambes."
+},
+"fig-sol-1-110": {
+"description": "Je saute bien droite et je fais un tour complet en l'air.",
+"criteres": [
+"Je saute bien droite, bras serrés",
+"Je fais un tour complet",
+"Mon corps reste gainé",
+"J'arrive pieds joints, face au même côté"
+],
+"progression": [
+"Saut demi-tour",
+"Saut 3/4 de tour",
+"Saut tour complet",
+"Saut tour complet en série"
+],
+"erreurs": [
+"Tour pas fini",
+"Corps qui se penche",
+"Réception jambes tendues"
+],
+"securite": "Sol souple."
+},
+"fig-sol-1-111": {
+"description": "Je saute en montant un genou puis l'autre, comme un chat.",
+"criteres": [
+"Je monte un genou puis l'autre",
+"Mes genoux sont au-dessus de l'horizontale",
+"Je garde le dos droit",
+"J'arrive en équilibre"
+],
+"progression": [
+"Montées de genoux sur place",
+"Saut de chat lent",
+"Saut de chat en série",
+"Élément haut"
+],
+"erreurs": [
+"Genoux trop bas",
+"Dos penché",
+"Arriver de travers"
+],
+"securite": "Sol souple."
+},
+"fig-sol-1-211": {
+"description": "Je fais un saut de chat avec un tour complet.",
+"criteres": [
+"Je monte un genou puis l'autre",
+"Je fais un tour complet",
+"Mes genoux sont hauts",
+"J'arrive en équilibre"
+],
+"progression": [
+"Saut de chat",
+"Saut de chat demi-tour",
+"Élément lent",
+"Élément complet"
+],
+"erreurs": [
+"Genoux trop bas",
+"Tour pas fini",
+"Arriver de travers"
+],
+"securite": "Sol souple."
+},
+"fig-sol-1-112": {
+"description": "Je lance une jambe devant, je saute et je fais un demi-tour pour arriver en arabesque (saut fouetté).",
+"criteres": [
+"Je lance la jambe tendue devant",
+"Je fais le demi-tour en l'air",
+"J'arrive en arabesque",
+"Ma jambe arrière est au-dessus de l'horizontale"
+],
+"progression": [
+"Arabesque au sol",
+"Lancer de jambe et demi-tour",
+"Élément lent",
+"Élément complet"
+],
+"erreurs": [
+"Jambe arrière trop basse",
+"Arriver de travers",
+"Buste qui tombe"
+],
+"securite": "Sol souple."
+},
+"fig-sol-1-212": {
+"description": "Je saute sur un pied avec un demi-tour, la jambe libre tendue au-dessus de l'horizontale pendant tout le tour.",
+"criteres": [
+"Je prends mon appel sur un pied",
+"Ma jambe libre est tendue et haute",
+"Je fais le demi-tour",
+"J'arrive en équilibre"
+],
+"progression": [
+"Lancer de jambe",
+"Saut demi-tour",
+"Élément lent",
+"Élément complet"
+],
+"erreurs": [
+"Jambe libre trop basse",
+"Demi-tour pas fini",
+"Arriver de travers"
+],
+"securite": "Sol souple."
+},
+"fig-sol-1-213": {
+"description": "Je saute groupée en faisant un tour complet.",
+"criteres": [
+"Je saute haut",
+"Je monte les genoux à la poitrine",
+"Je fais un tour complet",
+"J'arrive pieds joints"
+],
+"progression": [
+"Saut groupé",
+"Saut groupé demi-tour",
+"Élément lent",
+"Élément complet"
+],
+"erreurs": [
+"Genoux trop bas",
+"Tour pas fini",
+"Réception jambes tendues"
+],
+"securite": "Sol souple."
+},
+"fig-sol-1-114": {
+"description": "Je saute avec une jambe pliée et l'autre tendue devant, genoux serrés (saut cosaque).",
+"criteres": [
+"Je saute haut",
+"Une jambe pliée, l'autre tendue devant",
+"Ma jambe tendue est au-dessus de l'horizontale",
+"Mes genoux sont serrés"
+],
+"progression": [
+"Position cosaque assise au sol",
+"Saut avec un mini-trampoline",
+"Saut cosaque au sol",
+"Élément haut"
+],
+"erreurs": [
+"Jambe tendue trop basse",
+"Genoux écartés",
+"Arriver de travers"
+],
+"securite": "Sol souple."
+},
+"fig-sol-1-214": {
+"description": "Je fais un saut cosaque avec un tour complet.",
+"criteres": [
+"Je saute haut",
+"Je montre la position cosaque",
+"Je fais un tour complet",
+"J'arrive en équilibre"
+],
+"progression": [
+"Saut cosaque",
+"Saut cosaque demi-tour",
+"Élément lent",
+"Élément complet"
+],
+"erreurs": [
+"Jambe tendue trop basse",
+"Tour pas fini",
+"Arriver de travers"
+],
+"securite": "Sol souple."
+},
+"fig-sol-1-214-2": {
+"description": "Je fais un saut cosaque avec un tour complet et j'arrive à plat ventre en appui.",
+"criteres": [
+"Je saute haut",
+"Je fais un tour complet",
+"Je pose les mains en premier",
+"J'arrive en appui, corps gainé"
+],
+"progression": [
+"Saut cosaque 1/1 tour",
+"Chute à plat ventre sur un tapis épais",
+"Élément sur un tapis épais",
+"Élément au sol"
+],
+"erreurs": [
+"Arriver sans les mains",
+"Tour pas fini",
+"Dos creusé"
+],
+"securite": "Tapis souple au début. Bras tendus pour amortir."
+},
+"fig-sol-2-101": {
+"description": "Sur une jambe, sur la pointe du pied, je fais un tour complet.",
+"criteres": [
+"Je monte sur la demi-pointe",
+"Je garde le corps droit et gainé",
+"Je fais un tour complet",
+"Je finis en équilibre"
+],
+"progression": [
+"Demi-tour sur la pointe",
+"Pirouette 3/4 de tour",
+"Pirouette complète",
+"Pirouette en série"
+],
+"erreurs": [
+"Talon qui retombe",
+"Corps penché",
+"Tour pas fini"
+],
+"securite": "Sol lisse, pieds nus ou chaussons."
+},
+"fig-sol-2-201": {
+"description": "Sur une jambe, sur la pointe du pied, je fais deux tours complets.",
+"criteres": [
+"Je monte sur la demi-pointe",
+"Je garde le corps droit et gainé",
+"Je fais deux tours",
+"Je finis en équilibre"
+],
+"progression": [
+"Pirouette 1/1 tour",
+"Pirouette 1½ tour",
+"Pirouette 2/1 tours lente",
+"Élément complet"
+],
+"erreurs": [
+"Talon qui retombe",
+"Corps penché",
+"Tour pas fini"
+],
+"securite": "Sol lisse, pieds nus ou chaussons."
+},
+"fig-sol-2-202": {
+"description": "Je fais une pirouette complète, la jambe libre tendue devant moi à l'horizontale.",
+"criteres": [
+"Je monte sur la demi-pointe",
+"Ma jambe libre est tendue devant, à l'horizontale",
+"Je fais un tour complet",
+"Je finis en équilibre"
+],
+"progression": [
+"Pirouette 1/1 tour",
+"Équilibre jambe tendue devant",
+"Élément lent",
+"Élément complet"
+],
+"erreurs": [
+"Jambe libre qui tombe",
+"Corps penché",
+"Tour pas fini"
+],
+"securite": "Sol lisse, pieds nus ou chaussons."
+},
+"fig-sol-2-203": {
+"description": "Je fais une pirouette complète en tenant ma jambe libre en haut, en grand écart.",
+"criteres": [
+"Je tiens ma jambe en haut avec la main",
+"Je monte sur la demi-pointe",
+"Je fais un tour complet",
+"Je finis en équilibre"
+],
+"progression": [
+"Équilibre jambe tenue en haut",
+"Pirouette 1/1 tour",
+"Élément lent",
+"Élément complet"
+],
+"erreurs": [
+"Jambe qui descend",
+"Corps penché",
+"Tour pas fini"
+],
+"securite": "Bien échauffer les jambes avant."
+},
+"fig-sol-2-204": {
+"description": "Je fais une pirouette complète, la jambe arrière pliée en attitude, le genou à l'horizontale.",
+"criteres": [
+"Je monte sur la demi-pointe",
+"Ma jambe arrière est pliée, genou haut",
+"Je fais un tour complet",
+"Je finis en équilibre"
+],
+"progression": [
+"Position d'attitude au sol",
+"Pirouette 1/1 tour",
+"Élément lent",
+"Élément complet"
+],
+"erreurs": [
+"Genou qui tombe",
+"Corps penché",
+"Tour pas fini"
+],
+"securite": "Sol lisse, pieds nus ou chaussons."
+},
+"fig-sol-2-205": {
+"description": "Je fais une pirouette complète en arabesque, la jambe arrière au-dessus de l'horizontale.",
+"criteres": [
+"Je monte sur la demi-pointe",
+"Ma jambe arrière est tendue et haute",
+"Je fais un tour complet",
+"Je finis en équilibre"
+],
+"progression": [
+"Arabesque au sol",
+"Pirouette 1/1 tour",
+"Élément lent",
+"Élément complet"
+],
+"erreurs": [
+"Jambe arrière qui tombe",
+"Buste qui tombe",
+"Tour pas fini"
+],
+"securite": "Sol lisse, pieds nus ou chaussons."
+},
+"fig-sol-2-206": {
+"description": "En grand écart debout, buste en bas, je fais un tour complet sans toucher le sol avec les mains.",
+"criteres": [
+"Je montre un grand écart debout",
+"Ma jambe d'appui reste tendue",
+"Je fais un tour complet",
+"Je ne pose pas les mains"
+],
+"progression": [
+"Grand écart debout",
+"Pirouette plongée demi-tour",
+"Élément lent",
+"Élément complet"
+],
+"erreurs": [
+"Écart incomplet",
+"Poser les mains",
+"Tour pas fini"
+],
+"securite": "Bien échauffer les jambes avant."
+},
+"fig-sol-2-207": {
+"description": "Accroupie sur une jambe, l'autre tendue devant, je fais un tour complet.",
+"criteres": [
+"Je m'accroupis sur une jambe",
+"L'autre jambe reste tendue",
+"Je fais un tour complet",
+"Je finis en équilibre"
+],
+"progression": [
+"Position accroupie jambe tendue",
+"Demi-tour accroupi",
+"Élément lent",
+"Élément complet"
+],
+"erreurs": [
+"Jambe libre pliée",
+"Perdre l'équilibre",
+"Tour pas fini"
+],
+"securite": "Sol lisse."
+},
+"fig-sol-2-208": {
+"description": "Assise sur le dos, jambes repliées vers moi, je fais au moins deux tours sur le dos.",
+"criteres": [
+"Je m'assieds sur le haut du dos",
+"Je ferme l'angle buste-jambes",
+"Je fais au moins deux tours",
+"Je finis contrôlée"
+],
+"progression": [
+"Tour sur les fesses",
+"Tour sur le dos",
+"Deux tours sur le dos",
+"Élément complet"
+],
+"erreurs": [
+"Angle trop ouvert",
+"Perdre la vitesse",
+"Tour pas fini"
+],
+"securite": "Sol lisse."
+},
+"fig-sol-3-101": {
+"description": "Je monte à l'ATR et je fais un demi-tour ou un tour complet sur les mains.",
+"criteres": [
+"Je monte à l'ATR bras tendus",
+"Mon corps est gainé",
+"Je tourne en déplaçant les mains",
+"Je redescends en contrôlant"
+],
+"progression": [
+"ATR contre le mur",
+"ATR tenu",
+"Demi-tour à l'ATR",
+"Tour complet à l'ATR"
+],
+"erreurs": [
+"Dos creusé",
+"Bras pliés",
+"Redescendre trop vite"
+],
+"securite": "Sol souple. Un pareur au début."
+},
+"fig-sol-3-201": {
+"description": "Je monte à l'ATR et je fais un tour et demi ou deux tours sur les mains.",
+"criteres": [
+"Je monte à l'ATR bras tendus",
+"Mon corps est gainé",
+"Je tourne en déplaçant les mains",
+"Je redescends en contrôlant"
+],
+"progression": [
+"ATR avec tour complet",
+"Tour et demi à l'ATR",
+"Deux tours à l'ATR",
+"Élément complet"
+],
+"erreurs": [
+"Dos creusé",
+"Bras pliés",
+"Perdre l'équilibre"
+],
+"securite": "Sol souple."
+},
+"fig-sol-3-102": {
+"description": "Je plonge en avant en l'air comme un poisson, puis je fais une roulade avant.",
+"criteres": [
+"Je saute haut et loin",
+"Mon corps est tendu en l'air",
+"Je pose les mains et je rentre le menton",
+"Je roule et je me relève"
+],
+"progression": [
+"Roulade avant",
+"Roulade avant plongée sur un tapis",
+"Saut de poisson par-dessus un petit obstacle",
+"Élément complet"
+],
+"erreurs": [
+"Ne pas rentrer le menton",
+"Arriver sur la tête",
+"Corps plié en l'air"
+],
+"securite": "Tapis épais au début. Toujours rentrer le menton."
+},
+"fig-sol-3-103": {
+"description": "Je fais une roulade arrière jusqu'à l'ATR, puis un demi-tour ou un tour complet sur les mains.",
+"criteres": [
+"Je roule en arrière",
+"Je pousse fort avec les bras jusqu'à l'ATR",
+"Je tourne à l'ATR",
+"Je redescends en contrôlant"
+],
+"progression": [
+"Roulade arrière",
+"Roulade arrière à l'ATR",
+"Demi-tour à l'ATR",
+"Élément complet"
+],
+"erreurs": [
+"Bras pliés",
+"Dos creusé à l'ATR",
+"Pousser trop tard"
+],
+"securite": "Sol souple. Un pareur au début."
+},
+"fig-sol-3-203": {
+"description": "Je fais une roulade arrière jusqu'à l'ATR, puis un tour et demi ou deux tours sur les mains.",
+"criteres": [
+"Je roule en arrière",
+"Je pousse jusqu'à l'ATR",
+"Je tourne à l'ATR",
+"Je redescends en contrôlant"
+],
+"progression": [
+"Roulade arrière à l'ATR avec tour",
+"Tour et demi à l'ATR",
+"Élément lent",
+"Élément complet"
+],
+"erreurs": [
+"Bras pliés",
+"Perdre l'équilibre",
+"Pousser trop tard"
+],
+"securite": "Sol souple."
+},
+"fig-sol-3-104": {
+"description": "Je fais un renversement arrière jusqu'à l'ATR, puis un tour complet sur les mains.",
+"criteres": [
+"Je cambre le dos et je pose les mains",
+"Je m'arrête à l'ATR",
+"Je fais un tour complet",
+"Je redescends en contrôlant"
+],
+"progression": [
+"Renversement arrière",
+"ATR avec tour complet",
+"Élément avec un pareur",
+"Élément seule"
+],
+"erreurs": [
+"Dos creusé à l'ATR",
+"Bras pliés",
+"Perdre l'équilibre"
+],
+"securite": "Sol souple. Un pareur au début."
+},
+"fig-sol-3-105": {
+"description": "Je fais un renversement avant avec un petit envol pour arriver debout.",
+"criteres": [
+"Je pose les mains",
+"Je pousse fort avec les épaules",
+"J'ai un moment en l'air",
+"J'arrive debout, bras en haut"
+],
+"progression": [
+"Renversement avant",
+"Renversement avant sur un plan incliné",
+"Élément avec un pareur",
+"Élément seule"
+],
+"erreurs": [
+"Bras pliés",
+"Tête rentrée",
+"Réception assise"
+],
+"securite": "Tapis épais au début. Un pareur au début."
+},
+"fig-sol-3-105-2": {
+"description": "Je saute en arrière avec un demi-tour, puis je fais un renversement avant avec envol.",
+"criteres": [
+"Je saute avec un demi-tour",
+"Je pose les mains",
+"Je pousse fort",
+"J'arrive debout"
+],
+"progression": [
+"Renversement avant avec envol",
+"Saut demi-tour",
+"Élément avec un pareur",
+"Élément seule"
+],
+"erreurs": [
+"Demi-tour pas fini",
+"Bras pliés",
+"Réception assise"
+],
+"securite": "Tapis épais au début. Un pareur au début."
+},
+"fig-sol-3-107": {
+"description": "Je saute en arrière sur les mains et je repousse pour arriver debout (flic-flac).",
+"criteres": [
+"Je pars en arrière comme pour m'asseoir",
+"Je pose les mains bras tendus",
+"Je repousse fort avec les épaules",
+"J'arrive pieds joints"
+],
+"progression": [
+"Pont",
+"Flic-flac sur un rouleau avec un pareur",
+"Flic-flac avec un pareur",
+"Élément seule"
+],
+"erreurs": [
+"Bras pliés",
+"Jambes écartées",
+"Saut trop haut au lieu d'en arrière"
+],
+"securite": "Tapis épais au début. Toujours un pareur au début."
+},
+"fig-sol-3-107-2": {
+"description": "Je saute en arrière avec un quart de tour, je fais une roue sans les mains puis encore un quart de tour pour arriver à plat ventre (Tsavdaridou).",
+"criteres": [
+"Je fais le quart de tour",
+"Je fais la roue",
+"Je fais le deuxième quart de tour",
+"J'arrive en appui, corps gainé"
+],
+"progression": [
+"Roue",
+"Roue aérienne",
+"Élément sur un tapis épais",
+"Élément au sol"
+],
+"erreurs": [
+"Arriver sans les mains",
+"Tourner trop peu",
+"Dos creusé"
+],
+"securite": "Tapis épais au début. Un pareur au début."
+},
+"fig-sol-3-207": {
+"description": "Je fais un flic-flac avec un tour complet avant de poser les mains.",
+"criteres": [
+"Je saute en arrière",
+"Je fais le tour complet",
+"Je pose les mains",
+"J'arrive pieds joints"
+],
+"progression": [
+"Flic-flac",
+"Vrille au trampoline",
+"Élément avec un pareur",
+"Élément seule"
+],
+"erreurs": [
+"Vriller trop tard",
+"Bras pliés",
+"Réception de travers"
+],
+"securite": "Tapis épais au début. Toujours un pareur au début."
+},
+"fig-sol-4-101": {
+"description": "Je fais un salto avant groupé ou carpé.",
+"criteres": [
+"Je saute haut, bras en haut",
+"Je me groupe vite",
+"Je tourne en entier",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Roulade avant plongée",
+"Salto avant au mini-trampoline",
+"Salto avant avec un pareur",
+"Élément seule"
+],
+"erreurs": [
+"Tourner avant de sauter",
+"Ouvrir trop tôt",
+"Réception jambes tendues"
+],
+"securite": "Tapis épais au début. Toujours un pareur au début."
+},
+"fig-sol-4-201": {
+"description": "Je fais un salto avant groupé avec une demi-vrille ou une vrille complète.",
+"criteres": [
+"Je saute haut",
+"Je reste groupée",
+"Je fais la vrille",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Salto avant groupé",
+"Vrille au trampoline",
+"Élément avec un pareur",
+"Élément seule"
+],
+"erreurs": [
+"Vriller trop tôt",
+"Ouvrir trop tôt",
+"Réception de travers"
+],
+"securite": "Tapis épais au début. Toujours un pareur au début."
+},
+"fig-sol-4-202": {
+"description": "Je fais un salto avant le corps tendu.",
+"criteres": [
+"Je saute haut",
+"Je garde le corps tendu",
+"Je tourne en entier",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Salto avant groupé",
+"Salto avant tendu au trampoline",
+"Élément avec un pareur",
+"Élément seule"
+],
+"erreurs": [
+"Corps cassé",
+"Tourner trop peu",
+"Réception jambes tendues"
+],
+"securite": "Tapis épais au début. Toujours un pareur au début."
+},
+"fig-sol-4-103": {
+"description": "Je fais un renversement avant sans poser les mains.",
+"criteres": [
+"Je lance la jambe fort",
+"Je passe à l'envers sans les mains",
+"Je cambre le dos",
+"J'arrive debout"
+],
+"progression": [
+"Renversement avant avec envol",
+"Élément au mini-trampoline",
+"Élément avec un pareur",
+"Élément seule"
+],
+"erreurs": [
+"Jambes pliées",
+"Tourner trop peu",
+"Arriver de travers"
+],
+"securite": "Tapis épais au début. Toujours un pareur au début."
+},
+"fig-sol-4-104": {
+"description": "Je fais une roue ou une rondade sans poser les mains.",
+"criteres": [
+"Je lance la jambe fort",
+"Je passe à l'envers sans les mains",
+"Mes jambes sont tendues",
+"J'arrive en équilibre"
+],
+"progression": [
+"Roue avec une main",
+"Roue aérienne sur un plan incliné",
+"Élément avec un pareur",
+"Élément seule"
+],
+"erreurs": [
+"Jambes pliées",
+"Tourner trop peu",
+"Arriver de travers"
+],
+"securite": "Tapis épais au début. Un pareur au début."
+},
+"fig-sol-4-105": {
+"description": "Je fais un salto de côté, groupé ou carpé.",
+"criteres": [
+"Je prends mon appel en avant",
+"Je tourne sur le côté",
+"Je reste groupée (ou carpée)",
+"J'atterris en équilibre"
+],
+"progression": [
+"Roue aérienne",
+"Salto latéral au mini-trampoline",
+"Élément avec un pareur",
+"Élément seule"
+],
+"erreurs": [
+"Tourner trop peu",
+"Ouvrir trop tôt",
+"Réception jambes tendues"
+],
+"securite": "Tapis épais au début. Toujours un pareur au début."
+},
+"fig-sol-4-205": {
+"description": "Je saute en arrière avec un demi-tour, puis je fais un salto avant (twist).",
+"criteres": [
+"Je saute en arrière",
+"Je fais le demi-tour",
+"J'enchaîne le salto avant groupé",
+"J'atterris pieds joints"
+],
+"progression": [
+"Salto avant groupé",
+"Saut demi-tour en arrière",
+"Élément avec un pareur",
+"Élément seule"
+],
+"erreurs": [
+"Demi-tour pas fini",
+"Ouvrir trop tôt",
+"Réception jambes tendues"
+],
+"securite": "Tapis épais au début. Toujours un pareur au début."
+},
+"fig-sol-5-101": {
+"description": "Je fais un salto arrière, groupé, carpé ou tendu.",
+"criteres": [
+"Je saute haut, bras en haut",
+"Je monte les genoux à la poitrine",
+"Je tourne en entier",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Roulade arrière",
+"Salto arrière au trampoline",
+"Salto arrière avec un pareur",
+"Élément seule"
+],
+"erreurs": [
+"Tourner avant de sauter",
+"Tête trop en arrière",
+"Réception jambes tendues"
+],
+"securite": "Tapis épais au début. Toujours un pareur au début."
+},
+"fig-sol-5-201": {
+"description": "Je fais un salto arrière avec une demi-vrille ou une vrille complète.",
+"criteres": [
+"Je saute haut",
+"Je fais la vrille",
+"Mon corps est gainé",
+"J'atterris pieds joints, jambes fléchies"
+],
+"progression": [
+"Salto arrière tendu",
+"Vrille au trampoline",
+"Élément avec un pareur",
+"Élément seule"
+],
+"erreurs": [
+"Vriller trop tôt",
+"Corps cassé",
+"Réception de travers"
+],
+"securite": "Tapis épais au début. Toujours un pareur au début."
+},
+"fig-sol-5-104": {
+"description": "Je fais un salto arrière rapide et bas, sans poser les mains, comme un flic-flac sans les mains (salto tempo).",
+"criteres": [
+"Je pars vite en arrière",
+"Je tourne bas et vite",
+"Mon corps est cambré",
+"J'arrive pieds joints"
+],
+"progression": [
+"Flic-flac",
+"Salto arrière",
+"Élément avec un pareur",
+"Élément seule"
+],
+"erreurs": [
+"Tourner trop haut",
+"Bras pliés",
+"Réception de travers"
+],
+"securite": "Tapis épais au début. Toujours un pareur au début."
+},
+"fig-sol-5-204": {
+"description": "Je fais un salto tempo avec un demi-tour.",
+"criteres": [
+"Je pars vite en arrière",
+"Je fais le demi-tour",
+"Je tourne bas et vite",
+"J'arrive pieds joints"
+],
+"progression": [
+"Salto tempo",
+"Vrille au trampoline",
+"Élément avec un pareur",
+"Élément seule"
+],
+"erreurs": [
+"Demi-tour pas fini",
+"Corps cassé",
+"Réception de travers"
+],
+"securite": "Tapis épais au début. Toujours un pareur au début."
+},
+"equilibre-planche": {
+"securite": "Sol souple. Je me pose doucement si je perds l'équilibre."
+},
+"arabesque-poutre": {
+"securite": "Tapis autour de la poutre. Commencer sur la poutre basse."
+}
+}
